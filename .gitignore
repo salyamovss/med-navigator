@@ -4,3 +4,5 @@ target/
 .idea/
 *.iml
 .DS_Store
+e2e/screens/
+e2e/node_modules/

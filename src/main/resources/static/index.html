@@ -2,178 +2,58 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мед-навигатор Бишкека</title>
-<meta name="description" content="AI подсказывает, к какому врачу и в какую клинику Бишкека идти: по жалобе своими словами или по фото анализов.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6e63">
+<title>Мед-навигатор</title>
+<meta name="description" content="К какому врачу идти и куда: AI по жалобе своими словами, клиники по всему Кыргызстану, анализы и лекарства с заказом в несколько аптек.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b6e63'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="#home" aria-label="На главную">
-    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1d5bd8"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#fff"/><circle cx="24" cy="24" r="5" fill="#e4312b"/></svg>
-    <span data-i18n="brand">Мед-навигатор</span>
-  </a>
-  <nav class="nav">
-    <a href="#clinics" data-i18n="navClinics">Клиники</a>
-    <a href="#drugs" data-i18n="navDrugs">Лекарства</a>
-    <a href="#cabinet" data-i18n="navCabinet">Для клиники</a>
-    <a href="#doctor" data-i18n="navDoctor">Для врача</a>
-    <a href="#metrics" data-i18n="navMetrics">Качество AI</a>
-    <div id="lang" class="lang" role="group" aria-label="Язык / Тил"><button type="button" data-lang="ru" aria-pressed="true">РУС</button><button type="button" data-lang="kg" aria-pressed="false">КЫР</button></div>
-  </nav>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#/" aria-label="Мед-навигатор">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#0b6e63"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#fff"/></svg>
+      <span class="logo-text" data-t="brand">Мед-навигатор</span>
+    </a>
+    <nav class="mainnav" id="mainnav" aria-label="Разделы"></nav>
+    <div class="top-actions">
+      <div class="lang" id="lang" role="group" aria-label="Язык / Тил">
+        <button type="button" data-lang="ru">РУС</button><button type="button" data-lang="kg">КЫР</button>
+      </div>
+      <a class="icon-btn cart-btn" href="#/cart" id="cart-btn" aria-label="Корзина">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+        <span class="badge" id="cart-count" hidden>0</span>
+      </a>
+      <div class="account" id="account"></div>
+    </div>
+  </div>
 </header>
 
-<main id="app">
+<main id="view" tabindex="-1"></main>
 
-<!-- ГЛАВНАЯ -->
-<section id="v-home" class="view">
-  <div class="hero">
-    <div class="hero-text">
-      <h1 data-i18n="heroTitle">К какому врачу идти и куда — за минуту</h1>
-      <p class="lead" data-i18n="heroLead">Опишите, что беспокоит, своими словами или загрузите фото анализов. Подскажем специалиста, срочность и клиники Бишкека рядом: государственные и частные, с ценами и отзывами.</p>
-    </div>
-    <div class="ask card">
-      <label for="complaint" class="ask-label" data-i18n="askLabel">Что вас беспокоит?</label>
-      <textarea id="complaint" rows="3" placeholder="Например: третий день болит горло и температура 38" data-i18n-ph="askPh"></textarea>
-      <div class="chips" id="examples"></div>
-      <button class="btn primary big" id="go-triage" type="button" data-i18n="askBtn">Подобрать врача</button>
-      <div class="or"><span data-i18n="or">или</span></div>
-      <a class="btn outline big" href="#labs" data-i18n="labsBtn">Загрузить анализы</a>
-    </div>
+<footer class="footer">
+  <div class="footer-in">
+    <p data-t="footerDisc">Сервис не ставит диагноз и не назначает лечение. При опасных симптомах звоните 103.</p>
+    <p class="muted" data-t="footerSrc">Клиники и аптеки: OpenStreetMap и Overture Maps. Цены на лекарства: снимок apteki.kg. Цены приёма, отзывы и ответы аптек в демо-режиме.</p>
   </div>
-  <div class="steps">
-    <div><b>1</b><span data-i18n="s1">Жалоба или фото бланка</span></div>
-    <div><b>2</b><span data-i18n="s2">AI: какой врач и насколько срочно</span></div>
-    <div><b>3</b><span data-i18n="s3">Клиники рядом: цена, отзывы, запись</span></div>
-  </div>
-  <p class="disclaimer" data-i18n="disc">Сервис не ставит диагноз и не назначает лечение. Он подсказывает, к какому специалисту обратиться. При опасных симптомах звоните 103.</p>
-</section>
-
-<!-- РЕЗУЛЬТАТ ЖАЛОБЫ -->
-<section id="v-triage" class="view" hidden>
-  <a href="#home" class="back">← Новая жалоба</a>
-  <div id="triage-out"></div>
-</section>
-
-<!-- АНАЛИЗЫ -->
-<section id="v-labs" class="view" hidden>
-  <a href="#home" class="back">← На главную</a>
-  <h2>Расшифровка анализов</h2>
-  <div class="labs-grid">
-    <div class="card">
-      <h3>1. Фото бланка</h3>
-      <label class="drop" for="lab-photo">
-        <input type="file" id="lab-photo" accept="image/*">
-        <span>Сфотографируйте или выберите фото бланка</span>
-        <small>Текст распознаётся прямо в браузере (Tesseract OCR, русский и английский)</small>
-      </label>
-      <button class="btn ghost" type="button" id="ocr-demo">Распознать пример фото бланка</button>
-      <div id="ocr-status" class="ocr-status" hidden><div class="bar"><i id="ocr-bar"></i></div><span id="ocr-text"></span></div>
-      <img id="ocr-preview" alt="Фото бланка" hidden>
-    </div>
-    <div class="card">
-      <h3>2. Текст бланка</h3>
-      <p class="muted">После распознавания можно поправить цифры. Или выберите готовый пример:</p>
-      <div class="chips" id="lab-samples"></div>
-      <textarea id="lab-text" rows="9" placeholder="Гемоглобин 118 г/л 120-160&#10;Глюкоза 6,8 ммоль/л&#10;Ферритин 9,5 нг/мл"></textarea>
-      <button class="btn primary big" id="go-labs" type="button">Разобрать анализы</button>
-    </div>
-  </div>
-  <div id="labs-out"></div>
-</section>
-
-<!-- КЛИНИКИ -->
-<section id="v-clinics" class="view" hidden>
-  <h2>Клиники Бишкека</h2>
-  <p class="muted demo-note">56 реальных клиник Бишкека из OpenStreetMap. Цены, отзывы и слоты пока демонстрационные.</p>
-  <form class="filters" id="filters">
-    <label>Врач<select id="f-spec"><option value="">Любой</option></select></label>
-    <label>Тип<select id="f-type"><option value="">Гос и частные</option><option value="gov">Государственные (ЦСМ)</option><option value="private">Частные</option></select></label>
-    <label>Район<select id="f-district"><option value="">Все районы</option><option>Ленинский</option><option>Октябрьский</option><option>Первомайский</option><option>Свердловский</option></select></label>
-    <label>Цена до<select id="f-price"><option value="">Любая</option><option value="1000">1 000 сом</option><option value="1500">1 500 сом</option><option value="2000">2 000 сом</option><option value="3000">3 000 сом</option></select></label>
-    <label>Порядок<select id="f-sort"><option value="ai">AI-подбор</option><option value="distance">Ближе</option><option value="rating">Рейтинг</option><option value="price">Дешевле</option></select></label>
-    <button class="btn ghost" type="button" id="geo">Я здесь</button>
-  </form>
-  <div class="clinics-layout">
-    <div id="map" class="map"></div>
-    <div id="clinic-list" class="clinic-list"></div>
-  </div>
-</section>
-
-<!-- ДЛЯ ВРАЧА -->
-<section id="v-doctor" class="view" hidden>
-  <h2>Кабинет врача: отметки для дообучения</h2>
-  <p class="lead small">После приёма врач одним кликом отмечает, правильно ли сервис направил пациента. Отметки становятся размеченными данными, модель переобучается и выходит, только если точность на тестовом наборе не упала.</p>
-  <div class="doc-grid">
-    <div class="card">
-      <h3>Последние направления</h3>
-      <div id="referrals"></div>
-    </div>
-    <div class="card">
-      <h3>Версии модели</h3>
-      <div id="versions"></div>
-      <div class="row-btns">
-        <button class="btn ghost" id="seed" type="button">Добавить демо-отметки врачей</button>
-        <button class="btn primary" id="retrain" type="button">Переобучить модель</button>
-        <button class="btn link" id="reset" type="button">Сбросить к v1</button>
-      </div>
-      <p class="muted small" id="fb-count"></p>
-    </div>
-  </div>
-</section>
-
-<!-- КАБИНЕТ КЛИНИКИ -->
-<section id="v-cabinet" class="view" hidden>
-  <h2>Кабинет клиники</h2>
-  <p class="lead small">Администратор клиники видит новые заявки с сайта и подтверждает или отклоняет их. Пациент видит статус по коду заявки.</p>
-  <label class="small cab-pick"><b>Клиника</b><select id="cab-clinic"></select></label>
-  <div id="cab-list" class="card"></div>
-  <p class="muted small">Прототип: вход по паролю для клиник добавим в рабочей версии.</p>
-</section>
-
-<!-- ЛЕКАРСТВА -->
-<section id="v-drugs" class="view" hidden>
-  <h2>Лекарства и цены в аптеках Бишкека</h2>
-  <p class="lead small">Найдите препарат, который назначил врач: цены в аптеках города и где купить онлайн. Сервис не подбирает лекарства по симптомам.</p>
-  <div class="drug-bar">
-    <input type="text" id="drug-q" placeholder="Название: амоксициллин, омепразол…" autocomplete="off" aria-label="Название препарата">
-    <label class="btn primary drug-photo" for="drug-photo">
-      <input type="file" id="drug-photo" accept="image/*" capture="environment">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4 7.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.5L15 4H9Zm3 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" fill="currentColor"/></svg>
-      По фото упаковки или рецепта
-    </label>
-  </div>
-  <div id="drug-ocr" class="ocr-status" hidden><div class="bar"><i id="drug-ocr-bar"></i></div><span id="drug-ocr-text"></span></div>
-  <div class="chips" id="drug-groups"></div>
-  <div id="drug-note" class="small muted"></div>
-  <div id="drug-out" class="drug-grid"></div>
-  <p class="muted small" id="drug-src"></p>
-</section>
-
-<!-- МЕТРИКИ -->
-<section id="v-metrics" class="view" hidden>
-  <h2>Качество AI на тестовых наборах</h2>
-  <div id="metrics-out"></div>
-</section>
-
-</main>
-
-<div id="modal" class="modal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
-    <button class="close" type="button" id="m-close" aria-label="Закрыть">×</button>
-    <div id="m-body"></div>
-  </div>
-</div>
-
-<footer class="foot">
-  <p>Мед-навигатор Бишкека · HACK BISHKEK 2026, трек «Digital City &amp; Community» · прототип. Не является медицинской консультацией. Экстренная помощь: <b>103</b>.</p>
 </footer>
 
+<nav class="tabbar" id="tabbar" aria-label="Меню"></nav>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" type="button" data-close aria-label="×">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="vendor/tesseract/tesseract.min.js"></script>
-<script src="app.js"></script>
+<script src="vendor/tesseract/tesseract.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
