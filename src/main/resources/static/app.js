@@ -17,7 +17,7 @@
 
   /* ---------- язык ---------- */
   const KG = {
-    brand: 'Мед-навигатор', navClinics: 'Клиникалар', navDoctor: 'Дарыгерге', navMetrics: 'AI сапаты',
+    brand: 'Мед-навигатор', navClinics: 'Клиникалар', navDrugs: 'Дарылар', navCabinet: 'Клиникага', navDoctor: 'Дарыгерге', navMetrics: 'AI сапаты',
     heroTitle: 'Кайсы дарыгерге жана кайда барыш керек — бир мүнөттө',
     heroLead: 'Эмне тынчсыздандырып жатканын өз сөзүңүз менен жазыңыз же анализдин сүрөтүн жүктөңүз. Адисти, шашылыштыгын жана жакын жердеги Бишкек клиникаларын көрсөтөбүз: мамлекеттик жана жеке, баасы жана пикирлери менен.',
     askLabel: 'Сизди эмне тынчсыздандырат?', askPh: 'Мисалы: башым ооруйт, жүрөгүм айланат',
@@ -393,11 +393,81 @@
         const b = await api('/bookings', { clinicId: id, specialty: $('#b-spec').value, ...pick, name: $('#b-name').value, phone: $('#b-phone').value });
         $('#m-body').innerHTML = `<div class="ok"><b>Заявка ${esc(b.code)} принята</b>
           <p>${esc(b.clinicName)}, ${esc(state.specById[b.specialty]?.name)}<br>${esc(b.date.split('-').reverse().join('.'))} в ${esc(b.time)}</p>
-          <p class="small">В рабочей версии клиника подтвердит запись звонком или в WhatsApp.</p></div>`;
+          <p class="small">Заявка ушла в кабинет клиники. Статус: <b id="b-status">ждёт подтверждения</b></p>
+          <button class="btn ghost" type="button" id="b-check" data-code="${esc(b.code)}">Проверить статус</button></div>`;
       } catch (e) { $('#b-err').textContent = e.message; }
     });
     loadSlots();
   }
+
+  const ST = { NEW: 'ждёт подтверждения', CONFIRMED: 'подтверждена', DECLINED: 'отклонена' };
+  document.addEventListener('click', async (e) => {
+    const c = e.target.closest('#b-check');
+    if (!c) return;
+    const b = await api('/bookings/' + encodeURIComponent(c.dataset.code));
+    $('#b-status').textContent = ST[b.status] + (b.note ? ': ' + b.note : '');
+  });
+
+  /* ---------- лекарства ---------- */
+  let drugMeta = null, drugTimer = null;
+  const money = (n) => n == null ? '—' : Math.round(n).toLocaleString('ru-RU') + ' сом';
+  const safeUrl = (u) => (u && /^https:\/\//.test(u) ? u : null);
+  async function loadDrugs() {
+    if (drugMeta) return;
+    drugMeta = await api('/drugs/meta');
+    $('#drug-chips').innerHTML = (drugMeta.popular || []).map((p) => `<button type="button" class="chip">${esc(p)}</button>`).join('');
+    $('#drug-src').innerHTML = `Цены: снимок агрегатора <a href="${esc(drugMeta.sourceUrl)}" target="_blank" rel="noopener">${esc(drugMeta.source)}</a> от ${esc(drugMeta.collectedAt)}, ${esc(drugMeta.count)} позиций. Цены и наличие меняются, уточняйте в аптеке.`;
+  }
+  async function searchDrugs() {
+    const q = $('#drug-q').value.trim();
+    if (q.length < 2) { $('#drug-out').innerHTML = ''; return; }
+    const list = await api('/drugs?q=' + encodeURIComponent(q));
+    const neman = `<a class="btn ghost" href="https://neman.kg/" target="_blank" rel="noopener">Искать в «Неман» (neman.kg)</a>`;
+    if (!list.length) {
+      $('#drug-out').innerHTML = `<div class="card"><p>В нашем снимке такого препарата нет. Проверьте название или поищите напрямую:</p><div class="btns">${neman} <a class="btn ghost" href="https://apteki.kg/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">Искать на apteki.kg</a></div></div>`;
+      return;
+    }
+    $('#drug-out').innerHTML = list.map(({ drug: d, neman: n }) => `<article class="clinic">
+      <div class="clinic-head"><div><h3>${esc(d.name)}</h3><div class="small muted">${esc(d.inn)}${d.form ? ' · ' + esc(d.form) : ''}${d.category ? ' · ' + esc(d.category) : ''}</div></div>
+        <div class="price">от ${money(d.minPrice)}</div></div>
+      <div class="meta"><span>${d.maxPrice && d.maxPrice !== d.minPrice ? 'до ' + money(d.maxPrice) + ' · ' : ''}есть в ${esc(d.pharmacies)} аптеках Бишкека</span>${n ? `<span><b>«Неман»: ${money(n.price)}</b></span>` : ''}</div>
+      ${d.offers.length ? `<details><summary class="small"><b>Где дешевле</b></summary>${d.offers.map((o) => `<div class="svc"><span>${esc(o.pharmacy)}<br><span class="muted small">${esc(o.address)}</span></span><span style="text-align:right"><b>${money(o.price)}</b>${safeUrl(o.buyUrl) ? `<br><a class="small" href="${esc(safeUrl(o.buyUrl))}" target="_blank" rel="noopener nofollow">${esc(o.buyLabel || 'Купить онлайн')}</a>` : ''}</span></div>`).join('')}</details>` : ''}
+      <div class="btns">${safeUrl(d.url) ? `<a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener">Все аптеки и цены</a>` : ''}${n && safeUrl(n.url) ? `<a class="btn primary" href="${esc(n.url)}" target="_blank" rel="noopener">Заказать в «Неман»</a>` : neman}</div>
+    </article>`).join('');
+  }
+  $('#drug-q').addEventListener('input', () => { clearTimeout(drugTimer); drugTimer = setTimeout(searchDrugs, 250); });
+  $('#drug-chips').addEventListener('click', (e) => { if (e.target.classList.contains('chip')) { $('#drug-q').value = e.target.textContent; searchDrugs(); } });
+
+  /* ---------- кабинет клиники ---------- */
+  let cabTimer = null;
+  async function loadCabinet() {
+    if (!$('#cab-clinic').options.length) {
+      const list = await api('/clinics?type=private&sort=rating');
+      $('#cab-clinic').innerHTML = list.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+      try { const saved = localStorage.getItem('mn-cab'); if (saved) $('#cab-clinic').value = saved; } catch (e) { /* ок */ }
+    }
+    const id = $('#cab-clinic').value;
+    const rows = await api('/cabinet/' + id + '/bookings');
+    const fresh = rows.filter((r) => r.status === 'NEW').length;
+    $('#cab-list').innerHTML = `<h3>Заявки${fresh ? ` <span class="pill u-SOON">${fresh} новых</span>` : ''}</h3>` + (rows.length ? rows.map((r) => `<div class="ref">
+        <div><b>${esc(r.code)}</b> · ${esc(state.specById[r.specialty]?.name)} · ${esc(r.date.split('-').reverse().join('.'))} в ${esc(r.time)}</div>
+        <div class="small muted">${esc(r.name)}, ${esc(r.phone)} · создана ${esc(r.createdAt)}</div>
+        ${r.status === 'NEW' ? `<div class="ref-actions" data-code="${esc(r.code)}">
+          <button class="btn primary" type="button" data-st="CONFIRMED">Подтвердить</button>
+          <button class="btn ghost" type="button" data-st="DECLINED">Отклонить</button></div>`
+          : `<div class="${r.status === 'CONFIRMED' ? 'done' : 'err'}">${ST[r.status]}${r.note ? ': ' + esc(r.note) : ''}</div>`}
+      </div>`).join('') : '<p class="muted">Заявок пока нет. Запишитесь в эту клинику с сайта, и заявка появится здесь.</p>');
+    clearTimeout(cabTimer);
+    if (location.hash === '#cabinet') cabTimer = setTimeout(loadCabinet, 5000);
+  }
+  $('#cab-clinic').addEventListener('change', () => { try { localStorage.setItem('mn-cab', $('#cab-clinic').value); } catch (e) { /* ок */ } loadCabinet(); });
+  $('#cab-list').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-st]');
+    if (!b) return;
+    const note = b.dataset.st === 'DECLINED' ? 'время занято, клиника перезвонит' : null;
+    await api('/bookings/' + encodeURIComponent(b.closest('[data-code]').dataset.code) + '/status', { status: b.dataset.st, note });
+    loadCabinet();
+  });
 
   /* ---------- кабинет врача ---------- */
   async function loadDoctor() {
@@ -463,7 +533,7 @@
   }
 
   /* ---------- маршруты ---------- */
-  const VIEWS = ['home', 'triage', 'labs', 'clinics', 'doctor', 'metrics'];
+  const VIEWS = ['home', 'triage', 'labs', 'clinics', 'drugs', 'cabinet', 'doctor', 'metrics'];
   function route() {
     let v = location.hash.slice(1) || 'home';
     if (!VIEWS.includes(v)) v = 'home';
@@ -473,6 +543,8 @@
     closeModal();
     if (v === 'clinics') loadClinics();
     if (v === 'doctor') loadDoctor();
+    if (v === 'cabinet') loadCabinet();
+    if (v === 'drugs') loadDrugs();
     if (v === 'metrics') loadMetrics();
     window.scrollTo(0, 0);
   }

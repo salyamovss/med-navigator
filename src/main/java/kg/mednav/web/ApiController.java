@@ -3,6 +3,7 @@ package kg.mednav.web;
 import kg.mednav.ai.*;
 import kg.mednav.data.ClinicService;
 import kg.mednav.data.DataStore;
+import kg.mednav.data.DrugService;
 import kg.mednav.model.Clinic;
 import kg.mednav.model.Specialty;
 import org.springframework.http.HttpStatus;
@@ -19,14 +20,16 @@ public class ApiController {
     private final LabAnalyzer labs;
     private final ClinicService clinics;
     private final ModelRegistry models;
+    private final DrugService drugs;
 
     public ApiController(DataStore data, TriageService triage, LabAnalyzer labs, ClinicService clinics,
-                         ModelRegistry models) {
+                         ModelRegistry models, DrugService drugs) {
         this.data = data;
         this.triage = triage;
         this.labs = labs;
         this.clinics = clinics;
         this.models = models;
+        this.drugs = drugs;
     }
 
     public record TextRequest(String text) {}
@@ -91,6 +94,48 @@ public class ApiController {
         if (r.name() == null || r.name().isBlank() || r.phone() == null || r.phone().isBlank())
             throw new IllegalArgumentException("Укажите имя и телефон");
         return clinics.book(r.clinicId(), r.specialty(), r.date(), r.time(), r.name().strip(), r.phone().strip());
+    }
+
+    // ---- Лекарства по назначению врача ----
+
+    @GetMapping("/drugs")
+    public List<Map<String, Object>> drugs(@RequestParam String q) {
+        return drugs.search(q);
+    }
+
+    @GetMapping("/drugs/meta")
+    public Map<String, Object> drugsMeta() {
+        Map<String, Object> m = new LinkedHashMap<>(drugs.meta());
+        m.put("popular", drugs.popular());
+        return m;
+    }
+
+    // ---- Кабинет клиники ----
+
+    public record StatusRequest(String status, String note) {}
+
+    @GetMapping("/cabinet/{clinicId}/bookings")
+    public List<ClinicService.Booking> cabinetBookings(@PathVariable int clinicId) {
+        return clinics.bookings(clinicId);
+    }
+
+    @PostMapping("/bookings/{code}/status")
+    public ClinicService.Booking setStatus(@PathVariable String code, @RequestBody StatusRequest r) {
+        return clinics.setStatus(code, r.status(), r.note());
+    }
+
+    /** Пациент проверяет статус заявки по коду. */
+    @GetMapping("/bookings/{code}")
+    public Map<String, Object> bookingStatus(@PathVariable String code) {
+        ClinicService.Booking b = clinics.booking(code).orElseThrow(() -> new NoSuchElementException("Заявка не найдена"));
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("code", b.code());
+        out.put("clinicName", b.clinicName());
+        out.put("date", b.date());
+        out.put("time", b.time());
+        out.put("status", b.status());
+        out.put("note", b.note());
+        return out;
     }
 
     // ---- Врач в контуре: отметки и дообучение ----

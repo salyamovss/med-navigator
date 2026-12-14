@@ -18,6 +18,8 @@
   </a>
   <nav class="nav">
     <a href="#clinics" data-i18n="navClinics">Клиники</a>
+    <a href="#drugs" data-i18n="navDrugs">Лекарства</a>
+    <a href="#cabinet" data-i18n="navCabinet">Для клиники</a>
     <a href="#doctor" data-i18n="navDoctor">Для врача</a>
     <a href="#metrics" data-i18n="navMetrics">Качество AI</a>
     <div id="lang" class="lang" role="group" aria-label="Язык / Тил"><button type="button" data-lang="ru" aria-pressed="true">РУС</button><button type="button" data-lang="kg" aria-pressed="false">КЫР</button></div>
@@ -121,6 +123,27 @@
       <p class="muted small" id="fb-count"></p>
     </div>
   </div>
+</section>
+
+<!-- КАБИНЕТ КЛИНИКИ -->
+<section id="v-cabinet" class="view" hidden>
+  <h2>Кабинет клиники</h2>
+  <p class="lead small">Администратор клиники видит новые заявки с сайта и подтверждает или отклоняет их. Пациент видит статус по коду заявки.</p>
+  <label class="small cab-pick"><b>Клиника</b><select id="cab-clinic"></select></label>
+  <div id="cab-list" class="card"></div>
+  <p class="muted small">Прототип: вход по паролю для клиник добавим в рабочей версии.</p>
+</section>
+
+<!-- ЛЕКАРСТВА -->
+<section id="v-drugs" class="view" hidden>
+  <h2>Лекарства по назначению врача</h2>
+  <p class="lead small">Введите препарат, который назначил врач: покажем цены в аптеках Бишкека и где купить онлайн. Сервис не подбирает лекарства по симптомам.</p>
+  <div class="drug-search card">
+    <input type="text" id="drug-q" placeholder="Например: амоксициллин, омепразол, сорбифер" autocomplete="off">
+    <div class="chips" id="drug-chips"></div>
+  </div>
+  <div id="drug-out"></div>
+  <p class="muted small" id="drug-src"></p>
 </section>
 
 <!-- МЕТРИКИ -->

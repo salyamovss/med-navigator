@@ -202,3 +202,9 @@ textarea:focus, select:focus, input:focus { border-color: var(--blue); outline: 
 .opt::after { content: "→"; margin-left: auto; color: var(--blue); font-weight: 800; font-size: 20px; }
 .tmap { height: 240px; border-radius: 12px; margin: 16px 0 8px; border: 1px solid var(--line); background: #e9eef6; }
 .tip { font: 600 12px Manrope, system-ui, sans-serif; }
+.cab-pick { display: grid; gap: 4px; max-width: 420px; margin: 8px 0 16px; }
+.nav a { white-space: nowrap; }
+@media (max-width: 760px) { .top { flex-wrap: wrap; } .nav { width: 100%; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; } .nav > * { flex-shrink: 0; } }
+#drug-out { display: grid; gap: 12px; margin-top: 16px; }
+details summary { cursor: pointer; padding: 6px 0; }
+.drug-search input { font-size: 18px; }

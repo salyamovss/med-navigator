@@ -34,8 +34,13 @@ public class ClinicService {
                        Integer price, String doctor, List<String> specialties, String reviewSummary,
                        double score, List<String> scoreReasons, String bookingUrl) {}
 
+    /** Заявка на приём. status: NEW (ждёт клинику), CONFIRMED, DECLINED. */
     public record Booking(String code, int clinicId, String clinicName, String specialty, String date,
-                          String time, String name, String phone) {}
+                          String time, String name, String phone, String status, String createdAt, String note) {
+        Booking withStatus(String newStatus, String newNote) {
+            return new Booking(code, clinicId, clinicName, specialty, date, time, name, phone, newStatus, createdAt, newNote);
+        }
+    }
 
     public List<Card> search(Query q) {
         double lat = q.lat() == null ? CENTER_LAT : q.lat();
@@ -120,12 +125,38 @@ public class ClinicService {
         boolean free = slots(clinicId, specialty).stream()
                 .anyMatch(day -> day.date().equals(date) && day.times().contains(time));
         if (!free || !booked.add(key)) throw new IllegalStateException("Это время уже заняли, выберите другое");
-        Booking b = new Booking("MN-" + bookingSeq.incrementAndGet(), clinicId, c.name(), specialty, date, time, name, phone);
+        Booking b = new Booking("MN-" + bookingSeq.incrementAndGet(), clinicId, c.name(), specialty, date, time, name, phone,
+                "NEW", java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("dd.MM HH:mm")), null);
         bookings.add(b);
         return b;
     }
 
-    public List<Booking> bookings() {
-        return bookings;
+    public List<Booking> bookings(int clinicId) {
+        synchronized (bookings) {
+            return bookings.stream().filter(b -> b.clinicId() == clinicId)
+                    .sorted(Comparator.comparing(Booking::code).reversed()).toList();
+        }
+    }
+
+    public Optional<Booking> booking(String code) {
+        synchronized (bookings) {
+            return bookings.stream().filter(b -> b.code().equals(code)).findFirst();
+        }
+    }
+
+    /** Кабинет клиники: подтвердить или отклонить заявку. При отказе слот снова становится свободным. */
+    public Booking setStatus(String code, String status, String note) {
+        if (!Set.of("CONFIRMED", "DECLINED").contains(status)) throw new IllegalArgumentException("Неизвестный статус");
+        synchronized (bookings) {
+            for (int i = 0; i < bookings.size(); i++) {
+                Booking b = bookings.get(i);
+                if (!b.code().equals(code)) continue;
+                Booking nb = b.withStatus(status, note == null || note.isBlank() ? null : note.strip());
+                bookings.set(i, nb);
+                if (status.equals("DECLINED")) booked.remove(b.clinicId() + "|" + b.specialty() + "|" + b.date() + "|" + b.time());
+                return nb;
+            }
+        }
+        throw new NoSuchElementException("Заявка не найдена");
     }
 }

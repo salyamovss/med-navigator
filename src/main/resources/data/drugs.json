@@ -1,0 +1,983 @@
+{
+ "source": "apteki.kg",
+ "sourceUrl": "https://apteki.kg",
+ "collectedAt": "14.12.2026",
+ "items": [
+  {
+   "name": "Парацетамол 0.5 №10 таблетки",
+   "url": "https://apteki.kg/medicine/paracetamol-0-5-10-tabletki",
+   "note": "Парацетамол · Таблетки",
+   "category": "Жаропонижающие для взрослых",
+   "minPrice": 18,
+   "maxPrice": 70,
+   "pharmacies": 80,
+   "offers": [
+    {
+     "pharmacy": "Аптека №91",
+     "address": "г. Бишкек, Панфилова, 202",
+     "price": 18,
+     "buyUrl": "https://farmamir.kg/catalog/ot_prostudy_i_grippa/pri_povyshennoy_temperature_i_prostude/paratsetamol_2/65285/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №110",
+     "address": "г. Бишкек, Ленина, 90",
+     "price": 18,
+     "buyUrl": "https://farmamir.kg/catalog/ot_prostudy_i_grippa/pri_povyshennoy_temperature_i_prostude/paratsetamol_2/65285/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №107",
+     "address": "г. Бишкек, 10-й микрорайон, 1",
+     "price": 18,
+     "buyUrl": "https://farmamir.kg/catalog/ot_prostudy_i_grippa/pri_povyshennoy_temperature_i_prostude/paratsetamol_2/65285/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №106",
+     "address": "г. Бишкек, проспект Жибек-Жолу, 266",
+     "price": 18,
+     "buyUrl": "https://farmamir.kg/catalog/ot_prostudy_i_grippa/pri_povyshennoy_temperature_i_prostude/paratsetamol_2/65285/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Парацетамол 125 мг №10 суппозитории dentafill",
+   "url": "https://apteki.kg/medicine/paracetamol-125-mg-10-suppozitorii-dentafill",
+   "note": "Парацетамол · Суппозитории",
+   "category": null,
+   "minPrice": 115,
+   "maxPrice": 115,
+   "pharmacies": 114,
+   "offers": []
+  },
+  {
+   "name": "Ибупрофен 100 мг / 5 мл 100 мл суспензия (биовит)",
+   "url": "https://apteki.kg/medicine/ibuprofen-100-mg-5-ml-100-ml-suspenziya-biovit",
+   "note": "Ибупрофен",
+   "category": "Жаропонижающие для детей",
+   "minPrice": 245,
+   "maxPrice": 245,
+   "pharmacies": 111,
+   "offers": [
+    {
+     "pharmacy": "Аптека №1",
+     "address": "г. Бишкек, Байтик Баатыра, 3/1",
+     "price": 245,
+     "buyUrl": "https://farmamir.kg/catalog/ot_prostudy_i_grippa/pri_grippe_u_detey/ibuprofen_v_suspenziyakh/69689/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №2",
+     "address": "г. Бишкек, Токомбаева, 53/1",
+     "price": 245,
+     "buyUrl": "https://farmamir.kg/catalog/ot_prostudy_i_grippa/pri_grippe_u_detey/ibuprofen_v_suspenziyakh/69689/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №3",
+     "address": "г. Бишкек, Байтик Баатыра, 51",
+     "price": 245,
+     "buyUrl": "https://farmamir.kg/catalog/ot_prostudy_i_grippa/pri_grippe_u_detey/ibuprofen_v_suspenziyakh/69689/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №5",
+     "address": "г. Бишкек, Тоголок Молдо, 25",
+     "price": 245,
+     "buyUrl": "https://farmamir.kg/catalog/ot_prostudy_i_grippa/pri_grippe_u_detey/ibuprofen_v_suspenziyakh/69689/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Амоксициллин 125 мг 5 мл 100 мл суспензия",
+   "url": "https://apteki.kg/medicine/amoksicillin-125-mg-5-ml-100-ml-suspenziya",
+   "note": "Амоксициллин · Суспензия",
+   "category": null,
+   "minPrice": 184,
+   "maxPrice": 184,
+   "pharmacies": 102,
+   "offers": []
+  },
+  {
+   "name": "Азитромицин 250 мг №6 капсулы",
+   "url": "https://apteki.kg/medicine/azitromicin-250-mg-6-kapsuly",
+   "note": "Азитромицин",
+   "category": null,
+   "minPrice": 140.66,
+   "maxPrice": 140.66,
+   "pharmacies": 1,
+   "offers": []
+  },
+  {
+   "name": "Азитромицин 250 мг №6 капсулы биовит",
+   "url": "https://apteki.kg/medicine/azitromicin-250-mg-6-kapsuly-biovit",
+   "note": "Азитромицин · Капсулы",
+   "category": null,
+   "minPrice": 70,
+   "maxPrice": 94,
+   "pharmacies": 124,
+   "offers": []
+  },
+  {
+   "name": "Цефтриаксон 1 г №1 групп. уп эдико (50)",
+   "url": "https://apteki.kg/medicine/ceftriakson-1-g-1-grupp-up-ediko-50",
+   "note": "Цефтриаксон · Порошок",
+   "category": null,
+   "minPrice": 29,
+   "maxPrice": 29,
+   "pharmacies": 113,
+   "offers": []
+  },
+  {
+   "name": "Омепразол 20 мг №10 аджио",
+   "url": "https://apteki.kg/medicine/omeprazol-20-mg-10-adzhio",
+   "note": "Омепразол · Таблетки",
+   "category": "Лекарственные средства",
+   "minPrice": 22,
+   "maxPrice": 22,
+   "pharmacies": 14,
+   "offers": [
+    {
+     "pharmacy": "Аптека №3",
+     "address": "г. Бишкек, Байтик Баатыра, 51",
+     "price": 22,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/pri_gastrite_i_yazve/67503/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №4",
+     "address": "г. Бишкек, Московская, 134",
+     "price": 22,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/pri_gastrite_i_yazve/67503/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №6",
+     "address": "г. Бишкек, Московская, 134",
+     "price": 22,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/pri_gastrite_i_yazve/67503/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №9",
+     "address": "г. Бишкек, Байтик Баатыра, 9а",
+     "price": 22,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/pri_gastrite_i_yazve/67503/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Омепразол 20 мг №30 капсулы бзмп",
+   "url": "https://apteki.kg/medicine/omeprazol-20-mg-30-kapsuly-bzmp",
+   "note": "Омепразол · Капсулы",
+   "category": null,
+   "minPrice": 65,
+   "maxPrice": 65,
+   "pharmacies": 90,
+   "offers": []
+  },
+  {
+   "name": "Метформин 1000 мг №60 таблетки биовит",
+   "url": "https://apteki.kg/medicine/metformin-1000-mg-60-tabletki-biovit",
+   "note": "Метформин · Таблетки",
+   "category": null,
+   "minPrice": 332,
+   "maxPrice": 332,
+   "pharmacies": 108,
+   "offers": []
+  },
+  {
+   "name": "Амлодипин 10 мг №30 таблетки",
+   "url": "https://apteki.kg/medicine/amlodipin-10-mg-30-tabletki",
+   "note": "Амлодипин",
+   "category": "Давление",
+   "minPrice": 46,
+   "maxPrice": 46,
+   "pharmacies": 70,
+   "offers": [
+    {
+     "pharmacy": "Аптека №83",
+     "address": "г. Бишкек, Токомбаева, 17/2",
+     "price": 46,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_serdtsa_i_sosudov/amlodipin_1/65062/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №105",
+     "address": "г. Бишкек, Калыка Акиева, 66",
+     "price": 46,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_serdtsa_i_sosudov/amlodipin_1/65062/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №102",
+     "address": "г. Бишкек, проспект Чуй, 92а",
+     "price": 46,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_serdtsa_i_sosudov/amlodipin_1/65062/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №101",
+     "address": "г. Бишкек, Куйручук, 26/1",
+     "price": 46,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_serdtsa_i_sosudov/amlodipin_1/65062/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Амлодипин 10 мг №30 таблетки здоровье",
+   "url": "https://apteki.kg/medicine/amlodipin-10-mg-30-tabletki-zdorove",
+   "note": "Амлодипин · Таблетки",
+   "category": null,
+   "minPrice": 47,
+   "maxPrice": 47,
+   "pharmacies": 5,
+   "offers": []
+  },
+  {
+   "name": "Амлодипин 5 мг №30 таблетки",
+   "url": "https://apteki.kg/medicine/amlodipin-5-mg-30-tabletki",
+   "note": "Амлодипин",
+   "category": null,
+   "minPrice": 42,
+   "maxPrice": 42,
+   "pharmacies": 107,
+   "offers": []
+  },
+  {
+   "name": "Эналаприл 10 мг №20 таблетки",
+   "url": "https://apteki.kg/medicine/enalapril-10-mg-20-tabletki",
+   "note": "Эналаприл",
+   "category": null,
+   "minPrice": 20,
+   "maxPrice": 20,
+   "pharmacies": 112,
+   "offers": []
+  },
+  {
+   "name": "Бисопролол 10 мг №30 таблетки",
+   "url": "https://apteki.kg/medicine/bisoprolol-10-mg-30-tabletki",
+   "note": "Бисопролол",
+   "category": "Давление",
+   "minPrice": 165,
+   "maxPrice": 386,
+   "pharmacies": 93,
+   "offers": [
+    {
+     "pharmacy": "Аптека №1",
+     "address": "г. Бишкек, Байтик Баатыра, 3/1",
+     "price": 165,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_serdtsa_i_sosudov/bisoprolol_1/105764/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №2",
+     "address": "г. Бишкек, Токомбаева, 53/1",
+     "price": 165,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_serdtsa_i_sosudov/bisoprolol_1/105764/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №5",
+     "address": "г. Бишкек, Тоголок Молдо, 25",
+     "price": 165,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_serdtsa_i_sosudov/bisoprolol_1/105764/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №10",
+     "address": "г. Бишкек, Аламедин-1 микрорайон, 59/2",
+     "price": 165,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_serdtsa_i_sosudov/bisoprolol_1/105764/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Бисопролол Лек 5 мг №30 таблетки",
+   "url": "https://apteki.kg/medicine/bisoprolol-lek-5-mg-30-tabletki",
+   "note": "Бисопролол",
+   "category": null,
+   "minPrice": 248,
+   "maxPrice": 248,
+   "pharmacies": 117,
+   "offers": []
+  },
+  {
+   "name": "Аторвастатин санто 20 мг №30 таблетки",
+   "url": "https://apteki.kg/medicine/atorvastatin-santo-20-mg-30-tabletki",
+   "note": "Аторвастатин · Таблетки",
+   "category": null,
+   "minPrice": 502,
+   "maxPrice": 502,
+   "pharmacies": 107,
+   "offers": []
+  },
+  {
+   "name": "Аторвастатин санто 40 мг №30 таблетки",
+   "url": "https://apteki.kg/medicine/atorvastatin-santo-40-mg-30-tabletki",
+   "note": "Аторвастатин · Таблетки",
+   "category": null,
+   "minPrice": 699,
+   "maxPrice": 699,
+   "pharmacies": 102,
+   "offers": []
+  },
+  {
+   "name": "Л-тироксин 50 мкг №50 таблетки",
+   "url": "https://apteki.kg/medicine/l-tiroksin-50-mkg-50-tabletki",
+   "note": "Левотироксин натрия · Таблетки",
+   "category": null,
+   "minPrice": 179,
+   "maxPrice": 179,
+   "pharmacies": 110,
+   "offers": []
+  },
+  {
+   "name": "Изо-мик 300 доз 15 мл спрей изосорбида динитрат",
+   "url": "https://apteki.kg/medicine/izo-mik-300-doz-15-ml-sprey-izosorbida-dinitrat",
+   "note": "Изосорбид · Спрей",
+   "category": null,
+   "minPrice": 1184,
+   "maxPrice": 1184,
+   "pharmacies": 97,
+   "offers": []
+  },
+  {
+   "name": "Аквадетрим Д3 15000 ме/мл 10 мл №1 капли",
+   "url": "https://apteki.kg/medicine/akvadetrim-d3-15000-me-ml-10-ml-1-kapli",
+   "note": "Холекальциферол · Капли",
+   "category": null,
+   "minPrice": 644,
+   "maxPrice": 667,
+   "pharmacies": 116,
+   "offers": []
+  },
+  {
+   "name": "Дротаверин 2 мл №10 ампулы",
+   "url": "https://apteki.kg/medicine/drotaverin-2-ml-10-ampuly",
+   "note": "Дротаверин · Ампулы",
+   "category": "Лекарственные средства",
+   "minPrice": 100,
+   "maxPrice": 100,
+   "pharmacies": 101,
+   "offers": [
+    {
+     "pharmacy": "Аптека №1",
+     "address": "г. Бишкек, Байтик Баатыра, 3/1",
+     "price": 100,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/spazmolitiki_v_ampulakh/69914/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №2",
+     "address": "г. Бишкек, Токомбаева, 53/1",
+     "price": 100,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/spazmolitiki_v_ampulakh/69914/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №3",
+     "address": "г. Бишкек, Байтик Баатыра, 51",
+     "price": 100,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/spazmolitiki_v_ampulakh/69914/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №4",
+     "address": "г. Бишкек, Московская, 134",
+     "price": 100,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/spazmolitiki_v_ampulakh/69914/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Лоперамид 2 мг №10 капсулы",
+   "url": "https://apteki.kg/medicine/loperamid-2-mg-10-kapsuly",
+   "note": "Лоперамид · Капсулы",
+   "category": null,
+   "minPrice": 22,
+   "maxPrice": 22,
+   "pharmacies": 117,
+   "offers": []
+  },
+  {
+   "name": "Новэкс Цетиризин 10 мг №10 таблетки",
+   "url": "https://apteki.kg/medicine/noveks-cetirizin-10-mg-10-tabletki",
+   "note": "Цетиризин",
+   "category": "При аллергии",
+   "minPrice": 183,
+   "maxPrice": 195,
+   "pharmacies": 67,
+   "offers": [
+    {
+     "pharmacy": "Аптека №102",
+     "address": "г. Бишкек, проспект Чуй, 92а",
+     "price": 183,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/ot_allergii/tabletki/63986/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №61",
+     "address": "г. Бишкек, Саякбая Каралаева, 42",
+     "price": 183,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/ot_allergii/tabletki/63986/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №64",
+     "address": "г. Бишкек, проспект Чуй, 162",
+     "price": 183,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/ot_allergii/tabletki/63986/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №69",
+     "address": "г. Бишкек, Киевская улица, 135",
+     "price": 183,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/ot_allergii/tabletki/63986/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Лоратадин 10 мг №10 таблетки",
+   "url": "https://apteki.kg/medicine/loratadin-10-mg-10-tabletki",
+   "note": "Лоратадин",
+   "category": "При аллергии",
+   "minPrice": 32,
+   "maxPrice": 99,
+   "pharmacies": 3,
+   "offers": []
+  },
+  {
+   "name": "Лоратадин 10 мг №10 таблетки биовит",
+   "url": "https://apteki.kg/medicine/loratadin-10-mg-10-tabletki-biovit",
+   "note": "Лоратадин · Таблетки",
+   "category": null,
+   "minPrice": 24,
+   "maxPrice": 24,
+   "pharmacies": 78,
+   "offers": []
+  },
+  {
+   "name": "Ацикловир 200 мг №20 таблетки Rivulet",
+   "url": "https://apteki.kg/medicine/aciklovir-200-mg-20-tabletki-rivulet",
+   "note": "Ацикловир · Таблетки",
+   "category": "Лекарственные средства",
+   "minPrice": 56,
+   "maxPrice": 56,
+   "pharmacies": 113,
+   "offers": [
+    {
+     "pharmacy": "Аптека №1",
+     "address": "г. Бишкек, Байтик Баатыра, 3/1",
+     "price": 56,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/pri_gerpese/tabletki_pri_gerpese/72763/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №2",
+     "address": "г. Бишкек, Токомбаева, 53/1",
+     "price": 56,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/pri_gerpese/tabletki_pri_gerpese/72763/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №3",
+     "address": "г. Бишкек, Байтик Баатыра, 51",
+     "price": 56,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/pri_gerpese/tabletki_pri_gerpese/72763/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №4",
+     "address": "г. Бишкек, Московская, 134",
+     "price": 56,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/pri_gerpese/tabletki_pri_gerpese/72763/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Ацикловир 200 мг №20 таблетки биовит",
+   "url": "https://apteki.kg/medicine/aciklovir-200-mg-20-tabletki-biovit",
+   "note": "Ацикловир · Таблетки",
+   "category": null,
+   "minPrice": 52,
+   "maxPrice": 52,
+   "pharmacies": 116,
+   "offers": []
+  },
+  {
+   "name": "Амброксол 15 мг / 5 мл 100 мл сироп",
+   "url": "https://apteki.kg/medicine/ambroksol-15-mg-5-ml-100-ml-sirop-2",
+   "note": "Амброксол",
+   "category": "Кашель и боль в горле",
+   "minPrice": 132,
+   "maxPrice": 132,
+   "pharmacies": 77,
+   "offers": [
+    {
+     "pharmacy": "Аптека №103",
+     "address": "г. Бишкек, Исы Ахунбаева, 111",
+     "price": 132,
+     "buyUrl": "https://farmamir.kg/catalog/ot_prostudy_i_grippa/pri_kashle/pri_vlazhnom_kashle_s_mokrotoy/65059/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №117",
+     "address": "г. Бишкек, улица Киевская, 129",
+     "price": 132,
+     "buyUrl": "https://farmamir.kg/catalog/ot_prostudy_i_grippa/pri_kashle/pri_vlazhnom_kashle_s_mokrotoy/65059/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №116",
+     "address": "г. Бишкек, улица Юсупа Абдрахманова, 207",
+     "price": 132,
+     "buyUrl": "https://farmamir.kg/catalog/ot_prostudy_i_grippa/pri_kashle/pri_vlazhnom_kashle_s_mokrotoy/65059/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №115",
+     "address": "г. Бишкек, Севастопольская, 39/а",
+     "price": 132,
+     "buyUrl": "https://farmamir.kg/catalog/ot_prostudy_i_grippa/pri_kashle/pri_vlazhnom_kashle_s_mokrotoy/65059/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Монтелукаст-АМТ 10 мг №28 таблетки",
+   "url": "https://apteki.kg/medicine/montelukast-amt-10-mg-28-tabletki",
+   "note": "Монтелукаст",
+   "category": "Астма, ХОБЛ, бронхит",
+   "minPrice": 603,
+   "maxPrice": 603,
+   "pharmacies": 31,
+   "offers": []
+  },
+  {
+   "name": "Магне В6 №60 таблетки",
+   "url": "https://apteki.kg/medicine/magne-v6-60-tabletki",
+   "note": "Магний · Таблетки",
+   "category": null,
+   "minPrice": 1260,
+   "maxPrice": 1260,
+   "pharmacies": 111,
+   "offers": []
+  },
+  {
+   "name": "Глицин 100 мг №50 таблетки биовит",
+   "url": "https://apteki.kg/medicine/glicin-100-mg-50-tabletki-biovit",
+   "note": "Глицин · Таблетки",
+   "category": null,
+   "minPrice": 42,
+   "maxPrice": 42,
+   "pharmacies": 113,
+   "offers": []
+  },
+  {
+   "name": "Диклофенак 100 мг №10 суппозитории фармаприм",
+   "url": "https://apteki.kg/medicine/diklofenak-100-mg-10-suppozitorii-farmaprim",
+   "note": "Диклофенак · Суппозитории",
+   "category": null,
+   "minPrice": 166,
+   "maxPrice": 166,
+   "pharmacies": 59,
+   "offers": []
+  },
+  {
+   "name": "Клопизим 75 мг №30 таблетки (клопидогрел)",
+   "url": "https://apteki.kg/medicine/klopizim-75-mg-30-tab-klopidogrel",
+   "note": "Клопидогрел · Таблетки",
+   "category": "Лекарственные средства",
+   "minPrice": 525,
+   "maxPrice": 529,
+   "pharmacies": 15,
+   "offers": [
+    {
+     "pharmacy": "Аптека №1",
+     "address": "г. Бишкек, Байтик Баатыра, 3/1",
+     "price": 525,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_serdtsa_i_sosudov/klopidogrel_1/121086/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №3",
+     "address": "г. Бишкек, Байтик Баатыра, 51",
+     "price": 525,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_serdtsa_i_sosudov/klopidogrel_1/121086/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №6",
+     "address": "г. Бишкек, Московская, 134",
+     "price": 525,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_serdtsa_i_sosudov/klopidogrel_1/121086/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №7",
+     "address": "г. Бишкек, Токтогула, 93",
+     "price": 525,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_serdtsa_i_sosudov/klopidogrel_1/121086/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Креон 10000 №20 капсулы",
+   "url": "https://apteki.kg/medicine/kreon-10000-20-kapsuly",
+   "note": "Панкреатин · Капсулы",
+   "category": "Лекарственные средства",
+   "minPrice": 399,
+   "maxPrice": 399,
+   "pharmacies": 117,
+   "offers": [
+    {
+     "pharmacy": "Аптека №1",
+     "address": "г. Бишкек, Байтик Баатыра, 3/1",
+     "price": 399,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/fermenty_dlya_uluchsheniya_pishchevareniya/65114/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №2",
+     "address": "г. Бишкек, Токомбаева, 53/1",
+     "price": 399,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/fermenty_dlya_uluchsheniya_pishchevareniya/65114/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №3",
+     "address": "г. Бишкек, Байтик Баатыра, 51",
+     "price": 399,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/fermenty_dlya_uluchsheniya_pishchevareniya/65114/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №4",
+     "address": "г. Бишкек, Московская, 134",
+     "price": 399,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/fermenty_dlya_uluchsheniya_pishchevareniya/65114/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Урсосан 250 мг №10 капсулы",
+   "url": "https://apteki.kg/medicine/ursosan-250-mg-10-kapsuly",
+   "note": "Урсодезоксихолевая кислота",
+   "category": "Печень и желчевыводящие пути",
+   "minPrice": 316,
+   "maxPrice": 316,
+   "pharmacies": 98,
+   "offers": [
+    {
+     "pharmacy": "Аптека №1",
+     "address": "г. Бишкек, Байтик Баатыра, 3/1",
+     "price": 316,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/dlya_pochek/65757/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №2",
+     "address": "г. Бишкек, Токомбаева, 53/1",
+     "price": 316,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/dlya_pochek/65757/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №3",
+     "address": "г. Бишкек, Байтик Баатыра, 51",
+     "price": 316,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/dlya_pochek/65757/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №5",
+     "address": "г. Бишкек, Тоголок Молдо, 25",
+     "price": 316,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/dlya_pochek/65757/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Урсосан 250 мг №50 капсулы",
+   "url": "https://apteki.kg/medicine/ursosan-250-mg-50-kapsuly",
+   "note": "Урсодезоксихолевая кислота",
+   "category": null,
+   "minPrice": 1566,
+   "maxPrice": 1566,
+   "pharmacies": 117,
+   "offers": []
+  },
+  {
+   "name": "Мезим форте №20 таблетки",
+   "url": "https://apteki.kg/medicine/mezim-forte-20-tabletki",
+   "note": "Панкреатин",
+   "category": null,
+   "minPrice": 134,
+   "maxPrice": 139,
+   "pharmacies": 117,
+   "offers": []
+  },
+  {
+   "name": "Линекс №16 капсулы",
+   "url": "https://apteki.kg/medicine/lineks-16-kapsuly",
+   "note": "Лебенин",
+   "category": "Дисбактериоз и диарея",
+   "minPrice": 726,
+   "maxPrice": 732,
+   "pharmacies": 115,
+   "offers": [
+    {
+     "pharmacy": "Аптека №1",
+     "address": "г. Бишкек, Байтик Баатыра, 3/1",
+     "price": 726,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/uluchshenie_mikroflory/65140/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №2",
+     "address": "г. Бишкек, Токомбаева, 53/1",
+     "price": 726,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/uluchshenie_mikroflory/65140/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №3",
+     "address": "г. Бишкек, Байтик Баатыра, 51",
+     "price": 726,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/uluchshenie_mikroflory/65140/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №4",
+     "address": "г. Бишкек, Московская, 134",
+     "price": 726,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/uluchshenie_mikroflory/65140/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Энтерол 250 мг №10 капсулы",
+   "url": "https://apteki.kg/medicine/enterol-250-mg-10-kapsuly",
+   "note": "Сахаромицеты буларди",
+   "category": "Дисбактериоз и диарея",
+   "minPrice": 564,
+   "maxPrice": 564,
+   "pharmacies": 113,
+   "offers": [
+    {
+     "pharmacy": "Аптека №1",
+     "address": "г. Бишкек, Байтик Баатыра, 3/1",
+     "price": 564,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/uluchshenie_mikroflory/65628/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №2",
+     "address": "г. Бишкек, Токомбаева, 53/1",
+     "price": 564,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/uluchshenie_mikroflory/65628/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №3",
+     "address": "г. Бишкек, Байтик Баатыра, 51",
+     "price": 564,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/uluchshenie_mikroflory/65628/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №4",
+     "address": "г. Бишкек, Московская, 134",
+     "price": 564,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_zheludka_i_pishchevareniya_1/uluchshenie_mikroflory/65628/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Канефрон Н №60 таблетки",
+   "url": "https://apteki.kg/medicine/kanefron-n-60-tabletki",
+   "note": "Канефрон Н (растительный) · Таблетки",
+   "category": null,
+   "minPrice": 1030,
+   "maxPrice": 1030,
+   "pharmacies": 117,
+   "offers": []
+  },
+  {
+   "name": "Аква Марис 30 мл спрей",
+   "url": "https://apteki.kg/medicine/akva-maris-30-ml-sprey",
+   "note": "Морская вода",
+   "category": null,
+   "minPrice": 556,
+   "maxPrice": 556,
+   "pharmacies": 102,
+   "offers": []
+  },
+  {
+   "name": "Мирамистин 0,01% 50 мл",
+   "url": "https://apteki.kg/medicine/miramistin-0-01-50-ml",
+   "note": "Мирамистин",
+   "category": null,
+   "minPrice": 685,
+   "maxPrice": 744,
+   "pharmacies": 146,
+   "offers": []
+  },
+  {
+   "name": "Хлоргексидин биглюконат 0,05% 100 мл раствор",
+   "url": "https://apteki.kg/medicine/hlorgeksidin-biglyukonat-0-05-100-ml-rastvor",
+   "note": "Хлоргексидин · Раствор",
+   "category": "Антисептики",
+   "minPrice": 18,
+   "maxPrice": 26,
+   "pharmacies": 157,
+   "offers": [
+    {
+     "pharmacy": "Аптека №1",
+     "address": "г. Бишкек, Байтик Баатыра, 3/1",
+     "price": 18,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/antiseptiki/rastvory_1/65576/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №2",
+     "address": "г. Бишкек, Токомбаева, 53/1",
+     "price": 18,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/antiseptiki/rastvory_1/65576/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №3",
+     "address": "г. Бишкек, Байтик Баатыра, 51",
+     "price": 18,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/antiseptiki/rastvory_1/65576/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №4",
+     "address": "г. Бишкек, Московская, 134",
+     "price": 18,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/antiseptiki/rastvory_1/65576/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Левомеколь 40 г мазь",
+   "url": "https://apteki.kg/medicine/levomekol-40-mg-1-maz",
+   "note": "Хлорамфеникол + метилурацил · Мазь",
+   "category": "Лекарственные средства",
+   "minPrice": 235,
+   "maxPrice": 235,
+   "pharmacies": 117,
+   "offers": [
+    {
+     "pharmacy": "Аптека №1",
+     "address": "г. Бишкек, Байтик Баатыра, 3/1",
+     "price": 235,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/ranozazhivlyayushchie/s_pantenolom/65129/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №2",
+     "address": "г. Бишкек, Токомбаева, 53/1",
+     "price": 235,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/ranozazhivlyayushchie/s_pantenolom/65129/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №3",
+     "address": "г. Бишкек, Байтик Баатыра, 51",
+     "price": 235,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/ranozazhivlyayushchie/s_pantenolom/65129/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №4",
+     "address": "г. Бишкек, Московская, 134",
+     "price": 235,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/ranozazhivlyayushchie/s_pantenolom/65129/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Орсидекс (тобрамицин + дексаметазон) 5 мл глазные капли",
+   "url": "https://apteki.kg/medicine/orsideks-tobramicin-deksametazon-5-ml-kapli-glaz",
+   "note": "Тобрамицин + дексаметазон · Капли",
+   "category": "Лекарственные средства",
+   "minPrice": 562,
+   "maxPrice": 562,
+   "pharmacies": 53,
+   "offers": [
+    {
+     "pharmacy": "Аптека №83",
+     "address": "г. Бишкек, Токомбаева, 17/2",
+     "price": 562,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_lecheniya_glaz/deksametazon_glaznye_kapli/99011/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №51",
+     "address": "г. Бишкек, проспект Дэн Сяопина, 181",
+     "price": 562,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_lecheniya_glaz/deksametazon_glaznye_kapli/99011/",
+     "buyLabel": "Фармамир"
+    },
+    {
+     "pharmacy": "Аптека №55",
+     "address": "г. Бишкек, Садырбаева, 107",
+     "price": 562,
+     "buyUrl": "https://farmamir.kg/catalog/lekarstva/dlya_lecheniya_glaz/deksametazon_glaznye_kapli/99011/",
+     "buyLabel": "Фармамир"
+    }
+   ]
+  },
+  {
+   "name": "Фолиевая кислота 1 мг №50 таблетки",
+   "url": "https://apteki.kg/medicine/folievaya-kislota-1-mg-50-tabletki",
+   "note": "Фолиевая кислота",
+   "category": null,
+   "minPrice": 44,
+   "maxPrice": 96,
+   "pharmacies": 117,
+   "offers": []
+  },
+  {
+   "name": "Йодомарин 200 мкг №100 таблетки",
+   "url": "https://apteki.kg/medicine/yodomarin-200-mkg-100-tabletki",
+   "note": "Калия йодид",
+   "category": null,
+   "minPrice": 386,
+   "maxPrice": 386,
+   "pharmacies": 115,
+   "offers": []
+  },
+  {
+   "name": "Риномарис 0,05% 15 мл назальный спрей",
+   "url": "https://apteki.kg/medicine/rinomaris-0-05-15ml-nazalnyy-sprey",
+   "note": "Ксилометазолин",
+   "category": null,
+   "minPrice": 375,
+   "maxPrice": 375,
+   "pharmacies": 59,
+   "offers": []
+  }
+ ]
+}
