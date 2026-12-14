@@ -5,17 +5,33 @@ import java.util.regex.Pattern;
 
 /** Срочность визита. EMERGENCY ставят только красные флаги, остальное здесь по правилам. */
 public enum Urgency {
-    EMERGENCY("Срочно: звоните 103", "Не ждите записи. Звоните 103 или езжайте в приёмное отделение."),
-    TODAY("Сегодня", "Покажитесь врачу сегодня: дежурная клиника, травмпункт или приёмный покой."),
-    SOON("В ближайшие 1–3 дня", "Запишитесь на приём в ближайшие дни. Если станет хуже, звоните 103."),
-    ROUTINE("Планово, в течение 1–2 недель", "Можно записаться в удобное время.");
+    EMERGENCY("Срочно: звоните 103", "Не ждите записи. Звоните 103 или езжайте в приёмное отделение.",
+            "Шашылыш: 103кө чалыңыз", "Жазылууну күтпөңүз. 103кө чалыңыз же кабыл алуу бөлүмүнө барыңыз."),
+    TODAY("Сегодня", "Покажитесь врачу сегодня: дежурная клиника, травмпункт или приёмный покой.",
+            "Бүгүн", "Бүгүн эле дарыгерге көрүнүңүз: кезметчи клиника, травмпункт же кабыл алуу бөлүмү."),
+    SOON("В ближайшие 1–3 дня", "Запишитесь на приём в ближайшие дни. Если станет хуже, звоните 103.",
+            "Жакынкы 1–3 күндө", "Жакынкы күндөрү кабыл алууга жазылыңыз. Абалыңыз начарласа, 103кө чалыңыз."),
+    ROUTINE("Планово, в течение 1–2 недель", "Можно записаться в удобное время.",
+            "Пландуу, 1–2 жуманын ичинде", "Ыңгайлуу убакытка жазылсаңыз болот.");
 
     public final String label;
     public final String advice;
+    private final String labelKg;
+    private final String adviceKg;
 
-    Urgency(String label, String advice) {
+    Urgency(String label, String advice, String labelKg, String adviceKg) {
         this.label = label;
         this.advice = advice;
+        this.labelKg = labelKg;
+        this.adviceKg = adviceKg;
+    }
+
+    public String label(boolean kg) {
+        return kg ? labelKg : label;
+    }
+
+    public String advice(boolean kg) {
+        return kg ? adviceKg : advice;
     }
 
     private static final Pattern TODAY_P = Pattern.compile(

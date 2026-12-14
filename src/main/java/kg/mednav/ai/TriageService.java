@@ -17,7 +17,7 @@ public class TriageService {
     public static final double CONFIDENCE_THRESHOLD = 0.5;
 
     private static final Pattern CHILD = Pattern.compile(
-        "ребен|ребён|сын|доч|малыш|грудни|младен|балам|баланын|баламдын|кызым|уулум|детск",
+        "ребен|ребён|(?<!\\p{L})сын(?:у|а|ом|ишк\\S*|ок|ка|ку)?(?!\\p{L})|доч|малыш|грудни|младен|балам|баланын|баламдын|кызым|уулум|детск",
         Pattern.UNICODE_CASE | Pattern.CASE_INSENSITIVE);
     private static final Pattern NOT_CHILD = Pattern.compile("хоч\\S* ребен|хотим ребен|планир|беремен|кош бойлуу",
         Pattern.UNICODE_CASE | Pattern.CASE_INSENSITIVE);
@@ -55,10 +55,49 @@ public class TriageService {
         return new Context(sex, age, child);
     }
 
+    /**
+     * Опорные слова: орган или состояние, которые однозначно указывают на специалиста («зуб», «глаз», «беременна»,
+     * «яичко»). Модель учится на частях слов и может не узнать редкую форму, поэтому такие слова добавляют
+     * вероятность своей специальности. Остальное решает модель.
+     */
+    private static final Map<String, Pattern> ANCHORS = new LinkedHashMap<>();
+    private static final double ANCHOR_BOOST = 0.25;
+
+    static {
+        anchor("dentist", "зуб|зубн|десн|\\bтиш|пломб|флюс");
+        anchor("ophthalmologist", "глаз|зрени|\\bвиж|видеть|\\bкөз|ячмен|конъюнктив|\\bвеко|веки");
+        anchor("ent", "\\bух[оау]\\b|\\bуш[иа]|\\bушах|слух|\\bкулаг|кулак|гланд|гайморит|миндалин");
+        anchor("gynecologist", "беремен|месячн|этек кир|кош бойл|выкидыш|\\bматк|яичник|молочниц");
+        anchor("urologist", "яичк|мошонк|простат|потенци|эрекц|\\bзаар|\\bмоч[аиуе]\\b|мочеиспуск|писать|писаю");
+        anchor("dermatologist", "\\bкож[аиуе]|сыпь|прыщ|родинк|\\bтери|бородавк|лишай|экзем|псориаз|облысен|волос|\\bчач");
+        anchor("psychotherapist", "тревог|депресс|паническ|\\bуйку|бессонн|уснуть|\\bкөңүл|выгоран");
+        anchor("cardiologist", "\\bпульс|сердц|\\bжүрөк|жүрөгү|аритми|тахикард");
+        anchor("endocrinologist", "диабет|\\bсахар|\\bкант\\b|щитовид|калкан без|инсулин");
+        anchor("pulmonologist", "ковид|covid|\\bастм|мокрот|\\bөпкө|бронх|балкык");
+        anchor("neurologist", "\\bвиск|мигрен|седалищ|межпозвон|\\bбаш(ым)? айлан");
+    }
+
+    private static void anchor(String id, String regex) {
+        ANCHORS.put(id, Pattern.compile(regex, Pattern.UNICODE_CASE | Pattern.CASE_INSENSITIVE));
+    }
+
+    static Set<String> anchors(String text) {
+        String t = text.toLowerCase().replace('ё', 'е');
+        Set<String> out = new LinkedHashSet<>();
+        ANCHORS.forEach((id, p) -> { if (p.matcher(t).find()) out.add(id); });
+        return out;
+    }
+
     /** Модель ранжирует специальности, правила учитывают контекст: детям педиатр, мужчинам не гинеколог. */
     public static List<Map.Entry<String, Double>> ranked(String text, NaiveBayesClassifier model) {
         Context ctx = context(text);
         List<Map.Entry<String, Double>> probs = new ArrayList<>(model.predict(text));
+        Set<String> anchored = anchors(text);
+        if (!anchored.isEmpty()) {
+            double boost = ANCHOR_BOOST / anchored.size();
+            probs.replaceAll(e -> anchored.contains(e.getKey()) ? Map.entry(e.getKey(), e.getValue() + boost) : e);
+            probs.sort(Map.Entry.<String, Double>comparingByValue().reversed());
+        }
         if ("m".equals(ctx.sex())) probs.removeIf(e -> e.getKey().equals("gynecologist"));
         probs.removeIf(e -> e.getKey().equals("pediatrician"));
         // После удаления классов перенормируем, чтобы проценты в интерфейсе складывались честно.
@@ -87,8 +126,12 @@ public class TriageService {
     public static final double GENERAL_THRESHOLD = 0.2;
 
     public Result triage(String text) {
+        return triage(text, false);
+    }
+
+    public Result triage(String text, boolean kg) {
         NaiveBayesClassifier model = models.current();
-        List<RedFlagRules.Flag> flags = RedFlagRules.check(text);
+        List<RedFlagRules.Flag> flags = RedFlagRules.check(text, kg);
         Urgency urgency = Urgency.of(text, flags);
         Context ctx = context(text);
         List<Map.Entry<String, Double>> probs = ranked(text, model);
@@ -103,7 +146,7 @@ public class TriageService {
         Specialty best = general ? data.specialty("therapist") : top.get(0).specialty();
         List<String> why = general ? List.of() : model.explain(text, top.get(0).specialty().id(), 3);
         String id = models.logReferral(text, best.id(), conf);
-        return new Result(id, text, best, conf, top, urgency.name(), urgency.label, urgency.advice, flags,
+        return new Result(id, text, best, conf, top, urgency.name(), urgency.label(kg), urgency.advice(kg), flags,
                 urgency == Urgency.EMERGENCY, ctx.child(), unsure && flags.isEmpty(), general, ctx.sex(), ctx.age(),
                 why, models.currentVersion());
     }

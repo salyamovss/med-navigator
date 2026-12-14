@@ -44,6 +44,10 @@ public class LabAnalyzer {
     }
 
     public Result parse(String text) {
+        return parse(text, false);
+    }
+
+    public Result parse(String text, boolean kg) {
         Map<String, Item> items = new LinkedHashMap<>();
         List<String> unrecognized = new ArrayList<>();
         for (String raw : text.split("\\r?\\n")) {
@@ -81,29 +85,31 @@ public class LabAnalyzer {
                 double b = num(um.group(1));
                 if (b < norm.high() * 3 && b > norm.high() / 3) { low = 0; high = b; fromBlank = true; }
             }
-            items.put(norm.id(), evaluate(norm, value, low, high, fromBlank));
+            items.put(norm.id(), evaluate(norm, value, low, high, fromBlank, kg));
         }
-        return recommend(new ArrayList<>(items.values()), unrecognized);
+        return recommend(new ArrayList<>(items.values()), unrecognized, kg);
     }
 
-    private Item evaluate(LabNorm n, double value, double low, double high, boolean fromBlank) {
+    private Item evaluate(LabNorm n, double value, double low, double high, boolean fromBlank, boolean kg) {
         String status = value < low ? "LOW" : value > high ? "HIGH" : "NORMAL";
         int dev = 0;
-        String text = "В норме.";
+        String text = kg ? "Нормада." : "В норме.";
         String doctor = null;
         if (status.equals("LOW")) {
             dev = (int) Math.round((low - value) / Math.max(low, 1e-9) * 100);
-            text = n.lowText().isBlank() ? "Ниже нормы." : n.lowText();
+            String t = kg ? n.lowTextKg() : n.lowText();
+            text = t == null || t.isBlank() ? (kg ? "Нормадан төмөн." : "Ниже нормы.") : t;
             if (n.lowWeight() > 0) doctor = n.lowDoctor();
         } else if (status.equals("HIGH")) {
             dev = (int) Math.round((value - high) / Math.max(high, 1e-9) * 100);
-            text = n.highText().isBlank() ? "Выше нормы." : n.highText();
+            String t = kg ? n.highTextKg() : n.highText();
+            text = t == null || t.isBlank() ? (kg ? "Нормадан жогору." : "Выше нормы.") : t;
             if (n.highWeight() > 0) doctor = n.highDoctor();
         }
-        return new Item(n.id(), n.name(), value, n.unit(), low, high, fromBlank, status, dev, text, doctor);
+        return new Item(n.id(), kg ? n.nameKg() : n.name(), value, n.unit(), low, high, fromBlank, status, dev, text, doctor);
     }
 
-    private Result recommend(List<Item> items, List<String> unrecognized) {
+    private Result recommend(List<Item> items, List<String> unrecognized, boolean kg) {
         Map<String, Double> score = new HashMap<>();
         Map<String, List<String>> why = new HashMap<>();
         int maxDev = 0;
@@ -117,16 +123,17 @@ public class LabAnalyzer {
             double s = w * (1 + Math.min(i.deviationPct(), 100) / 100.0);
             score.merge(i.doctor(), s, Double::sum);
             why.computeIfAbsent(i.doctor(), k -> new ArrayList<>())
-               .add(i.name() + (i.status().equals("LOW") ? " понижен" : " повышен"));
+               .add(i.name() + (kg ? (i.status().equals("LOW") ? " төмөн" : " жогору")
+                       : (i.status().equals("LOW") ? " понижен" : " повышен")));
             maxDev = Math.max(maxDev, i.deviationPct());
         }
         List<String> ranked = score.entrySet().stream()
                 .sorted(Map.Entry.<String, Double>comparingByValue().reversed()).map(Map.Entry::getKey).toList();
         Specialty rec = data.specialty(ranked.isEmpty() ? "therapist" : ranked.get(0));
         List<Specialty> also = ranked.stream().skip(1).limit(2).map(data::specialty).toList();
-        List<String> reasons = ranked.isEmpty() ? List.of("Все распознанные показатели в норме")
+        List<String> reasons = ranked.isEmpty() ? List.of(kg ? "Таанылган көрсөткүчтөрдүн баары нормада" : "Все распознанные показатели в норме")
                 : why.get(ranked.get(0));
         Urgency u = ranked.isEmpty() ? Urgency.ROUTINE : maxDev >= 60 ? Urgency.SOON : Urgency.ROUTINE;
-        return new Result(items, rec, also, reasons, u.name(), u.label, u.advice, unrecognized);
+        return new Result(items, rec, also, reasons, u.name(), u.label(kg), u.advice(kg), unrecognized);
     }
 }

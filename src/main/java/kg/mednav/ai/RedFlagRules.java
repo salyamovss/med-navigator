@@ -12,6 +12,27 @@ import java.util.regex.Pattern;
 public final class RedFlagRules {
     public record Flag(String id, String message) {}
 
+    private static final java.util.Map<String, String> KG = java.util.Map.ofEntries(
+        java.util.Map.entry("chest", "Көкүрөктөгү оору же кысылуу колго, жаакка берсе же муздак тер чыкса: инфаркт болушу мүмкүн"),
+        java.util.Map.entry("chest_severe", "Төш сөөгүнүн артындагы күтүлбөгөн катуу оору"),
+        java.util.Map.entry("stroke", "Инсульттун белгилери: жүз кыйшайышы, дененин жарымы уюп калышы, сүйлөө бузулушу"),
+        java.util.Map.entry("breath", "Дем алуунун оор бузулушу"),
+        java.util.Map.entry("bleeding", "Коркунучтуу кан агуу"),
+        java.util.Map.entry("conscious", "Эс-учун жоготуу"),
+        java.util.Map.entry("seizure", "Талма (тырышуу)"),
+        java.util.Map.entry("fever", "Өтө жогорку ысытма же наристедеги ысытма"),
+        java.util.Map.entry("headache", "Күтүлбөгөн өтө катуу баш оору"),
+        java.util.Map.entry("suicide", "Өзүнө кол салуу ойлору: азыр эле ишеним телефонуна же 103кө чалыңыз"),
+        java.util.Map.entry("anaphylaxis", "Тамактын же тилдин шишиги: анафилаксия болушу мүмкүн"),
+        java.util.Map.entry("swallowed", "Коркунучтуу нерсе жутулган"),
+        java.util.Map.entry("head_injury", "Коркунучтуу белгилери бар баш жаракаты"),
+        java.util.Map.entry("rash", "Басканда агарбаган исиркек жана ысытма"),
+        java.util.Map.entry("abdomen", "«Курч ич»: ич таштай катуу жана катуу оорут"),
+        java.util.Map.entry("dka", "Кант өтө жогору же ацетондун жыты"),
+        java.util.Map.entry("torsion", "Энедеги күтүлбөгөн катуу оору же тез шишик: буралуу болушу мүмкүн, саат эсеп менен"),
+        java.util.Map.entry("burn", "Кеңири күйүк")
+    );
+
     private record Rule(String id, String message, Pattern pattern) {}
 
     private static Rule r(String id, String message, String regex) {
@@ -49,9 +70,14 @@ public final class RedFlagRules {
     private RedFlagRules() {}
 
     public static List<Flag> check(String text) {
+        return check(text, false);
+    }
+
+    public static List<Flag> check(String text, boolean kg) {
         String t = text.toLowerCase().replace('ё', 'е');
         List<Flag> out = new ArrayList<>();
-        for (Rule rule : RULES) if (rule.pattern().matcher(t).find()) out.add(new Flag(rule.id(), rule.message()));
+        for (Rule rule : RULES)
+            if (rule.pattern().matcher(t).find()) out.add(new Flag(rule.id(), kg ? KG.get(rule.id()) : rule.message()));
         return out;
     }
 }

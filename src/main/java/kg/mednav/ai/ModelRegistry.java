@@ -24,7 +24,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Component
 public class ModelRegistry {
     public record Referral(String id, String time, String text, String predicted, double confidence,
-                           String doctorLabel) {}
+                           String doctorLabel, String labeledBy) {}
 
     public record Version(String version, String trainedAt, int baseExamples, int doctorExamples,
                           double top1, double top3, boolean promoted, String note) {}
@@ -33,6 +33,12 @@ public class ModelRegistry {
 
     private final List<Example> base = forClassifier(DataStore.readExamples("datasets/train.tsv"));
     private final List<Example> test = DataStore.readExamples("datasets/test.tsv");
+    /** Живые формулировки (разговорные, с ошибками, на кыргызском): по ним искали ошибки модели. */
+    private final List<Example> realistic = DataStore.readExamples("datasets/realistic.tsv");
+    /** Новые живые формулировки, написанные после исправлений: на них модель не настраивали. */
+    private final List<Example> holdout = DataStore.readExamples("datasets/realistic_holdout.tsv");
+    /** Третий набор: написан последним и проверен один раз, без подстройки модели под него. */
+    private final List<Example> fresh = DataStore.readExamples("datasets/realistic_holdout2.tsv");
     private final List<Example> feedback = new CopyOnWriteArrayList<>();
     private final List<Referral> referrals = new CopyOnWriteArrayList<>();
     private final List<Version> versions = new CopyOnWriteArrayList<>();
@@ -65,12 +71,15 @@ public class ModelRegistry {
     public NaiveBayesClassifier current() { return current; }
     public String currentVersion() { return currentVersion; }
     public List<Example> testSet() { return test; }
+    public List<Example> realisticSet() { return realistic; }
+    public List<Example> holdoutSet() { return holdout; }
+    public List<Example> freshSet() { return fresh; }
     public List<Version> versions() { return versions; }
     public int feedbackCount() { return feedback.size(); }
 
     public String logReferral(String text, String predicted, double confidence) {
         String id = "R" + referralSeq.incrementAndGet();
-        referrals.add(0, new Referral(id, now(), text, predicted, confidence, null));
+        referrals.add(0, new Referral(id, now(), text, predicted, confidence, null, null));
         if (referrals.size() > 200) referrals.remove(referrals.size() - 1);
         return id;
     }
@@ -78,11 +87,12 @@ public class ModelRegistry {
     public List<Referral> referrals() { return referrals; }
 
     /** Отметка врача. correct = правильная специальность (может совпадать с предсказанной). */
-    public synchronized void addFeedback(String referralId, String text, String correct) {
+    public synchronized void addFeedback(String referralId, String text, String correct, String doctorName) {
         for (int i = 0; i < referrals.size(); i++) {
             Referral r = referrals.get(i);
             if (r.id().equals(referralId)) {
-                referrals.set(i, new Referral(r.id(), r.time(), r.text(), r.predicted(), r.confidence(), correct));
+                if (r.doctorLabel() != null) throw new IllegalStateException("Это направление уже отмечено");
+                referrals.set(i, new Referral(r.id(), r.time(), r.text(), r.predicted(), r.confidence(), correct, doctorName));
                 text = r.text();
             }
         }
