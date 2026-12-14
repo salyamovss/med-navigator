@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Генератор ДЕМО-данных для Мед-навигатора.
 
-Клиники, цены, отзывы и слоты здесь синтетические (правила хакатона это разрешают).
-Названия частных клиник выдуманы; улицы и районы Бишкека настоящие, координаты приблизительные.
+Клиники настоящие: названия, адреса и координаты из OpenStreetMap (см. GOV_REAL, PRIVATE_REAL).
+Цены, ФИО врачей, отзывы и слоты синтетические (правила хакатона это разрешают).
 Запуск: python3 tools/generate_data.py  (перезаписывает src/main/resources/data/*.json)
 """
 import json
@@ -52,32 +52,85 @@ STREETS = {
 GOV_SPECS = ["therapist", "pediatrician", "gynecologist", "neurologist", "surgeon",
              "ophthalmologist", "ent", "endocrinologist", "cardiologist", "dentist"]
 
-PRIVATE = [
-    ("«Ала-Арча Мед»", ["therapist", "cardiologist", "neurologist", "endocrinologist", "gastroenterologist", "ent"]),
-    ("«Тоо Медикал»", ["therapist", "endocrinologist", "gynecologist", "urologist", "dermatologist"]),
-    ("«Чынар Клиник»", ["pediatrician", "ent", "allergist", "neurologist", "ophthalmologist"]),
-    ("«Береке Мед»", ["therapist", "gastroenterologist", "hematologist", "nephrologist", "rheumatologist"]),
-    ("«Бактылуу Бала»", ["pediatrician", "ent", "allergist", "dermatologist", "neurologist"]),
-    ("«Сапат Диагностик»", ["therapist", "cardiologist", "endocrinologist", "hematologist", "pulmonologist"]),
-    ("«Жибек Мед»", ["gynecologist", "urologist", "endocrinologist", "dermatologist"]),
-    ("«Кутман Кардио»", ["cardiologist", "therapist", "neurologist", "nephrologist"]),
-    ("«Нур-Көз»", ["ophthalmologist"]),
-    ("«Таза Ден»", ["dentist"]),
-    ("«Эне-Бала»", ["gynecologist", "pediatrician", "endocrinologist"]),
-    ("«Акылман Клиник»", ["neurologist", "psychotherapist", "therapist"]),
-    ("«Арстан Ортопед»", ["traumatologist", "surgeon", "rheumatologist", "neurologist"]),
-    ("«Медина Плюс»", ["therapist", "gastroenterologist", "endocrinologist", "ent", "dermatologist", "urologist"]),
-    ("«Көк-Жар Клиник»", ["therapist", "pediatrician", "gynecologist", "dentist"]),
-    ("«Ала-Тоо Лаб и Клиника»", ["therapist", "hematologist", "endocrinologist", "nephrologist"]),
-    ("«Тынчтык»", ["psychotherapist", "neurologist"]),
-    ("«Бийик Мед»", ["pulmonologist", "allergist", "therapist", "cardiologist"]),
-    ("«Жаңы Дем»", ["pulmonologist", "ent", "allergist"]),
-    ("«Ыраман Дерма»", ["dermatologist", "allergist"]),
-    ("«Сезим Мед»", ["gastroenterologist", "surgeon", "therapist", "urologist"]),
-    ("«Нурлан Хирургия»", ["surgeon", "traumatologist", "urologist"]),
-    ("«Айкол Мед»", ["therapist", "cardiologist", "endocrinologist", "neurologist", "gastroenterologist", "gynecologist", "pediatrician"]),
-    ("«Байтерек Клиник»", ["rheumatologist", "endocrinologist", "therapist", "traumatologist"]),
+# Реальные клиники Бишкека из OpenStreetMap (© участники OpenStreetMap, ODbL), выгрузка через
+# Nominatim 14.12.2026: название, адрес, район, координаты, телефон и часы, если они есть в OSM.
+# Направления врачей подобраны по профилю клиники; цены, ФИО врачей и отзывы остаются ДЕМО.
+# (название, адрес, район, lat, lon, телефон, часы OSM, osm-id, направления)
+G = GOV_SPECS
+GOV_REAL = [
+    ("Центр семейной медицины №1", "Киевская ул.", "Ленинский", 42.87669, 74.56394, "", "", "n2918358311"),
+    ("ЦСМ №2", "ул. Курчатова (Джал)", "Ленинский", 42.84225, 74.5641, "", "", "n1754753794"),
+    ("Центр семейной медицины №3", "ул. Якова Логвиненко, 30/1", "Первомайский", 42.88228, 74.59867, "", "", "n1723737067"),
+    ("ЦСМ №4", "ул. Ибраимова, 181", "Свердловский", 42.8837, 74.6177, "", "", "n685060832"),
+    ("Центр семейной медицины №6", "ул. Жукеева-Пудовкина, 75", "Октябрьский", 42.83915, 74.61417, "", "", "n1788778959"),
+    ("Центр семейной медицины №7", "Киевская ул., 154", "Первомайский", 42.87506, 74.58933, "", "", "n667994889"),
+    ("Центр семейной медицины №8", "пр. Чуй, 18/1", "Свердловский", 42.87455, 74.62935, "", "", "w48226456"),
+    ("Поликлиника №9", "ул. Курманжан датка, 111", "Свердловский", 42.882, 74.63747, "", "", "w48169541"),
+    ("Центр семейной медицины №12", "ул. Ак-Кайын", "Ленинский", 42.83988, 74.54775, "", "", "n10774687293"),
+    ("Центр семейной медицины №13", "ул. Токтогула", "Ленинский", 42.87335, 74.5725, "", "", "n3360871180"),
+    ("ЦСМ №15", "мкр Тунгуч (по карте)", "Октябрьский", 42.82599, 74.62403, "+996 312 42-69-62", "", "n1221376703"),
+    ("ЦСМ №16", "ул. Панфилова", "Первомайский", 42.84769, 74.59865, "", "", "n1225401920"),
+    ("ЦСМ №18", "ул. Тыныстанова, 1", "Октябрьский", 42.8388, 74.60557, "", "", "n1333612473"),
+    ("ЦСМ №19", "Октябрьский р-н (по карте)", "Октябрьский", 42.83511, 74.62753, "", "", "n1224278475"),
+    ("Городская поликлиника студентов", "ул. Рыскулова, 8", "Первомайский", 42.87832, 74.59037, "", "", "n1119809672"),
 ]
+MULTI = ["therapist", "cardiologist", "neurologist", "endocrinologist", "gastroenterologist", "ent",
+         "gynecologist", "urologist", "dermatologist", "ophthalmologist", "pulmonologist", "allergist",
+         "rheumatologist", "nephrologist", "hematologist", "traumatologist", "surgeon", "psychotherapist"]
+PRIVATE_REAL = [
+    ("Бейиш МЦ", "пр. Чуй, 122а", "Первомайский", 42.87558, 74.60159, "", "", "n4778145931", None),
+    ("Неомед", "ул. Сагынбая, 46", "Первомайский", 42.87124, 74.602, "", "Mo-Sa 08:00-18:00", "w64441687", None),
+    ("Мама Доктор", "ул. Орозбекова", "Первомайский", 42.88216, 74.6031, "+996 508 766 555", "Mo-Su 09:00-24:00", "n14218803373", ["pediatrician", "ent", "allergist", "neurologist"]),
+    ("Acibadem", "ул. Сагымбая, 101", "Первомайский", 42.87079, 74.60701, "+996 312 624 588", "Mo-Fr 09:00-18:00", "n11255212379", None),
+    ("КардиоМед", "ул. Тоголок Молдо, 14", "Первомайский", 42.87223, 74.59546, "+996 312 62-62-88", "Mo-Fr 08:00-17:00", "n4716940281", ["cardiologist", "therapist", "nephrologist"]),
+    ("Диагностический центр MediPark", "ул. Боконбаева", "Первомайский", 42.86697, 74.6016, "", "", "n2574207729", None),
+    ("Медицинский центр «Надежда»", "ул. Усенбаева, 52", "Свердловский", 42.87015, 74.61245, "+996 312 900-517", "", "n3994389457", None),
+    ("Медицинский центр доктора Громовой", "ул. Тыныстанова, 160а", "Свердловский", 42.88536, 74.60949, "", "", "n4212460400", None),
+    ("Центр андрологии и урологии", "ул. Боконбаева", "Первомайский", 42.866, 74.59637, "", "", "n5621239021", ["urologist", "nephrologist"]),
+    ("Корейский медцентр", "ул. Боконбаева", "Первомайский", 42.86708, 74.59472, "", "", "w156416700", None),
+    ("Поликлиника 312", "ул. Исанова, 60", "Первомайский", 42.87344, 74.59106, "", "", "n4613497309", None),
+    ("Турмеда Азия", "ул. Токтогула, 68A", "Свердловский", 42.87191, 74.6161, "", "", "n3417272157", None),
+    ("Золотое яблоко", "ул. Исанова, 25а", "Первомайский", 42.87033, 74.59131, "", "", "n11136260332", None),
+    ("Юни Клиник", "ул. Ибраимова, 29а", "Свердловский", 42.86552, 74.61749, "", "", "n5581999686", None),
+    ("Радуга", "ул. Турусбекова, 122а", "Ленинский", 42.88268, 74.58513, "+996 555 053 350", "", "n11126763042", ["gynecologist", "endocrinologist"]),
+    ("Китайский медицинский центр", "ул. Суюмбаева, 123/5", "Свердловский", 42.87652, 74.62459, "", "", "n11251858522", ["therapist", "neurologist", "rheumatologist"]),
+    ("Кроха", "ул. Ибраимова, 84", "Свердловский", 42.87292, 74.61666, "", "", "n4558386995", ["pediatrician", "ent", "allergist"]),
+    ("Малыш, детская поликлиника", "ул. Туголбай Ата, 67/1", "Первомайский", 42.86437, 74.60914, "", "", "n1838572822", ["pediatrician", "ent", "neurologist", "dermatologist"]),
+    ("К-мед", "ул. Гагарина", "Ленинский", 42.85202, 74.58109, "+996 312 214 433", "", "n12142216006", ["gynecologist", "urologist"]),
+    ("Авиценна", "ул. Жукеева-Пудовкина, 122", "Октябрьский", 42.84182, 74.61566, "+996 505 909 009", "", "n12148849141", None),
+    ("Ала-Тоо медицинский центр", "ул. Скрябина", "Октябрьский", 42.85035, 74.62372, "", "", "n3257658037", None),
+    ("MedCity", "ул. Калыка Акиева, 111", "Ленинский", 42.87937, 74.57824, "", "", "n11091340162", None),
+    ("Life Clinic", "ул. Байтик Баатыра, 70", "Первомайский", 42.85442, 74.60933, "", "", "n7050613344", None),
+    ("Медицинский центр «Эргэнэ»", "ул. Юдахина", "Ленинский", 42.85236, 74.57883, "", "Mo-Fr 08:00-18:00", "n4422400592", None),
+    ("Бишкек Кардио", "ул. Махатмы Ганди", "Ленинский", 42.84761, 74.5425, "", "", "n11893142869", ["cardiologist", "therapist"]),
+    ("Медицинский центр «Эдельвейс»", "пр. Токомбаева, 8/2", "Октябрьский", 42.82221, 74.61821, "", "", "n2180058522", None),
+    ("Клиника Асымбековой", "ул. Тыналиева, 18", "Ленинский", 42.83167, 74.56711, "", "", "w333988544", None),
+    ("Ваш Доктор", "ул. Ахунбаева, 232", "Ленинский", 42.84353, 74.55888, "", "", "w754861473", None),
+    ("Гармония", "ул. Токтогула, 216", "Ленинский", 42.87296, 74.58207, "", "", "n3699525344", None),
+    ("Кортекс МЦ", "ул. Ахунбаева, 131/1", "Первомайский", 42.84391, 74.59616, "", "", "n4694870305", ["neurologist", "psychotherapist", "therapist"]),
+    ("Нова-Мед", "ул. Курманжан датка, 266", "Свердловский", 42.88587, 74.63568, "", "", "n9223708965", None),
+    ("Клиника Прайм", "ул. Боконбаева, 202", "Ленинский", 42.86792, 74.58029, "", "", "n6907727185", None),
+    ("Banur Medical Centre", "ул. Суеркулова", "Октябрьский", 42.83952, 74.61577, "+996 551 975 110", "Mo-Fr 10:00-19:00", "n4423285492", None),
+    ("ОВИС-МЕД", "ул. Абая, 115/1", "Первомайский", 42.84499, 74.60111, "+996 312 54-86-66", "", "n1972570162", None),
+    ("Emsey Hospital", "ул. Медерова", "Октябрьский", 42.852, 74.62101, "", "", "n9050123117", None),
+    ("Lokman Hekim Medical Center", "ул. Ахунбаева, 92", "Октябрьский", 42.84187, 74.6139, "+996 502 260 260", "", "n14442391902", None),
+    ("Клиника Элдик", "ул. Боконбаева, 2/1", "Ленинский", 42.86816, 74.57407, "+996 312 65-20-79", "Mo-Fr 09:00-17:00; Sa 09:00-12:00", "n6114861786", ["therapist", "pediatrician", "gynecologist", "cardiologist"]),
+    ("КУБУЛ", "ул. Джунусалиева", "Ленинский", 42.84309, 74.58053, "+996 312 25-03-56", "", "n6132192085", None),
+    ("Госпиталь микрохирургии глаза доктора Исманкулова", "ул. Байтик Баатыра, 5", "Первомайский", 42.84575, 74.61214, "", "", "w52467005", ["ophthalmologist"]),
+    ("СтомДента", "ул. Боконбаева, 104А", "Первомайский", 42.86703, 74.61091, "+996 312 90-81-86", "Mo-Sa 08:00-19:00", "n2639209159", ["dentist"]),
+    ("Скин Клиник", "ул. Анкара, 1А", "Октябрьский", 42.8569, 74.64674, "", "", "w189475409", ["dermatologist", "allergist"]),
+]
+DAYS = {"Mo": "Пн", "Tu": "Вт", "We": "Ср", "Th": "Чт", "Fr": "Пт", "Sa": "Сб", "Su": "Вс"}
+
+
+def ru_hours(h):
+    if not h:
+        return ""
+    if h == "24/7":
+        return "Круглосуточно"
+    for k, v in DAYS.items():
+        h = h.replace(k, v)
+    return h.replace("-", "–").replace(";", ",")
 PRICE = {
     "therapist": (700, 1500), "pediatrician": (800, 1600), "cardiologist": (1200, 2500),
     "neurologist": (1200, 2500), "gastroenterologist": (1200, 2300), "endocrinologist": (1200, 2400),
@@ -129,27 +182,22 @@ def place(district):
 
 clinics = []
 cid = 1
-for i, district in enumerate([d for d in DISTRICTS for _ in range(3)]):
-    n = [1, 2, 4, 6, 7, 8, 10, 11, 12, 14, 15, 17][i]
-    lat, lon = place(district)
-    specs = GOV_SPECS[:6] + random.sample(GOV_SPECS[6:], 2)
+for name, addr, district, lat, lon, phone, hours, osm in GOV_REAL:
+    specs = G[:6] + random.sample(G[6:], 2)
     profile = ({"doctors": 0.6, "queue": 0.25, "price": 0.95, "staff": 0.4, "clean": 0.4}, {})
     clinics.append({
-        "id": cid, "name": f"ЦСМ №{n}", "type": "gov", "district": district,
-        "address": f"{random.choice(STREETS[district])}, {random.randint(1, 180)}",
-        "lat": lat, "lon": lon, "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-        "phone": "+996 312 00-00-" + f"{cid:02d}",
+        "id": cid, "name": name, "type": "gov", "district": district, "address": addr,
+        "lat": lat, "lon": lon, "hours": ru_hours(hours) or "Пн–Пт 8:00–17:00 (уточняйте)",
+        "phone": phone,
         "services": [{"specialty": s, "price": 0, "doctor": None} for s in specs],
         "reviews": [review(profile) for _ in range(random.randint(4, 7))],
-        "bookingUrl": "https://mis.med.kg",
+        "bookingUrl": "https://mis.med.kg", "osm": osm,
     })
     cid += 1
 
-DOCTORS = ["Асанова Г.К.", "Токтогулов Б.А.", "Ким Е.В.", "Мамытова А.Т.", "Сыдыков Н.Ж.", "Петренко О.И.",
-           "Абдыкадырова Ж.М.", "Иманалиев Т.С.", "Осмонова Ч.Б.", "Курманбеков Э.Р.", "Белова И.Н.", "Жумабаева А.А."]
-for name, specs in PRIVATE:
-    district = random.choice(list(DISTRICTS))
-    lat, lon = place(district)
+for name, addr, district, lat, lon, phone, hours, osm, specs in PRIVATE_REAL:
+    if specs is None:
+        specs = ["therapist"] + random.sample(MULTI[1:], random.randint(5, 8))
     q = random.random()
     profile = ({"doctors": 0.75 + q * 0.2, "queue": 0.4 + q * 0.5, "price": 0.3 + (1 - q) * 0.5,
                 "staff": 0.6 + q * 0.3, "clean": 0.8}, {})
@@ -158,16 +206,13 @@ for name, specs in PRIVATE:
         lo, hi = PRICE[s]
         boost = 1.0 + q * 0.35
         services.append({"specialty": s, "price": int(round(random.uniform(lo, hi) * boost / 50) * 50),
-                         "doctor": random.choice(DOCTORS)})
+                         "doctor": None})  # ФИО врачей реальных клиник не выдумываем
     clinics.append({
-        "id": cid, "name": name, "type": "private", "district": district,
-        "address": f"{random.choice(STREETS[district])}, {random.randint(1, 220)}",
-        "lat": lat, "lon": lon,
-        "hours": random.choice(["Пн–Сб 8:00–20:00", "Ежедневно 9:00–21:00", "Пн–Пт 8:30–19:00, Сб 9:00–15:00"]),
-        "phone": "+996 555 00-0" + f"{cid:03d}",
+        "id": cid, "name": name, "type": "private", "district": district, "address": addr,
+        "lat": lat, "lon": lon, "hours": ru_hours(hours), "phone": phone,
         "services": services,
         "reviews": [review(profile) for _ in range(random.randint(5, 10))],
-        "bookingUrl": None,
+        "bookingUrl": None, "osm": osm,
     })
     cid += 1
 

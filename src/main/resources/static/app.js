@@ -347,17 +347,22 @@
     if (b) openBooking(+b.dataset.book, b.dataset.s);
   });
 
+  function osmUrl(id) {
+    const m = /^([nwr])(\d+)$/.exec(id || '');
+    return m ? `https://www.openstreetmap.org/${{ n: 'node', w: 'way', r: 'relation' }[m[1]]}/${m[2]}` : '';
+  }
+
   async function openClinic(id, spec) {
     const d = await api(`/clinics/${id}${spec ? '?specialty=' + encodeURIComponent(spec) : ''}`);
     const c = d.clinic;
     openModal(`<h3 id="m-title" style="font-size:24px">${esc(c.name)}</h3>
-      <div class="meta"><span class="tag ${c.type === 'gov' ? 'gov' : ''}">${c.type === 'gov' ? 'Гос · ЦСМ' : 'Частная'}</span><span>${esc(c.district)} район, ${esc(c.address)}</span><span>${esc(c.hours)}</span><span>${esc(c.phone)}</span></div>
+      <div class="meta"><span class="tag ${c.type === 'gov' ? 'gov' : ''}">${c.type === 'gov' ? 'Гос · ЦСМ' : 'Частная'}</span><span>${esc(c.district)} район, ${esc(c.address)}</span>${c.hours ? `<span>${esc(c.hours)}</span>` : ''}${c.phone ? `<span>${esc(c.phone)}</span>` : ''}${osmUrl(c.osm) ? `<a href="${osmUrl(c.osm)}" target="_blank" rel="noopener">на карте OSM</a>` : ''}</div>
       <h3 style="margin-top:16px">Врачи и цены</h3>
       ${c.services.map((s) => `<div class="svc"><span>${esc(state.specById[s.specialty]?.name)}${s.doctor ? ' · ' + esc(s.doctor) : ''}</span><b>${som(s.price)}</b></div>`).join('')}
       <h3 style="margin-top:16px">Отзывы <span class="star">★</span> ${esc(d.card.rating)}</h3>
       <div class="summary"><b>AI-сводка:</b> ${esc(d.summary.text)}</div>
       ${c.reviews.map((r) => `<div class="review"><b>${'★'.repeat(r.rating)}</b> ${esc(r.text)} <span class="muted">— ${esc(r.author)}</span></div>`).join('')}
-      <p class="muted small">Данные клиники, цены и отзывы в прототипе демонстрационные.</p>
+      <p class="muted small">Название, адрес и координаты: OpenStreetMap. Цены, отзывы и расписание в прототипе демонстрационные.</p>
       <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap">${c.type === 'gov'
         ? '<a class="btn primary" href="https://mis.med.kg" target="_blank" rel="noopener">Записаться через Sanarip Clinic</a><span class="muted small">Запись в ЦСМ бесплатная, по месту прикрепления.</span>'
         : `<button class="btn primary" type="button" data-book="${c.id}" data-s="${esc(spec || c.services[0].specialty)}">Записаться</button>`}</div>`);
@@ -373,7 +378,7 @@
       <div class="form2"><input type="text" id="b-name" placeholder="Имя" autocomplete="name"><input type="tel" id="b-phone" placeholder="+996 ___ ___ ___" autocomplete="tel"></div>
       <button class="btn primary big" type="button" id="b-go">Отправить заявку</button>
       <p id="b-err" class="err"></p>
-      <p class="muted small">Прототип: заявка сохраняется в демо-системе, в клинику не уходит.</p>`);
+      <p class="muted small">Прототип: заявку видит администратор в разделе «Для клиники», реальная клиника её пока не получает.</p>`);
     let pick = null;
     const loadSlots = async () => {
       pick = null;

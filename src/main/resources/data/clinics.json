@@ -1,14 +1,14 @@
 [
  {
   "id": 1,
-  "name": "ЦСМ №1",
+  "name": "Центр семейной медицины №1",
   "type": "gov",
   "district": "Ленинский",
-  "address": "ул. Горького, 58",
-  "lat": 42.8638,
-  "lon": 74.56634,
-  "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-  "phone": "+996 312 00-00-01",
+  "address": "Киевская ул.",
+  "lat": 42.87669,
+  "lon": 74.56394,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
   "services": [
    {
     "specialty": "therapist",
@@ -37,6 +37,88 @@
    },
    {
     "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "dentist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 5,
+    "text": "Приняли точно по записи. Персонал приветливый.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Огромная очередь. Цена соответствует качеству.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Приём недорогой. Врач торопился и почти не слушал.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Чисто, новое оборудование. Педиатр нашла подход к ребёнку.",
+    "author": "Азамат (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n2918358311"
+ },
+ {
+  "id": 2,
+  "name": "ЦСМ №2",
+  "type": "gov",
+  "district": "Ленинский",
+  "address": "ул. Курчатова (Джал)",
+  "lat": 42.84225,
+  "lon": 74.5641,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "dentist",
     "price": 0,
     "doctor": null
    },
@@ -44,138 +126,58 @@
     "specialty": "ent",
     "price": 0,
     "doctor": null
-   },
-   {
-    "specialty": "dentist",
-    "price": 0,
-    "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 4,
-    "text": "Врач очень внимательный, всё объяснил. Ждали всего пять минут.",
-    "author": "Елена (демо)"
+    "rating": 3,
+    "text": "Медсестра доброжелательная. Прождали больше часа, хотя была запись.",
+    "author": "Ольга (демо)"
    },
    {
-    "rating": 3,
-    "text": "Администратор не отвечает на звонки. Чисто, новое оборудование.",
+    "rating": 2,
+    "text": "Администратор не отвечает на звонки. Врач выслушал до конца, не торопил.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Чисто, новое оборудование. Очень долго ждали в коридоре.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "В клинике чисто и уютно. Врач очень внимательный, всё объяснил.",
     "author": "Мээрим (демо)"
    },
    {
     "rating": 3,
-    "text": "Очень долго ждали в коридоре. Педиатр нашла подход к ребёнку.",
+    "text": "Душно и тесно. Приём недорогой.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цена соответствует качеству. Доктор назначил кучу лишних анализов.",
     "author": "Ольга (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Цены нормальные, без навязанных анализов. Доктор грамотный, сразу понял в чём дело.",
-    "author": "Жылдыз (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Цены нормальные, без навязанных анализов. Очень долго ждали в коридоре.",
-    "author": "Эрлан (демо)"
-   },
-   {
-    "rating": 4,
-    "text": "Врач выслушал до конца, не торопил. Цена соответствует качеству.",
-    "author": "Жылдыз (демо)"
-   }
-  ],
-  "bookingUrl": "https://mis.med.kg"
- },
- {
-  "id": 2,
-  "name": "ЦСМ №2",
-  "type": "gov",
-  "district": "Ленинский",
-  "address": "ул. Ахунбаева, 72",
-  "lat": 42.8596,
-  "lon": 74.56358,
-  "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-  "phone": "+996 312 00-00-02",
-  "services": [
-   {
-    "specialty": "therapist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "pediatrician",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "gynecologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "neurologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "surgeon",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "ophthalmologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "cardiologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "dentist",
-    "price": 0,
-    "doctor": null
-   }
-  ],
-  "reviews": [
-   {
-    "rating": 1,
-    "text": "Доктор назначил кучу лишних анализов. Огромная очередь.",
-    "author": "Бакыт (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Администраторы вежливые. Врач торопился и почти не слушал.",
-    "author": "Айгерим (демо)"
    },
    {
     "rating": 2,
     "text": "В клинике чисто и уютно. Регистратура грубит.",
     "author": "Ольга (демо)"
-   },
-   {
-    "rating": 4,
-    "text": "Цены нормальные, без навязанных анализов. Доктор грамотный, сразу понял в чём дело.",
-    "author": "Асель (демо)"
-   },
-   {
-    "rating": 1,
-    "text": "Огромная очередь. Доктор назначил кучу лишних анализов.",
-    "author": "Тимур (демо)"
    }
   ],
-  "bookingUrl": "https://mis.med.kg"
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n1754753794"
  },
  {
   "id": 3,
-  "name": "ЦСМ №4",
+  "name": "Центр семейной медицины №3",
   "type": "gov",
-  "district": "Ленинский",
-  "address": "мкр Джал, 141",
-  "lat": 42.85557,
-  "lon": 74.56472,
-  "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-  "phone": "+996 312 00-00-03",
+  "district": "Первомайский",
+  "address": "ул. Якова Логвиненко, 30/1",
+  "lat": 42.88228,
+  "lon": 74.59867,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
   "services": [
    {
     "specialty": "therapist",
@@ -204,102 +206,6 @@
    },
    {
     "specialty": "ophthalmologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "dentist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "endocrinologist",
-    "price": 0,
-    "doctor": null
-   }
-  ],
-  "reviews": [
-   {
-    "rating": 5,
-    "text": "Доктор грамотный, сразу понял в чём дело. Цены нормальные, без навязанных анализов.",
-    "author": "Чолпон (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Цена соответствует качеству. Администратор не отвечает на звонки.",
-    "author": "Асель (демо)"
-   },
-   {
-    "rating": 4,
-    "text": "В клинике чисто и уютно. Цены нормальные, без навязанных анализов.",
-    "author": "Елена (демо)"
-   },
-   {
-    "rating": 1,
-    "text": "Администратор не отвечает на звонки. Прождали больше часа, хотя была запись.",
-    "author": "Азамат (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Чисто, новое оборудование. Врач торопился и почти не слушал.",
-    "author": "Нурлан (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Персонал приветливый. Душно и тесно.",
-    "author": "Бакыт (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Прождали больше часа, хотя была запись. В клинике чисто и уютно.",
-    "author": "Эрлан (демо)"
-   }
-  ],
-  "bookingUrl": "https://mis.med.kg"
- },
- {
-  "id": 4,
-  "name": "ЦСМ №6",
-  "type": "gov",
-  "district": "Октябрьский",
-  "address": "ул. Ахунбаева, 20",
-  "lat": 42.83508,
-  "lon": 74.61314,
-  "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-  "phone": "+996 312 00-00-04",
-  "services": [
-   {
-    "specialty": "therapist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "pediatrician",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "gynecologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "neurologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "surgeon",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "ophthalmologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "endocrinologist",
     "price": 0,
     "doctor": null
    },
@@ -307,42 +213,48 @@
     "specialty": "cardiologist",
     "price": 0,
     "doctor": null
+   },
+   {
+    "specialty": "dentist",
+    "price": 0,
+    "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 3,
-    "text": "Врач очень внимательный, всё объяснил. Администратор не отвечает на звонки.",
-    "author": "Жылдыз (демо)"
+    "rating": 5,
+    "text": "Приём недорогой. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Елена (демо)"
    },
    {
-    "rating": 4,
-    "text": "Цена соответствует качеству. Ждали всего пять минут.",
+    "rating": 3,
+    "text": "Администратор не отвечает на звонки. Приём недорогой.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Администратор не отвечает на звонки. Приём недорогой.",
     "author": "Азамат (демо)"
    },
    {
     "rating": 5,
-    "text": "В клинике чисто и уютно. Цены нормальные, без навязанных анализов.",
-    "author": "Нурлан (демо)"
-   },
-   {
-    "rating": 1,
-    "text": "Прождали больше часа, хотя была запись. Доктор назначил кучу лишних анализов.",
-    "author": "Азамат (демо)"
+    "text": "Цена соответствует качеству. Очереди не было, всё быстро.",
+    "author": "Ольга (демо)"
    }
   ],
-  "bookingUrl": "https://mis.med.kg"
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n1723737067"
  },
  {
-  "id": 5,
-  "name": "ЦСМ №7",
+  "id": 4,
+  "name": "ЦСМ №4",
   "type": "gov",
-  "district": "Октябрьский",
-  "address": "мкр Восток-5, 104",
-  "lat": 42.83596,
-  "lon": 74.61779,
-  "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-  "phone": "+996 312 00-00-05",
+  "district": "Свердловский",
+  "address": "ул. Ибраимова, 181",
+  "lat": 42.8837,
+  "lon": 74.6177,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
   "services": [
    {
     "specialty": "therapist",
@@ -375,7 +287,79 @@
     "doctor": null
    },
    {
+    "specialty": "cardiologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
     "specialty": "endocrinologist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Цена соответствует качеству. Огромная очередь.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Очереди не было, всё быстро. Регистратура грубит.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Огромная очередь. Душно и тесно.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Очереди не было, всё быстро. Доктор назначил кучу лишних анализов.",
+    "author": "Мээрим (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n685060832"
+ },
+ {
+  "id": 5,
+  "name": "Центр семейной медицины №6",
+  "type": "gov",
+  "district": "Октябрьский",
+  "address": "ул. Жукеева-Пудовкина, 75",
+  "lat": 42.83915,
+  "lon": 74.61417,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
     "price": 0,
     "doctor": null
    },
@@ -383,9 +367,101 @@
     "specialty": "dentist",
     "price": 0,
     "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 0,
+    "doctor": null
    }
   ],
   "reviews": [
+   {
+    "rating": 2,
+    "text": "Прождали больше часа, хотя была запись. В клинике чисто и уютно.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Ждали всего пять минут. В клинике чисто и уютно.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Душно и тесно. Педиатр нашла подход к ребёнку.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Чисто, новое оборудование. Доктор назначил кучу лишних анализов.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Приняли точно по записи. Врач очень внимательный, всё объяснил.",
+    "author": "Чолпон (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n1788778959"
+ },
+ {
+  "id": 6,
+  "name": "Центр семейной медицины №7",
+  "type": "gov",
+  "district": "Первомайский",
+  "address": "Киевская ул., 154",
+  "lat": 42.87506,
+  "lon": 74.58933,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Огромная очередь. Приём недорогой.",
+    "author": "Ольга (демо)"
+   },
    {
     "rating": 3,
     "text": "Очереди не было, всё быстро. Администратор не отвечает на звонки.",
@@ -412,18 +488,19 @@
     "author": "Бакыт (демо)"
    }
   ],
-  "bookingUrl": "https://mis.med.kg"
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n667994889"
  },
  {
-  "id": 6,
-  "name": "ЦСМ №8",
+  "id": 7,
+  "name": "Центр семейной медицины №8",
   "type": "gov",
-  "district": "Октябрьский",
-  "address": "ул. Шабдан Баатыра, 2",
-  "lat": 42.84595,
-  "lon": 74.61938,
-  "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-  "phone": "+996 312 00-00-06",
+  "district": "Свердловский",
+  "address": "пр. Чуй, 18/1",
+  "lat": 42.87455,
+  "lon": 74.62935,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
   "services": [
    {
     "specialty": "therapist",
@@ -461,45 +538,56 @@
     "doctor": null
    },
    {
-    "specialty": "endocrinologist",
+    "specialty": "dentist",
     "price": 0,
     "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 3,
-    "text": "Цена соответствует качеству. Очень долго ждали в коридоре.",
+    "rating": 2,
+    "text": "Регистратура грубит. В клинике чисто и уютно.",
     "author": "Азамат (демо)"
    },
    {
-    "rating": 3,
-    "text": "Огромная очередь. Врач очень внимательный, всё объяснил.",
-    "author": "Чолпон (демо)"
+    "rating": 5,
+    "text": "Врач выслушал до конца, не торопил. Цена соответствует качеству.",
+    "author": "Елена (демо)"
    },
    {
-    "rating": 3,
-    "text": "Врач очень внимательный, всё объяснил. Очень долго ждали в коридоре.",
-    "author": "Азамат (демо)"
+    "rating": 4,
+    "text": "Медсестра доброжелательная. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Айгерим (демо)"
    },
    {
-    "rating": 3,
-    "text": "Педиатр нашла подход к ребёнку. Душно и тесно.",
-    "author": "Асель (демо)"
+    "rating": 2,
+    "text": "Дорого, ещё и анализы отдельно. Педиатр нашла подход к ребёнку.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Врач выслушал до конца, не торопил. Цены нормальные, без навязанных анализов.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "В клинике чисто и уютно. Доктор назначил кучу лишних анализов.",
+    "author": "Эрлан (демо)"
    }
   ],
-  "bookingUrl": "https://mis.med.kg"
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "w48226456"
  },
  {
-  "id": 7,
-  "name": "ЦСМ №10",
+  "id": 8,
+  "name": "Поликлиника №9",
   "type": "gov",
-  "district": "Первомайский",
-  "address": "пр. Чуй, 3",
-  "lat": 42.87197,
-  "lon": 74.58933,
-  "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-  "phone": "+996 312 00-00-07",
+  "district": "Свердловский",
+  "address": "ул. Курманжан датка, 111",
+  "lat": 42.882,
+  "lon": 74.63747,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
   "services": [
    {
     "specialty": "therapist",
@@ -528,6 +616,103 @@
    },
    {
     "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Душно и тесно. Ждали всего пять минут.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Доктор назначил кучу лишних анализов. Цена соответствует качеству.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "В коридоре грязно. Медсестра доброжелательная.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Медсестра доброжелательная. В клинике чисто и уютно.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Администратор не отвечает на звонки. Приём недорогой.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "В коридоре грязно. Приём недорогой.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Душно и тесно. Педиатр нашла подход к ребёнку.",
+    "author": "Мээрим (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "w48169541"
+ },
+ {
+  "id": 9,
+  "name": "Центр семейной медицины №12",
+  "type": "gov",
+  "district": "Ленинский",
+  "address": "ул. Ак-Кайын",
+  "lat": 42.83988,
+  "lon": 74.54775,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
     "price": 0,
     "doctor": null
    },
@@ -535,224 +720,43 @@
     "specialty": "dentist",
     "price": 0,
     "doctor": null
-   },
-   {
-    "specialty": "ent",
-    "price": 0,
-    "doctor": null
    }
   ],
   "reviews": [
-   {
-    "rating": 2,
-    "text": "Доктор грамотный, сразу понял в чём дело. Душно и тесно.",
-    "author": "Эрлан (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Доктор грамотный, сразу понял в чём дело. Администратор не отвечает на звонки.",
-    "author": "Ольга (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Чисто, новое оборудование. Огромная очередь.",
-    "author": "Асель (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Приём недорогой. Врач торопился и почти не слушал.",
-    "author": "Бакыт (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Администратор не отвечает на звонки. Врач очень внимательный, всё объяснил.",
-    "author": "Бакыт (демо)"
-   },
-   {
-    "rating": 1,
-    "text": "Огромная очередь. Душно и тесно.",
-    "author": "Айгерим (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Администратор не отвечает на звонки. Цены нормальные, без навязанных анализов.",
-    "author": "Тимур (демо)"
-   }
-  ],
-  "bookingUrl": "https://mis.med.kg"
- },
- {
-  "id": 8,
-  "name": "ЦСМ №11",
-  "type": "gov",
-  "district": "Первомайский",
-  "address": "ул. Токтогула, 62",
-  "lat": 42.8823,
-  "lon": 74.60483,
-  "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-  "phone": "+996 312 00-00-08",
-  "services": [
-   {
-    "specialty": "therapist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "pediatrician",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "gynecologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "neurologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "surgeon",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "ophthalmologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "ent",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "endocrinologist",
-    "price": 0,
-    "doctor": null
-   }
-  ],
-  "reviews": [
-   {
-    "rating": 1,
-    "text": "В коридоре грязно. Огромная очередь.",
-    "author": "Бакыт (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Чисто, новое оборудование. Ждали всего пять минут.",
-    "author": "Чолпон (демо)"
-   },
-   {
-    "rating": 1,
-    "text": "Регистратура грубит. Прождали больше часа, хотя была запись.",
-    "author": "Елена (демо)"
-   },
-   {
-    "rating": 4,
-    "text": "Чисто, новое оборудование. Цена соответствует качеству.",
-    "author": "Чолпон (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Цены нормальные, без навязанных анализов. Врач торопился и почти не слушал.",
-    "author": "Азамат (демо)"
-   },
    {
     "rating": 3,
     "text": "Душно и тесно. Доктор грамотный, сразу понял в чём дело.",
     "author": "Жылдыз (демо)"
-   }
-  ],
-  "bookingUrl": "https://mis.med.kg"
- },
- {
-  "id": 9,
-  "name": "ЦСМ №12",
-  "type": "gov",
-  "district": "Первомайский",
-  "address": "ул. Токтогула, 140",
-  "lat": 42.87021,
-  "lon": 74.60536,
-  "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-  "phone": "+996 312 00-00-09",
-  "services": [
-   {
-    "specialty": "therapist",
-    "price": 0,
-    "doctor": null
    },
-   {
-    "specialty": "pediatrician",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "gynecologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "neurologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "surgeon",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "ophthalmologist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "dentist",
-    "price": 0,
-    "doctor": null
-   },
-   {
-    "specialty": "ent",
-    "price": 0,
-    "doctor": null
-   }
-  ],
-  "reviews": [
    {
     "rating": 4,
-    "text": "Педиатр нашла подход к ребёнку. Цены нормальные, без навязанных анализов.",
-    "author": "Эрлан (демо)"
+    "text": "Цены нормальные, без навязанных анализов. Врач выслушал до конца, не торопил.",
+    "author": "Мээрим (демо)"
    },
    {
-    "rating": 3,
-    "text": "Администратор не отвечает на звонки. Цены нормальные, без навязанных анализов.",
-    "author": "Чолпон (демо)"
+    "rating": 1,
+    "text": "Прождали больше часа, хотя была запись. Душно и тесно.",
+    "author": "Азамат (демо)"
    },
    {
-    "rating": 3,
-    "text": "Регистратура грубит. Цены нормальные, без навязанных анализов.",
-    "author": "Бакыт (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Доктор грамотный, сразу понял в чём дело. Персонал приветливый.",
-    "author": "Чолпон (демо)"
+    "rating": 1,
+    "text": "Очень долго ждали в коридоре. Администратор не отвечает на звонки.",
+    "author": "Айгерим (демо)"
    }
   ],
-  "bookingUrl": "https://mis.med.kg"
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n10774687293"
  },
  {
   "id": 10,
-  "name": "ЦСМ №14",
+  "name": "Центр семейной медицины №13",
   "type": "gov",
-  "district": "Свердловский",
-  "address": "ул. Фрунзе, 124",
-  "lat": 42.89199,
-  "lon": 74.62466,
-  "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-  "phone": "+996 312 00-00-10",
+  "district": "Ленинский",
+  "address": "ул. Токтогула",
+  "lat": 42.87335,
+  "lon": 74.5725,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
   "services": [
    {
     "specialty": "therapist",
@@ -790,6 +794,83 @@
     "doctor": null
    },
    {
+    "specialty": "endocrinologist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 1,
+    "text": "Доктор назначил кучу лишних анализов. Душно и тесно.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Регистратура грубит. Цены нормальные, без навязанных анализов.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Регистратура грубит. Врач выслушал до конца, не торопил.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цена соответствует качеству. Доктор назначил кучу лишних анализов.",
+    "author": "Елена (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n3360871180"
+ },
+ {
+  "id": 11,
+  "name": "ЦСМ №15",
+  "type": "gov",
+  "district": "Октябрьский",
+  "address": "мкр Тунгуч (по карте)",
+  "lat": 42.82599,
+  "lon": 74.62403,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "+996 312 42-69-62",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 0,
+    "doctor": null
+   },
+   {
     "specialty": "dentist",
     "price": 0,
     "doctor": null
@@ -798,14 +879,86 @@
   "reviews": [
    {
     "rating": 3,
-    "text": "В клинике чисто и уютно. Администратор не отвечает на звонки.",
+    "text": "Приём недорогой. Регистратура грубит.",
     "author": "Айгерим (демо)"
    },
    {
     "rating": 2,
-    "text": "В клинике чисто и уютно. Регистратура грубит.",
-    "author": "Елена (демо)"
+    "text": "Персонал приветливый. Огромная очередь.",
+    "author": "Ольга (демо)"
    },
+   {
+    "rating": 3,
+    "text": "Огромная очередь. В клинике чисто и уютно.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Чисто, новое оборудование. Администраторы вежливые.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Приём недорогой. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Тимур (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n1221376703"
+ },
+ {
+  "id": 12,
+  "name": "ЦСМ №16",
+  "type": "gov",
+  "district": "Первомайский",
+  "address": "ул. Панфилова",
+  "lat": 42.84769,
+  "lon": 74.59865,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
    {
     "rating": 5,
     "text": "Врач очень внимательный, всё объяснил. В клинике чисто и уютно.",
@@ -825,20 +978,31 @@
     "rating": 4,
     "text": "Доктор грамотный, сразу понял в чём дело. Администраторы вежливые.",
     "author": "Ольга (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Врач выслушал до конца, не торопил. Медсестра доброжелательная.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Администратор не отвечает на звонки. Цена соответствует качеству.",
+    "author": "Айгерим (демо)"
    }
   ],
-  "bookingUrl": "https://mis.med.kg"
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n1225401920"
  },
  {
-  "id": 11,
-  "name": "ЦСМ №15",
+  "id": 13,
+  "name": "ЦСМ №18",
   "type": "gov",
-  "district": "Свердловский",
-  "address": "ул. Ибраимова, 177",
-  "lat": 42.87395,
-  "lon": 74.62522,
-  "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-  "phone": "+996 312 00-00-11",
+  "district": "Октябрьский",
+  "address": "ул. Тыныстанова, 1",
+  "lat": 42.8388,
+  "lon": 74.60557,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
   "services": [
    {
     "specialty": "therapist",
@@ -884,47 +1048,48 @@
   "reviews": [
    {
     "rating": 3,
-    "text": "Администратор не отвечает на звонки. Цена соответствует качеству.",
+    "text": "Чисто, новое оборудование. Очень долго ждали в коридоре.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Доктор назначил кучу лишних анализов. Чисто, новое оборудование.",
     "author": "Айгерим (демо)"
    },
    {
-    "rating": 3,
-    "text": "Администраторы вежливые. Огромная очередь.",
-    "author": "Эрлан (демо)"
+    "rating": 1,
+    "text": "Администратор не отвечает на звонки. Очень долго ждали в коридоре.",
+    "author": "Бакыт (демо)"
    },
    {
     "rating": 3,
-    "text": "Врач очень внимательный, всё объяснил. Огромная очередь.",
-    "author": "Мээрим (демо)"
+    "text": "Врач торопился и почти не слушал. В клинике чисто и уютно.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Администратор не отвечает на звонки. Доктор назначил кучу лишних анализов.",
+    "author": "Жылдыз (демо)"
    },
    {
     "rating": 3,
-    "text": "Администратор не отвечает на звонки. В клинике чисто и уютно.",
-    "author": "Ольга (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Очень долго ждали в коридоре. Доктор грамотный, сразу понял в чём дело.",
-    "author": "Азамат (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Врач выслушал до конца, не торопил. В коридоре грязно.",
+    "text": "Очень долго ждали в коридоре. Цены нормальные, без навязанных анализов.",
     "author": "Эрлан (демо)"
    }
   ],
-  "bookingUrl": "https://mis.med.kg"
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n1333612473"
  },
  {
-  "id": 12,
-  "name": "ЦСМ №17",
+  "id": 14,
+  "name": "ЦСМ №19",
   "type": "gov",
-  "district": "Свердловский",
-  "address": "ул. Исанова, 38",
-  "lat": 42.88748,
-  "lon": 74.65043,
-  "hours": "Пн–Пт 8:00–17:00, Сб 9:00–13:00",
-  "phone": "+996 312 00-00-12",
+  "district": "Октябрьский",
+  "address": "Октябрьский р-н (по карте)",
+  "lat": 42.83511,
+  "lon": 74.62753,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
   "services": [
    {
     "specialty": "therapist",
@@ -962,20 +1127,15 @@
     "doctor": null
    },
    {
-    "specialty": "ent",
+    "specialty": "endocrinologist",
     "price": 0,
     "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 3,
-    "text": "Персонал приветливый. Доктор назначил кучу лишних анализов.",
-    "author": "Эрлан (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Врач очень внимательный, всё объяснил. Огромная очередь.",
+    "rating": 1,
+    "text": "Очень долго ждали в коридоре. Душно и тесно.",
     "author": "Чолпон (демо)"
    },
    {
@@ -992,142 +1152,169 @@
     "rating": 2,
     "text": "Цена соответствует качеству. Прождали больше часа, хотя была запись.",
     "author": "Азамат (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Прождали больше часа, хотя была запись. Педиатр нашла подход к ребёнку.",
-    "author": "Азамат (демо)"
    }
   ],
-  "bookingUrl": "https://mis.med.kg"
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n1224278475"
  },
  {
-  "id": 13,
-  "name": "«Ала-Арча Мед»",
-  "type": "private",
-  "district": "Ленинский",
-  "address": "ул. Ахунбаева, 215",
-  "lat": 42.87728,
-  "lon": 74.57255,
-  "hours": "Ежедневно 9:00–21:00",
-  "phone": "+996 555 00-0013",
+  "id": 15,
+  "name": "Городская поликлиника студентов",
+  "type": "gov",
+  "district": "Первомайский",
+  "address": "ул. Рыскулова, 8",
+  "lat": 42.87832,
+  "lon": 74.59037,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
   "services": [
    {
     "specialty": "therapist",
-    "price": 1350,
-    "doctor": "Абдыкадырова Ж.М."
+    "price": 0,
+    "doctor": null
    },
    {
-    "specialty": "cardiologist",
-    "price": 2200,
-    "doctor": "Курманбеков Э.Р."
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 2,
+    "text": "Доктор назначил кучу лишних анализов. Чисто, новое оборудование.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Администратор не отвечает на звонки. Чисто, новое оборудование.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Врач выслушал до конца, не торопил. Администратор не отвечает на звонки.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Администратор не отвечает на звонки. Очень долго ждали в коридоре.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Врач торопился и почти не слушал. Ждали всего пять минут.",
+    "author": "Ольга (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": "n1119809672"
+ },
+ {
+  "id": 16,
+  "name": "Бейиш МЦ",
+  "type": "private",
+  "district": "Первомайский",
+  "address": "пр. Чуй, 122а",
+  "lat": 42.87558,
+  "lon": 74.60159,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1200,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 2000,
+    "doctor": null
    },
    {
     "specialty": "neurologist",
     "price": 2300,
-    "doctor": "Петренко О.И."
+    "doctor": null
    },
    {
-    "specialty": "endocrinologist",
-    "price": 2250,
-    "doctor": "Курманбеков Э.Р."
+    "specialty": "pulmonologist",
+    "price": 1750,
+    "doctor": null
    },
    {
-    "specialty": "gastroenterologist",
-    "price": 2400,
-    "doctor": "Абдыкадырова Ж.М."
+    "specialty": "ophthalmologist",
+    "price": 1650,
+    "doctor": null
    },
    {
-    "specialty": "ent",
-    "price": 1050,
-    "doctor": "Абдыкадырова Ж.М."
+    "specialty": "hematologist",
+    "price": 2450,
+    "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 4,
-    "text": "Медсестра доброжелательная. Чисто, новое оборудование.",
-    "author": "Ольга (демо)"
-   },
-   {
-    "rating": 1,
-    "text": "Прождали больше часа, хотя была запись. Регистратура грубит.",
-    "author": "Асель (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "В клинике чисто и уютно. Регистратура грубит.",
-    "author": "Асель (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Чисто, новое оборудование. Цены выше чем по городу.",
-    "author": "Бакыт (демо)"
+    "rating": 5,
+    "text": "Врач выслушал до конца, не торопил. Очереди не было, всё быстро.",
+    "author": "Тимур (демо)"
    },
    {
     "rating": 5,
-    "text": "Доктор грамотный, сразу понял в чём дело. Чисто, новое оборудование.",
+    "text": "Цены нормальные, без навязанных анализов. Педиатр нашла подход к ребёнку.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Душно и тесно. Администраторы вежливые.",
     "author": "Азамат (демо)"
    },
    {
-    "rating": 5,
-    "text": "Приняли точно по записи. Администраторы вежливые.",
-    "author": "Эрлан (демо)"
-   },
-   {
-    "rating": 1,
-    "text": "Цены выше чем по городу. Администратор не отвечает на звонки.",
-    "author": "Эрлан (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Очереди не было, всё быстро. Педиатр нашла подход к ребёнку.",
+    "rating": 3,
+    "text": "Цены выше чем по городу. Администраторы вежливые.",
     "author": "Тимур (демо)"
-   }
-  ],
-  "bookingUrl": null
- },
- {
-  "id": 14,
-  "name": "«Тоо Медикал»",
-  "type": "private",
-  "district": "Свердловский",
-  "address": "пр. Жибек Жолу, 115",
-  "lat": 42.89228,
-  "lon": 74.65536,
-  "hours": "Пн–Пт 8:30–19:00, Сб 9:00–15:00",
-  "phone": "+996 555 00-0014",
-  "services": [
-   {
-    "specialty": "therapist",
-    "price": 950,
-    "doctor": "Белова И.Н."
    },
-   {
-    "specialty": "endocrinologist",
-    "price": 1650,
-    "doctor": "Курманбеков Э.Р."
-   },
-   {
-    "specialty": "gynecologist",
-    "price": 1900,
-    "doctor": "Белова И.Н."
-   },
-   {
-    "specialty": "urologist",
-    "price": 1250,
-    "doctor": "Асанова Г.К."
-   },
-   {
-    "specialty": "dermatologist",
-    "price": 1400,
-    "doctor": "Сыдыков Н.Ж."
-   }
-  ],
-  "reviews": [
    {
     "rating": 5,
-    "text": "Чисто, новое оборудование. Ждали всего пять минут.",
+    "text": "В клинике чисто и уютно. Ждали всего пять минут.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Чисто, новое оборудование. Приём недорогой.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Персонал приветливый. Ждали всего пять минут.",
     "author": "Чолпон (демо)"
    },
    {
@@ -1136,236 +1323,269 @@
     "author": "Елена (демо)"
    },
    {
-    "rating": 5,
-    "text": "Приём недорогой. Приняли точно по записи.",
+    "rating": 3,
+    "text": "Цены выше чем по городу. Приняли точно по записи.",
     "author": "Ольга (демо)"
    },
    {
     "rating": 5,
     "text": "Врач очень внимательный, всё объяснил. Приём недорогой.",
     "author": "Жылдыз (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Врач торопился и почти не слушал. Цены нормальные, без навязанных анализов.",
-    "author": "Айгерим (демо)"
-   },
-   {
-    "rating": 4,
-    "text": "Чисто, новое оборудование. Врач выслушал до конца, не торопил.",
-    "author": "Азамат (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Приняли точно по записи. Приём недорогой.",
-    "author": "Ольга (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Цены выше чем по городу. Ждали всего пять минут.",
-    "author": "Елена (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Доктор назначил кучу лишних анализов. Чисто, новое оборудование.",
-    "author": "Чолпон (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n4778145931"
  },
  {
-  "id": 15,
-  "name": "«Чынар Клиник»",
+  "id": 17,
+  "name": "Неомед",
   "type": "private",
-  "district": "Ленинский",
-  "address": "ул. Горького, 72",
-  "lat": 42.86564,
-  "lon": 74.56558,
-  "hours": "Пн–Сб 8:00–20:00",
-  "phone": "+996 555 00-0015",
+  "district": "Первомайский",
+  "address": "ул. Сагынбая, 46",
+  "lat": 42.87124,
+  "lon": 74.602,
+  "hours": "Пн–Сб 08:00–18:00",
+  "phone": "",
   "services": [
    {
-    "specialty": "pediatrician",
-    "price": 1100,
-    "doctor": "Иманалиев Т.С."
-   },
-   {
-    "specialty": "ent",
-    "price": 1600,
-    "doctor": "Токтогулов Б.А."
-   },
-   {
-    "specialty": "allergist",
-    "price": 1950,
-    "doctor": "Курманбеков Э.Р."
-   },
-   {
-    "specialty": "neurologist",
-    "price": 1800,
-    "doctor": "Сыдыков Н.Ж."
+    "specialty": "therapist",
+    "price": 800,
+    "doctor": null
    },
    {
     "specialty": "ophthalmologist",
-    "price": 1500,
-    "doctor": "Абдыкадырова Ж.М."
+    "price": 1650,
+    "doctor": null
+   },
+   {
+    "specialty": "dermatologist",
+    "price": 1750,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 2300,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 1750,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 1550,
+    "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 2,
-    "text": "Дорого, ещё и анализы отдельно. Врач выслушал до конца, не торопил.",
-    "author": "Нурлан (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "В клинике чисто и уютно. Цена соответствует качеству.",
-    "author": "Елена (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Приняли точно по записи. Цена соответствует качеству.",
+    "rating": 3,
+    "text": "Душно и тесно. Цены нормальные, без навязанных анализов.",
     "author": "Ольга (демо)"
    },
    {
-    "rating": 4,
-    "text": "Доктор грамотный, сразу понял в чём дело. Ждали всего пять минут.",
+    "rating": 3,
+    "text": "Цены выше чем по городу. Педиатр нашла подход к ребёнку.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "В коридоре грязно. Цены выше чем по городу.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Цены выше чем по городу. Огромная очередь.",
     "author": "Асель (демо)"
    },
    {
     "rating": 4,
-    "text": "Медсестра доброжелательная. Ждали всего пять минут.",
+    "text": "Очереди не было, всё быстро. Цены нормальные, без навязанных анализов.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Душно и тесно. Приём недорогой.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Приняли точно по записи. В коридоре грязно.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Медсестра доброжелательная. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Ольга (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "w64441687"
+ },
+ {
+  "id": 18,
+  "name": "Мама Доктор",
+  "type": "private",
+  "district": "Первомайский",
+  "address": "ул. Орозбекова",
+  "lat": 42.88216,
+  "lon": 74.6031,
+  "hours": "Пн–Вс 09:00–24:00",
+  "phone": "+996 508 766 555",
+  "services": [
+   {
+    "specialty": "pediatrician",
+    "price": 1200,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 1250,
+    "doctor": null
+   },
+   {
+    "specialty": "allergist",
+    "price": 1750,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 2550,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 4,
+    "text": "Доктор грамотный, сразу понял в чём дело. Чисто, новое оборудование.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Доктор назначил кучу лишних анализов. Ждали всего пять минут.",
     "author": "Тимур (демо)"
    },
    {
     "rating": 4,
     "text": "Цены нормальные, без навязанных анализов. Врач очень внимательный, всё объяснил.",
     "author": "Мээрим (демо)"
-   }
-  ],
-  "bookingUrl": null
- },
- {
-  "id": 16,
-  "name": "«Береке Мед»",
-  "type": "private",
-  "district": "Ленинский",
-  "address": "ул. Ахунбаева, 28",
-  "lat": 42.85984,
-  "lon": 74.55166,
-  "hours": "Пн–Пт 8:30–19:00, Сб 9:00–15:00",
-  "phone": "+996 555 00-0016",
-  "services": [
-   {
-    "specialty": "therapist",
-    "price": 950,
-    "doctor": "Ким Е.В."
-   },
-   {
-    "specialty": "gastroenterologist",
-    "price": 1950,
-    "doctor": "Иманалиев Т.С."
-   },
-   {
-    "specialty": "hematologist",
-    "price": 2700,
-    "doctor": "Курманбеков Э.Р."
-   },
-   {
-    "specialty": "nephrologist",
-    "price": 2050,
-    "doctor": "Курманбеков Э.Р."
-   },
-   {
-    "specialty": "rheumatologist",
-    "price": 2500,
-    "doctor": "Петренко О.И."
-   }
-  ],
-  "reviews": [
-   {
-    "rating": 2,
-    "text": "Регистратура грубит. Приём недорогой.",
-    "author": "Жылдыз (демо)"
    },
    {
     "rating": 4,
-    "text": "В клинике чисто и уютно. Цена соответствует качеству.",
-    "author": "Тимур (демо)"
+    "text": "Доктор грамотный, сразу понял в чём дело. Приняли точно по записи.",
+    "author": "Елена (демо)"
    },
    {
-    "rating": 3,
-    "text": "Душно и тесно. Медсестра доброжелательная.",
+    "rating": 2,
+    "text": "Медсестра доброжелательная. Очень долго ждали в коридоре.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Доктор назначил кучу лишних анализов. Чисто, новое оборудование.",
     "author": "Айгерим (демо)"
    },
    {
     "rating": 3,
-    "text": "Администраторы вежливые. Огромная очередь.",
-    "author": "Азамат (демо)"
-   },
-   {
-    "rating": 4,
-    "text": "Врач очень внимательный, всё объяснил. Приём недорогой.",
-    "author": "Жылдыз (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "В клинике чисто и уютно. Педиатр нашла подход к ребёнку.",
-    "author": "Азамат (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Приняли точно по записи. Регистратура грубит.",
-    "author": "Азамат (демо)"
+    "text": "Цены выше чем по городу. Ждали всего пять минут.",
+    "author": "Бакыт (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n14218803373"
  },
  {
-  "id": 17,
-  "name": "«Бактылуу Бала»",
+  "id": 19,
+  "name": "Acibadem",
   "type": "private",
-  "district": "Свердловский",
-  "address": "ул. Фрунзе, 118",
-  "lat": 42.88952,
-  "lon": 74.65066,
-  "hours": "Ежедневно 9:00–21:00",
-  "phone": "+996 555 00-0017",
+  "district": "Первомайский",
+  "address": "ул. Сагымбая, 101",
+  "lat": 42.87079,
+  "lon": 74.60701,
+  "hours": "Пн–Пт 09:00–18:00",
+  "phone": "+996 312 624 588",
   "services": [
    {
-    "specialty": "pediatrician",
+    "specialty": "therapist",
+    "price": 1050,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 3500,
+    "doctor": null
+   },
+   {
+    "specialty": "traumatologist",
+    "price": 1250,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 2000,
+    "doctor": null
+   },
+   {
+    "specialty": "rheumatologist",
+    "price": 2450,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
     "price": 1450,
-    "doctor": "Белова И.Н."
+    "doctor": null
    },
    {
     "specialty": "ent",
-    "price": 2000,
-    "doctor": "Иманалиев Т.С."
-   },
-   {
-    "specialty": "allergist",
-    "price": 2650,
-    "doctor": "Ким Е.В."
-   },
-   {
-    "specialty": "dermatologist",
-    "price": 2450,
-    "doctor": "Сыдыков Н.Ж."
+    "price": 1200,
+    "doctor": null
    },
    {
     "specialty": "neurologist",
-    "price": 1850,
-    "doctor": "Петренко О.И."
+    "price": 1300,
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 2650,
+    "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 5,
-    "text": "Врач очень внимательный, всё объяснил. Медсестра доброжелательная.",
-    "author": "Асель (демо)"
+    "rating": 4,
+    "text": "Чисто, новое оборудование. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Айгерим (демо)"
    },
    {
     "rating": 4,
-    "text": "В клинике чисто и уютно. Ждали всего пять минут.",
+    "text": "Цена соответствует качеству. Педиатр нашла подход к ребёнку.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Регистратура грубит. Очереди не было, всё быстро.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Цена соответствует качеству. Медсестра доброжелательная.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цена соответствует качеству. Огромная очередь.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Врач торопился и почти не слушал. Медсестра доброжелательная.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "В клинике чисто и уютно. Очень долго ждали в коридоре.",
     "author": "Асель (демо)"
    },
    {
@@ -1374,145 +1594,157 @@
     "author": "Бакыт (демо)"
    },
    {
-    "rating": 4,
-    "text": "Чисто, новое оборудование. Очереди не было, всё быстро.",
+    "rating": 2,
+    "text": "Чисто, новое оборудование. Огромная очередь.",
     "author": "Азамат (демо)"
    },
    {
-    "rating": 4,
-    "text": "Чисто, новое оборудование. Педиатр нашла подход к ребёнку.",
+    "rating": 2,
+    "text": "Чисто, новое оборудование. Доктор назначил кучу лишних анализов.",
     "author": "Эрлан (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Чисто, новое оборудование. Ждали всего пять минут.",
-    "author": "Чолпон (демо)"
-   },
-   {
-    "rating": 1,
-    "text": "Очень долго ждали в коридоре. Дорого, ещё и анализы отдельно.",
-    "author": "Мээрим (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Доктор грамотный, сразу понял в чём дело. Ждали всего пять минут.",
-    "author": "Айгерим (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n11255212379"
  },
  {
-  "id": 18,
-  "name": "«Сапат Диагностик»",
+  "id": 20,
+  "name": "КардиоМед",
   "type": "private",
-  "district": "Октябрьский",
-  "address": "ул. Ахунбаева, 8",
-  "lat": 42.84189,
-  "lon": 74.6284,
-  "hours": "Пн–Сб 8:00–20:00",
-  "phone": "+996 555 00-0018",
+  "district": "Первомайский",
+  "address": "ул. Тоголок Молдо, 14",
+  "lat": 42.87223,
+  "lon": 74.59546,
+  "hours": "Пн–Пт 08:00–17:00",
+  "phone": "+996 312 62-62-88",
   "services": [
    {
-    "specialty": "therapist",
-    "price": 1300,
-    "doctor": "Сыдыков Н.Ж."
-   },
-   {
     "specialty": "cardiologist",
-    "price": 2150,
-    "doctor": "Белова И.Н."
+    "price": 1900,
+    "doctor": null
    },
    {
-    "specialty": "endocrinologist",
-    "price": 3150,
-    "doctor": "Мамытова А.Т."
+    "specialty": "therapist",
+    "price": 950,
+    "doctor": null
    },
    {
-    "specialty": "hematologist",
-    "price": 2100,
-    "doctor": "Курманбеков Э.Р."
-   },
-   {
-    "specialty": "pulmonologist",
-    "price": 3000,
-    "doctor": "Токтогулов Б.А."
+    "specialty": "nephrologist",
+    "price": 3050,
+    "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 5,
-    "text": "В клинике чисто и уютно. Ждали всего пять минут.",
-    "author": "Азамат (демо)"
+    "rating": 3,
+    "text": "Дорого, ещё и анализы отдельно. Чисто, новое оборудование.",
+    "author": "Мээрим (демо)"
    },
    {
-    "rating": 4,
-    "text": "Приняли точно по записи. Цены нормальные, без навязанных анализов.",
+    "rating": 5,
+    "text": "Администраторы вежливые. Врач выслушал до конца, не торопил.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Ждали всего пять минут. Педиатр нашла подход к ребёнку.",
     "author": "Нурлан (демо)"
    },
    {
     "rating": 3,
-    "text": "Медсестра доброжелательная. Цены выше чем по городу.",
-    "author": "Асель (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Медсестра доброжелательная. Очень долго ждали в коридоре.",
-    "author": "Ольга (демо)"
+    "text": "Цены выше чем по городу. Чисто, новое оборудование.",
+    "author": "Айгерим (демо)"
    },
    {
     "rating": 5,
-    "text": "Очереди не было, всё быстро. Медсестра доброжелательная.",
-    "author": "Эрлан (демо)"
+    "text": "Доктор грамотный, сразу понял в чём дело. В клинике чисто и уютно.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Душно и тесно. Очереди не было, всё быстро.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Врач очень внимательный, всё объяснил. Приняли точно по записи.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Чисто, новое оборудование. Приём недорогой.",
+    "author": "Елена (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n4716940281"
  },
  {
-  "id": 19,
-  "name": "«Жибек Мед»",
+  "id": 21,
+  "name": "Диагностический центр MediPark",
   "type": "private",
-  "district": "Свердловский",
-  "address": "ул. Фрунзе, 91",
-  "lat": 42.87208,
-  "lon": 74.63431,
-  "hours": "Пн–Сб 8:00–20:00",
-  "phone": "+996 555 00-0019",
+  "district": "Первомайский",
+  "address": "ул. Боконбаева",
+  "lat": 42.86697,
+  "lon": 74.6016,
+  "hours": "",
+  "phone": "",
   "services": [
    {
+    "specialty": "therapist",
+    "price": 900,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 1700,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 1800,
+    "doctor": null
+   },
+   {
     "specialty": "gynecologist",
+    "price": 1700,
+    "doctor": null
+   },
+   {
+    "specialty": "allergist",
+    "price": 2100,
+    "doctor": null
+   },
+   {
+    "specialty": "traumatologist",
     "price": 1550,
-    "doctor": "Жумабаева А.А."
-   },
-   {
-    "specialty": "urologist",
-    "price": 1950,
-    "doctor": "Курманбеков Э.Р."
-   },
-   {
-    "specialty": "endocrinologist",
-    "price": 2300,
-    "doctor": "Иманалиев Т.С."
+    "doctor": null
    },
    {
     "specialty": "dermatologist",
-    "price": 1500,
-    "doctor": "Осмонова Ч.Б."
+    "price": 2100,
+    "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 3,
-    "text": "Врач выслушал до конца, не торопил. Регистратура грубит.",
-    "author": "Мээрим (демо)"
-   },
-   {
     "rating": 4,
-    "text": "Ждали всего пять минут. Врач выслушал до конца, не торопил.",
-    "author": "Елена (демо)"
+    "text": "Чисто, новое оборудование. Администраторы вежливые.",
+    "author": "Асель (демо)"
    },
    {
     "rating": 3,
-    "text": "Врач очень внимательный, всё объяснил. В коридоре грязно.",
+    "text": "Регистратура грубит. В клинике чисто и уютно.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Чисто, новое оборудование. Цены выше чем по городу.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Доктор грамотный, сразу понял в чём дело. Дорого, ещё и анализы отдельно.",
     "author": "Елена (демо)"
    },
    {
@@ -1529,66 +1761,87 @@
     "rating": 3,
     "text": "Огромная очередь. Чисто, новое оборудование.",
     "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Педиатр нашла подход к ребёнку.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Очереди не было, всё быстро. Персонал приветливый.",
+    "author": "Айгерим (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n2574207729"
  },
  {
-  "id": 20,
-  "name": "«Кутман Кардио»",
+  "id": 22,
+  "name": "Медицинский центр «Надежда»",
   "type": "private",
-  "district": "Ленинский",
-  "address": "ул. Горького, 218",
-  "lat": 42.86904,
-  "lon": 74.55366,
-  "hours": "Пн–Пт 8:30–19:00, Сб 9:00–15:00",
-  "phone": "+996 555 00-0020",
+  "district": "Свердловский",
+  "address": "ул. Усенбаева, 52",
+  "lat": 42.87015,
+  "lon": 74.61245,
+  "hours": "",
+  "phone": "+996 312 900-517",
   "services": [
    {
-    "specialty": "cardiologist",
-    "price": 1250,
-    "doctor": "Ким Е.В."
-   },
-   {
     "specialty": "therapist",
-    "price": 1100,
-    "doctor": "Петренко О.И."
+    "price": 1900,
+    "doctor": null
    },
    {
-    "specialty": "neurologist",
-    "price": 1700,
-    "doctor": "Осмонова Ч.Б."
+    "specialty": "traumatologist",
+    "price": 1400,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 2150,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 2650,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 2800,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 2600,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 2050,
+    "doctor": null
    },
    {
     "specialty": "nephrologist",
-    "price": 2050,
-    "doctor": "Петренко О.И."
+    "price": 1950,
+    "doctor": null
    }
   ],
   "reviews": [
-   {
-    "rating": 3,
-    "text": "Дорого, ещё и анализы отдельно. Ждали всего пять минут.",
-    "author": "Нурлан (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Очень долго ждали в коридоре. Цены нормальные, без навязанных анализов.",
-    "author": "Елена (демо)"
-   },
    {
     "rating": 5,
     "text": "В клинике чисто и уютно. Приём недорогой.",
     "author": "Азамат (демо)"
    },
    {
-    "rating": 3,
-    "text": "Медсестра доброжелательная. Прождали больше часа, хотя была запись.",
+    "rating": 5,
+    "text": "Медсестра доброжелательная. Приняли точно по записи.",
     "author": "Азамат (демо)"
    },
    {
-    "rating": 1,
-    "text": "Администратор не отвечает на звонки. Прождали больше часа, хотя была запись.",
+    "rating": 3,
+    "text": "Администратор не отвечает на звонки. Приняли точно по записи.",
     "author": "Жылдыз (демо)"
    },
    {
@@ -1600,46 +1853,77 @@
     "rating": 3,
     "text": "Цены выше чем по городу. Ждали всего пять минут.",
     "author": "Тимур (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Очереди не было, всё быстро. Врач выслушал до конца, не торопил.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Цены нормальные, без навязанных анализов. Врач очень внимательный, всё объяснил.",
+    "author": "Бакыт (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n3994389457"
  },
  {
-  "id": 21,
-  "name": "«Нур-Көз»",
+  "id": 23,
+  "name": "Медицинский центр доктора Громовой",
   "type": "private",
-  "district": "Октябрьский",
-  "address": "мкр Асанбай, 137",
-  "lat": 42.84472,
-  "lon": 74.62972,
-  "hours": "Ежедневно 9:00–21:00",
-  "phone": "+996 555 00-0021",
+  "district": "Свердловский",
+  "address": "ул. Тыныстанова, 160а",
+  "lat": 42.88536,
+  "lon": 74.60949,
+  "hours": "",
+  "phone": "",
   "services": [
    {
+    "specialty": "therapist",
+    "price": 800,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 3150,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 1750,
+    "doctor": null
+   },
+   {
     "specialty": "ophthalmologist",
-    "price": 1300,
-    "doctor": "Абдыкадырова Ж.М."
+    "price": 1550,
+    "doctor": null
+   },
+   {
+    "specialty": "dermatologist",
+    "price": 1050,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 1400,
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 2700,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 2600,
+    "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 4,
-    "text": "Врач очень внимательный, всё объяснил. Цена соответствует качеству.",
-    "author": "Азамат (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Чисто, новое оборудование. Огромная очередь.",
-    "author": "Айгерим (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Врач выслушал до конца, не торопил. Огромная очередь.",
-    "author": "Азамат (демо)"
-   },
-   {
     "rating": 5,
-    "text": "Чисто, новое оборудование. Медсестра доброжелательная.",
+    "text": "Приём недорогой. Медсестра доброжелательная.",
     "author": "Азамат (демо)"
    },
    {
@@ -1663,8 +1947,8 @@
     "author": "Тимур (демо)"
    },
    {
-    "rating": 1,
-    "text": "Очень долго ждали в коридоре. Дорого, ещё и анализы отдельно.",
+    "rating": 3,
+    "text": "Очень долго ждали в коридоре. Цены нормальные, без навязанных анализов.",
     "author": "Эрлан (демо)"
    },
    {
@@ -1673,192 +1957,240 @@
     "author": "Чолпон (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n4212460400"
  },
  {
-  "id": 22,
-  "name": "«Таза Ден»",
+  "id": 24,
+  "name": "Центр андрологии и урологии",
   "type": "private",
   "district": "Первомайский",
-  "address": "ул. Абдрахманова, 113",
-  "lat": 42.86933,
-  "lon": 74.58702,
-  "hours": "Ежедневно 9:00–21:00",
-  "phone": "+996 555 00-0022",
+  "address": "ул. Боконбаева",
+  "lat": 42.866,
+  "lon": 74.59637,
+  "hours": "",
+  "phone": "",
   "services": [
    {
-    "specialty": "dentist",
-    "price": 1150,
-    "doctor": "Курманбеков Э.Р."
+    "specialty": "urologist",
+    "price": 1600,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 2150,
+    "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 3,
-    "text": "Дорого, ещё и анализы отдельно. Администраторы вежливые.",
-    "author": "Асель (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Дорого, ещё и анализы отдельно. Администраторы вежливые.",
-    "author": "Жылдыз (демо)"
-   },
-   {
-    "rating": 4,
-    "text": "Доктор грамотный, сразу понял в чём дело. Медсестра доброжелательная.",
-    "author": "Нурлан (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Цены нормальные, без навязанных анализов. Прождали больше часа, хотя была запись.",
-    "author": "Асель (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Цена соответствует качеству. Администратор не отвечает на звонки.",
-    "author": "Бакыт (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Врач торопился и почти не слушал. Персонал приветливый.",
-    "author": "Чолпон (демо)"
+    "rating": 5,
+    "text": "Чисто, новое оборудование. Персонал приветливый.",
+    "author": "Айгерим (демо)"
    },
    {
     "rating": 5,
-    "text": "Персонал приветливый. Очереди не было, всё быстро.",
-    "author": "Жылдыз (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Медсестра доброжелательная. В коридоре грязно.",
-    "author": "Асель (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Доктор назначил кучу лишних анализов. Персонал приветливый.",
-    "author": "Эрлан (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Цены выше чем по городу. Педиатр нашла подход к ребёнку.",
-    "author": "Нурлан (демо)"
-   }
-  ],
-  "bookingUrl": null
- },
- {
-  "id": 23,
-  "name": "«Эне-Бала»",
-  "type": "private",
-  "district": "Октябрьский",
-  "address": "мкр Асанбай, 22",
-  "lat": 42.8457,
-  "lon": 74.61941,
-  "hours": "Пн–Сб 8:00–20:00",
-  "phone": "+996 555 00-0023",
-  "services": [
-   {
-    "specialty": "gynecologist",
-    "price": 1750,
-    "doctor": "Осмонова Ч.Б."
-   },
-   {
-    "specialty": "pediatrician",
-    "price": 1650,
-    "doctor": "Жумабаева А.А."
-   },
-   {
-    "specialty": "endocrinologist",
-    "price": 2750,
-    "doctor": "Петренко О.И."
-   }
-  ],
-  "reviews": [
-   {
-    "rating": 3,
-    "text": "Цены выше чем по городу. Персонал приветливый.",
-    "author": "Асель (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Врач очень внимательный, всё объяснил. В коридоре грязно.",
+    "text": "Чисто, новое оборудование. Ждали всего пять минут.",
     "author": "Айгерим (демо)"
    },
    {
     "rating": 4,
-    "text": "Ждали всего пять минут. Чисто, новое оборудование.",
+    "text": "В клинике чисто и уютно. Очереди не было, всё быстро.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Врач очень внимательный, всё объяснил. Персонал приветливый.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Доктор грамотный, сразу понял в чём дело. Чисто, новое оборудование.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Чисто, новое оборудование. Регистратура грубит.",
     "author": "Тимур (демо)"
    },
    {
     "rating": 4,
-    "text": "Чисто, новое оборудование. Доктор грамотный, сразу понял в чём дело.",
+    "text": "Цена соответствует качеству. Врач выслушал до конца, не торопил.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Приняли точно по записи. Дорого, ещё и анализы отдельно.",
+    "author": "Эрлан (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n5621239021"
+ },
+ {
+  "id": 25,
+  "name": "Корейский медцентр",
+  "type": "private",
+  "district": "Первомайский",
+  "address": "ул. Боконбаева",
+  "lat": 42.86708,
+  "lon": 74.59472,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1700,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 2450,
+    "doctor": null
+   },
+   {
+    "specialty": "pulmonologist",
+    "price": 1900,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 1900,
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 3150,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 2500,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 2750,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 1800,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 2550,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Регистратура грубит. Педиатр нашла подход к ребёнку.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Регистратура грубит. Приём недорогой.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Персонал приветливый. В коридоре грязно.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Врач очень внимательный, всё объяснил. В клинике чисто и уютно.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Приняли точно по записи. Чисто, новое оборудование.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Цены выше чем по городу. В клинике чисто и уютно.",
     "author": "Бакыт (демо)"
    },
    {
     "rating": 3,
     "text": "Очень долго ждали в коридоре. Медсестра доброжелательная.",
     "author": "Елена (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Врач торопился и почти не слушал. Медсестра доброжелательная.",
-    "author": "Елена (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Чисто, новое оборудование. Регистратура грубит.",
-    "author": "Азамат (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Врач выслушал до конца, не торопил. Очереди не было, всё быстро.",
-    "author": "Мээрим (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "w156416700"
  },
  {
-  "id": 24,
-  "name": "«Акылман Клиник»",
+  "id": 26,
+  "name": "Поликлиника 312",
   "type": "private",
-  "district": "Свердловский",
-  "address": "ул. Шопокова, 185",
-  "lat": 42.87808,
-  "lon": 74.65382,
-  "hours": "Пн–Сб 8:00–20:00",
-  "phone": "+996 555 00-0024",
+  "district": "Первомайский",
+  "address": "ул. Исанова, 60",
+  "lat": 42.87344,
+  "lon": 74.59106,
+  "hours": "",
+  "phone": "",
   "services": [
    {
-    "specialty": "neurologist",
-    "price": 1550,
-    "doctor": "Курманбеков Э.Р."
-   },
-   {
-    "specialty": "psychotherapist",
-    "price": 3800,
-    "doctor": "Белова И.Н."
-   },
-   {
     "specialty": "therapist",
-    "price": 1550,
-    "doctor": "Ким Е.В."
+    "price": 1250,
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 2700,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 1850,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 2400,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 2350,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 2150,
+    "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 1,
-    "text": "Очень долго ждали в коридоре. Доктор назначил кучу лишних анализов.",
+    "rating": 5,
+    "text": "Доктор грамотный, сразу понял в чём дело. Приём недорогой.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Администраторы вежливые. В клинике чисто и уютно.",
     "author": "Айгерим (демо)"
    },
    {
     "rating": 1,
-    "text": "Цены выше чем по городу. Огромная очередь.",
-    "author": "Тимур (демо)"
+    "text": "Очень долго ждали в коридоре. Регистратура грубит.",
+    "author": "Елена (демо)"
    },
    {
-    "rating": 4,
-    "text": "Ждали всего пять минут. Цены нормальные, без навязанных анализов.",
-    "author": "Эрлан (демо)"
+    "rating": 2,
+    "text": "Администратор не отвечает на звонки. Чисто, новое оборудование.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Администратор не отвечает на звонки. Чисто, новое оборудование.",
+    "author": "Жылдыз (демо)"
    },
    {
     "rating": 2,
@@ -1879,66 +2211,77 @@
     "rating": 1,
     "text": "Дорого, ещё и анализы отдельно. Администратор не отвечает на звонки.",
     "author": "Ольга (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n4613497309"
+ },
+ {
+  "id": 27,
+  "name": "Турмеда Азия",
+  "type": "private",
+  "district": "Свердловский",
+  "address": "ул. Токтогула, 68A",
+  "lat": 42.87191,
+  "lon": 74.6161,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1150,
+    "doctor": null
    },
    {
-    "rating": 2,
-    "text": "Доктор грамотный, сразу понял в чём дело. Очень долго ждали в коридоре.",
-    "author": "Жылдыз (демо)"
+    "specialty": "ent",
+    "price": 2100,
+    "doctor": null
    },
    {
-    "rating": 3,
-    "text": "Прождали больше часа, хотя была запись. В клинике чисто и уютно.",
-    "author": "Тимур (демо)"
+    "specialty": "neurologist",
+    "price": 3150,
+    "doctor": null
    },
+   {
+    "specialty": "gastroenterologist",
+    "price": 1600,
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 3000,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 1350,
+    "doctor": null
+   }
+  ],
+  "reviews": [
    {
     "rating": 3,
     "text": "Врач выслушал до конца, не торопил. Дорого, ещё и анализы отдельно.",
     "author": "Мээрим (демо)"
-   }
-  ],
-  "bookingUrl": null
- },
- {
-  "id": 25,
-  "name": "«Арстан Ортопед»",
-  "type": "private",
-  "district": "Ленинский",
-  "address": "ул. Горького, 65",
-  "lat": 42.87042,
-  "lon": 74.57869,
-  "hours": "Ежедневно 9:00–21:00",
-  "phone": "+996 555 00-0025",
-  "services": [
-   {
-    "specialty": "traumatologist",
-    "price": 1450,
-    "doctor": "Мамытова А.Т."
    },
    {
-    "specialty": "surgeon",
-    "price": 2150,
-    "doctor": "Курманбеков Э.Р."
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Педиатр нашла подход к ребёнку.",
+    "author": "Бакыт (демо)"
    },
    {
-    "specialty": "rheumatologist",
-    "price": 2800,
-    "doctor": "Осмонова Ч.Б."
+    "rating": 3,
+    "text": "Дорого, ещё и анализы отдельно. Педиатр нашла подход к ребёнку.",
+    "author": "Эрлан (демо)"
    },
-   {
-    "specialty": "neurologist",
-    "price": 2250,
-    "doctor": "Токтогулов Б.А."
-   }
-  ],
-  "reviews": [
    {
     "rating": 3,
     "text": "Огромная очередь. Врач выслушал до конца, не торопил.",
     "author": "Ольга (демо)"
    },
    {
-    "rating": 2,
-    "text": "Врач торопился и почти не слушал. В клинике чисто и уютно.",
+    "rating": 4,
+    "text": "Доктор грамотный, сразу понял в чём дело. В клинике чисто и уютно.",
     "author": "Асель (демо)"
    },
    {
@@ -1947,171 +2290,225 @@
     "author": "Азамат (демо)"
    },
    {
-    "rating": 3,
-    "text": "Доктор назначил кучу лишних анализов. В клинике чисто и уютно.",
+    "rating": 5,
+    "text": "Педиатр нашла подход к ребёнку. В клинике чисто и уютно.",
     "author": "Эрлан (демо)"
    },
    {
     "rating": 4,
     "text": "В клинике чисто и уютно. Администраторы вежливые.",
     "author": "Елена (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Очень долго ждали в коридоре. Врач выслушал до конца, не торопил.",
-    "author": "Жылдыз (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Доктор назначил кучу лишних анализов. Чисто, новое оборудование.",
-    "author": "Асель (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Приняли точно по записи. Педиатр нашла подход к ребёнку.",
-    "author": "Тимур (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Приняли точно по записи. Душно и тесно.",
-    "author": "Жылдыз (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Персонал приветливый. Педиатр нашла подход к ребёнку.",
-    "author": "Мээрим (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n3417272157"
  },
  {
-  "id": 26,
-  "name": "«Медина Плюс»",
+  "id": 28,
+  "name": "Золотое яблоко",
   "type": "private",
-  "district": "Свердловский",
-  "address": "ул. Исанова, 18",
-  "lat": 42.88121,
-  "lon": 74.62592,
-  "hours": "Пн–Сб 8:00–20:00",
-  "phone": "+996 555 00-0026",
+  "district": "Первомайский",
+  "address": "ул. Исанова, 25а",
+  "lat": 42.87033,
+  "lon": 74.59131,
+  "hours": "",
+  "phone": "",
   "services": [
    {
     "specialty": "therapist",
-    "price": 1450,
-    "doctor": "Курманбеков Э.Р."
+    "price": 1600,
+    "doctor": null
    },
    {
     "specialty": "gastroenterologist",
-    "price": 1650,
-    "doctor": "Курманбеков Э.Р."
-   },
-   {
-    "specialty": "endocrinologist",
-    "price": 2400,
-    "doctor": "Ким Е.В."
-   },
-   {
-    "specialty": "ent",
     "price": 1600,
-    "doctor": "Иманалиев Т.С."
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 2600,
+    "doctor": null
    },
    {
     "specialty": "dermatologist",
-    "price": 2300,
-    "doctor": "Сыдыков Н.Ж."
+    "price": 1550,
+    "doctor": null
    },
    {
-    "specialty": "urologist",
-    "price": 1800,
-    "doctor": "Асанова Г.К."
+    "specialty": "endocrinologist",
+    "price": 1950,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 1700,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 3250,
+    "doctor": null
    }
   ],
   "reviews": [
    {
+    "rating": 1,
+    "text": "Душно и тесно. Дорого, ещё и анализы отдельно.",
+    "author": "Елена (демо)"
+   },
+   {
     "rating": 3,
-    "text": "Администратор не отвечает на звонки. Приём недорогой.",
-    "author": "Эрлан (демо)"
+    "text": "Очень долго ждали в коридоре. В клинике чисто и уютно.",
+    "author": "Айгерим (демо)"
    },
    {
-    "rating": 4,
-    "text": "Доктор грамотный, сразу понял в чём дело. Ждали всего пять минут.",
-    "author": "Чолпон (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Цена соответствует качеству. Администратор не отвечает на звонки.",
+    "rating": 3,
+    "text": "Очереди не было, всё быстро. Администратор не отвечает на звонки.",
     "author": "Мээрим (демо)"
    },
    {
-    "rating": 5,
-    "text": "Чисто, новое оборудование. Педиатр нашла подход к ребёнку.",
-    "author": "Асель (демо)"
+    "rating": 2,
+    "text": "Администратор не отвечает на звонки. В клинике чисто и уютно.",
+    "author": "Жылдыз (демо)"
    },
    {
     "rating": 5,
-    "text": "В клинике чисто и уютно. Доктор грамотный, сразу понял в чём дело.",
-    "author": "Азамат (демо)"
-   },
-   {
-    "rating": 4,
-    "text": "В клинике чисто и уютно. Персонал приветливый.",
-    "author": "Елена (демо)"
-   }
-  ],
-  "bookingUrl": null
- },
- {
-  "id": 27,
-  "name": "«Көк-Жар Клиник»",
-  "type": "private",
-  "district": "Первомайский",
-  "address": "ул. Киевская, 151",
-  "lat": 42.88627,
-  "lon": 74.58913,
-  "hours": "Ежедневно 9:00–21:00",
-  "phone": "+996 555 00-0027",
-  "services": [
-   {
-    "specialty": "therapist",
-    "price": 1050,
-    "doctor": "Мамытова А.Т."
-   },
-   {
-    "specialty": "pediatrician",
-    "price": 1200,
-    "doctor": "Асанова Г.К."
-   },
-   {
-    "specialty": "gynecologist",
-    "price": 2200,
-    "doctor": "Белова И.Н."
-   },
-   {
-    "specialty": "dentist",
-    "price": 1000,
-    "doctor": "Петренко О.И."
-   }
-  ],
-  "reviews": [
-   {
-    "rating": 3,
-    "text": "Дорого, ещё и анализы отдельно. В клинике чисто и уютно.",
+    "text": "Цена соответствует качеству. Медсестра доброжелательная.",
     "author": "Айгерим (демо)"
    },
    {
     "rating": 5,
-    "text": "В клинике чисто и уютно. Доктор грамотный, сразу понял в чём дело.",
+    "text": "Очереди не было, всё быстро. Врач выслушал до конца, не торопил.",
+    "author": "Чолпон (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n11136260332"
+ },
+ {
+  "id": 29,
+  "name": "Юни Клиник",
+  "type": "private",
+  "district": "Свердловский",
+  "address": "ул. Ибраимова, 29а",
+  "lat": 42.86552,
+  "lon": 74.61749,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1550,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 2500,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 2600,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 2800,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 2800,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 2500,
+    "doctor": null
+   },
+   {
+    "specialty": "dermatologist",
+    "price": 1650,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 1850,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 2,
+    "text": "В коридоре грязно. Медсестра доброжелательная.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Цены нормальные, без навязанных анализов. В клинике чисто и уютно.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Очереди не было, всё быстро. Администраторы вежливые.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Приём недорогой.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Очень долго ждали в коридоре. Чисто, новое оборудование.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Очереди не было, всё быстро. Регистратура грубит.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Приём недорогой. Врач торопился и почти не слушал.",
     "author": "Мээрим (демо)"
    },
    {
     "rating": 3,
-    "text": "Дорого, ещё и анализы отдельно. Очереди не было, всё быстро.",
+    "text": "Цены нормальные, без навязанных анализов. Огромная очередь.",
     "author": "Мээрим (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n5581999686"
+ },
+ {
+  "id": 30,
+  "name": "Радуга",
+  "type": "private",
+  "district": "Ленинский",
+  "address": "ул. Турусбекова, 122а",
+  "lat": 42.88268,
+  "lon": 74.58513,
+  "hours": "",
+  "phone": "+996 555 053 350",
+  "services": [
+   {
+    "specialty": "gynecologist",
+    "price": 1850,
+    "doctor": null
    },
    {
-    "rating": 4,
-    "text": "Приём недорогой. Врач очень внимательный, всё объяснил.",
-    "author": "Чолпон (демо)"
+    "specialty": "endocrinologist",
+    "price": 1350,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 2,
+    "text": "Администраторы вежливые. Душно и тесно.",
+    "author": "Ольга (демо)"
    },
    {
     "rating": 5,
@@ -2122,52 +2519,53 @@
     "rating": 4,
     "text": "Чисто, новое оборудование. Медсестра доброжелательная.",
     "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Доктор грамотный, сразу понял в чём дело. Персонал приветливый.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Доктор грамотный, сразу понял в чём дело. Ждали всего пять минут.",
+    "author": "Чолпон (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n11126763042"
  },
  {
-  "id": 28,
-  "name": "«Ала-Тоо Лаб и Клиника»",
+  "id": 31,
+  "name": "Китайский медицинский центр",
   "type": "private",
-  "district": "Ленинский",
-  "address": "мкр Джал, 43",
-  "lat": 42.86523,
-  "lon": 74.55271,
-  "hours": "Пн–Пт 8:30–19:00, Сб 9:00–15:00",
-  "phone": "+996 555 00-0028",
+  "district": "Свердловский",
+  "address": "ул. Суюмбаева, 123/5",
+  "lat": 42.87652,
+  "lon": 74.62459,
+  "hours": "",
+  "phone": "",
   "services": [
    {
     "specialty": "therapist",
-    "price": 850,
-    "doctor": "Жумабаева А.А."
+    "price": 1300,
+    "doctor": null
    },
    {
-    "specialty": "hematologist",
-    "price": 2650,
-    "doctor": "Белова И.Н."
+    "specialty": "neurologist",
+    "price": 1650,
+    "doctor": null
    },
    {
-    "specialty": "endocrinologist",
-    "price": 2300,
-    "doctor": "Жумабаева А.А."
-   },
-   {
-    "specialty": "nephrologist",
-    "price": 1900,
-    "doctor": "Мамытова А.Т."
+    "specialty": "rheumatologist",
+    "price": 2500,
+    "doctor": null
    }
   ],
   "reviews": [
    {
     "rating": 4,
-    "text": "Медсестра доброжелательная. Врач очень внимательный, всё объяснил.",
-    "author": "Айгерим (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Педиатр нашла подход к ребёнку. Цены выше чем по городу.",
-    "author": "Эрлан (демо)"
+    "text": "Педиатр нашла подход к ребёнку. Чисто, новое оборудование.",
+    "author": "Тимур (демо)"
    },
    {
     "rating": 4,
@@ -2188,102 +2586,119 @@
     "rating": 5,
     "text": "В клинике чисто и уютно. Приём недорогой.",
     "author": "Чолпон (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Дорого, ещё и анализы отдельно. В клинике чисто и уютно.",
-    "author": "Асель (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n11251858522"
  },
  {
-  "id": 29,
-  "name": "«Тынчтык»",
+  "id": 32,
+  "name": "Кроха",
   "type": "private",
   "district": "Свердловский",
-  "address": "ул. Шопокова, 130",
-  "lat": 42.87522,
-  "lon": 74.64718,
-  "hours": "Пн–Пт 8:30–19:00, Сб 9:00–15:00",
-  "phone": "+996 555 00-0029",
+  "address": "ул. Ибраимова, 84",
+  "lat": 42.87292,
+  "lon": 74.61666,
+  "hours": "",
+  "phone": "",
   "services": [
    {
-    "specialty": "psychotherapist",
-    "price": 2850,
-    "doctor": "Сыдыков Н.Ж."
+    "specialty": "pediatrician",
+    "price": 1150,
+    "doctor": null
    },
    {
-    "specialty": "neurologist",
-    "price": 3000,
-    "doctor": "Петренко О.И."
+    "specialty": "ent",
+    "price": 1350,
+    "doctor": null
+   },
+   {
+    "specialty": "allergist",
+    "price": 2300,
+    "doctor": null
    }
   ],
   "reviews": [
    {
-    "rating": 5,
-    "text": "Ждали всего пять минут. Врач выслушал до конца, не торопил.",
-    "author": "Мээрим (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Врач очень внимательный, всё объяснил. Приняли точно по записи.",
-    "author": "Тимур (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Медсестра доброжелательная. Чисто, новое оборудование.",
-    "author": "Нурлан (демо)"
-   },
-   {
-    "rating": 4,
-    "text": "Врач очень внимательный, всё объяснил. Приём недорогой.",
+    "rating": 3,
+    "text": "Цена соответствует качеству. Огромная очередь.",
     "author": "Мээрим (демо)"
    },
    {
     "rating": 3,
-    "text": "Цена соответствует качеству. Регистратура грубит.",
-    "author": "Нурлан (демо)"
+    "text": "Доктор назначил кучу лишних анализов. Цена соответствует качеству.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Врач выслушал до конца, не торопил. Цены нормальные, без навязанных анализов.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Врач выслушал до конца, не торопил. Очереди не было, всё быстро.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Чисто, новое оборудование. Администраторы вежливые.",
+    "author": "Ольга (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n4558386995"
  },
  {
-  "id": 30,
-  "name": "«Бийик Мед»",
+  "id": 33,
+  "name": "Малыш, детская поликлиника",
   "type": "private",
-  "district": "Свердловский",
-  "address": "пр. Жибек Жолу, 43",
-  "lat": 42.88774,
-  "lon": 74.63762,
-  "hours": "Пн–Сб 8:00–20:00",
-  "phone": "+996 555 00-0030",
+  "district": "Первомайский",
+  "address": "ул. Туголбай Ата, 67/1",
+  "lat": 42.86437,
+  "lon": 74.60914,
+  "hours": "",
+  "phone": "",
   "services": [
    {
-    "specialty": "pulmonologist",
-    "price": 1750,
-    "doctor": "Ким Е.В."
+    "specialty": "pediatrician",
+    "price": 1250,
+    "doctor": null
    },
    {
-    "specialty": "allergist",
-    "price": 2500,
-    "doctor": "Сыдыков Н.Ж."
+    "specialty": "ent",
+    "price": 1650,
+    "doctor": null
    },
    {
-    "specialty": "therapist",
-    "price": 900,
-    "doctor": "Сыдыков Н.Ж."
+    "specialty": "neurologist",
+    "price": 2300,
+    "doctor": null
    },
    {
-    "specialty": "cardiologist",
-    "price": 2700,
-    "doctor": "Иманалиев Т.С."
+    "specialty": "dermatologist",
+    "price": 1800,
+    "doctor": null
    }
   ],
   "reviews": [
    {
+    "rating": 5,
+    "text": "Персонал приветливый. Педиатр нашла подход к ребёнку.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Администраторы вежливые. Приём недорогой.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цены выше чем по городу. В клинике чисто и уютно.",
+    "author": "Тимур (демо)"
+   },
+   {
     "rating": 4,
-    "text": "Администраторы вежливые. Цена соответствует качеству.",
+    "text": "В клинике чисто и уютно. Цена соответствует качеству.",
     "author": "Нурлан (демо)"
    },
    {
@@ -2305,35 +2720,36 @@
     "rating": 4,
     "text": "Администраторы вежливые. Очереди не было, всё быстро.",
     "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Персонал приветливый. Чисто, новое оборудование.",
+    "author": "Асель (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n1838572822"
  },
  {
-  "id": 31,
-  "name": "«Жаңы Дем»",
+  "id": 34,
+  "name": "К-мед",
   "type": "private",
-  "district": "Свердловский",
-  "address": "ул. Ибраимова, 162",
-  "lat": 42.88184,
-  "lon": 74.63248,
-  "hours": "Ежедневно 9:00–21:00",
-  "phone": "+996 555 00-0031",
+  "district": "Ленинский",
+  "address": "ул. Гагарина",
+  "lat": 42.85202,
+  "lon": 74.58109,
+  "hours": "",
+  "phone": "+996 312 214 433",
   "services": [
    {
-    "specialty": "pulmonologist",
-    "price": 2850,
-    "doctor": "Белова И.Н."
-   },
-   {
-    "specialty": "ent",
-    "price": 2050,
-    "doctor": "Белова И.Н."
-   },
-   {
-    "specialty": "allergist",
+    "specialty": "gynecologist",
     "price": 2150,
-    "doctor": "Асанова Г.К."
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 1900,
+    "doctor": null
    }
   ],
   "reviews": [
@@ -2373,34 +2789,55 @@
     "author": "Эрлан (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n12142216006"
  },
  {
-  "id": 32,
-  "name": "«Ыраман Дерма»",
+  "id": 35,
+  "name": "Авиценна",
   "type": "private",
-  "district": "Ленинский",
-  "address": "мкр Джал, 35",
-  "lat": 42.86977,
-  "lon": 74.57031,
-  "hours": "Пн–Пт 8:30–19:00, Сб 9:00–15:00",
-  "phone": "+996 555 00-0032",
+  "district": "Октябрьский",
+  "address": "ул. Жукеева-Пудовкина, 122",
+  "lat": 42.84182,
+  "lon": 74.61566,
+  "hours": "",
+  "phone": "+996 505 909 009",
   "services": [
    {
-    "specialty": "dermatologist",
-    "price": 2000,
-    "doctor": "Иманалиев Т.С."
+    "specialty": "therapist",
+    "price": 1050,
+    "doctor": null
    },
    {
-    "specialty": "allergist",
-    "price": 2250,
-    "doctor": "Ким Е.В."
+    "specialty": "cardiologist",
+    "price": 2100,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 2000,
+    "doctor": null
+   },
+   {
+    "specialty": "dermatologist",
+    "price": 2500,
+    "doctor": null
+   },
+   {
+    "specialty": "traumatologist",
+    "price": 2100,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 3950,
+    "doctor": null
    }
   ],
   "reviews": [
    {
     "rating": 4,
-    "text": "Медсестра доброжелательная. Педиатр нашла подход к ребёнку.",
+    "text": "Доктор грамотный, сразу понял в чём дело. Очереди не было, всё быстро.",
     "author": "Бакыт (демо)"
    },
    {
@@ -2437,48 +2874,59 @@
     "rating": 1,
     "text": "Регистратура грубит. Дорого, ещё и анализы отдельно.",
     "author": "Асель (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Врач выслушал до конца, не торопил. Цены выше чем по городу.",
-    "author": "Елена (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n12148849141"
  },
  {
-  "id": 33,
-  "name": "«Сезим Мед»",
+  "id": 36,
+  "name": "Ала-Тоо медицинский центр",
   "type": "private",
   "district": "Октябрьский",
-  "address": "ул. Ахунбаева, 137",
-  "lat": 42.85282,
-  "lon": 74.62341,
-  "hours": "Пн–Сб 8:00–20:00",
-  "phone": "+996 555 00-0033",
+  "address": "ул. Скрябина",
+  "lat": 42.85035,
+  "lon": 74.62372,
+  "hours": "",
+  "phone": "",
   "services": [
-   {
-    "specialty": "gastroenterologist",
-    "price": 2300,
-    "doctor": "Осмонова Ч.Б."
-   },
-   {
-    "specialty": "surgeon",
-    "price": 2000,
-    "doctor": "Абдыкадырова Ж.М."
-   },
    {
     "specialty": "therapist",
     "price": 1100,
-    "doctor": "Ким Е.В."
+    "doctor": null
    },
    {
-    "specialty": "urologist",
-    "price": 1400,
-    "doctor": "Иманалиев Т.С."
+    "specialty": "rheumatologist",
+    "price": 2050,
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 2300,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 2550,
+    "doctor": null
+   },
+   {
+    "specialty": "allergist",
+    "price": 2150,
+    "doctor": null
+   },
+   {
+    "specialty": "dermatologist",
+    "price": 2000,
+    "doctor": null
    }
   ],
   "reviews": [
+   {
+    "rating": 3,
+    "text": "Приём недорогой. Очень долго ждали в коридоре.",
+    "author": "Ольга (демо)"
+   },
    {
     "rating": 3,
     "text": "Педиатр нашла подход к ребёнку. Душно и тесно.",
@@ -2513,225 +2961,268 @@
     "rating": 4,
     "text": "Приняли точно по записи. В клинике чисто и уютно.",
     "author": "Тимур (демо)"
-   },
-   {
-    "rating": 1,
-    "text": "Доктор назначил кучу лишних анализов. Администратор не отвечает на звонки.",
-    "author": "Тимур (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Педиатр нашла подход к ребёнку. Регистратура грубит.",
-    "author": "Мээрим (демо)"
-   },
-   {
-    "rating": 4,
-    "text": "Цены нормальные, без навязанных анализов. В клинике чисто и уютно.",
-    "author": "Бакыт (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n3257658037"
  },
  {
-  "id": 34,
-  "name": "«Нурлан Хирургия»",
+  "id": 37,
+  "name": "MedCity",
   "type": "private",
-  "district": "Октябрьский",
-  "address": "ул. Ахунбаева, 192",
-  "lat": 42.83342,
-  "lon": 74.62328,
-  "hours": "Пн–Пт 8:30–19:00, Сб 9:00–15:00",
-  "phone": "+996 555 00-0034",
-  "services": [
-   {
-    "specialty": "surgeon",
-    "price": 1700,
-    "doctor": "Асанова Г.К."
-   },
-   {
-    "specialty": "traumatologist",
-    "price": 1900,
-    "doctor": "Жумабаева А.А."
-   },
-   {
-    "specialty": "urologist",
-    "price": 2300,
-    "doctor": "Жумабаева А.А."
-   }
-  ],
-  "reviews": [
-   {
-    "rating": 5,
-    "text": "Цены нормальные, без навязанных анализов. Чисто, новое оборудование.",
-    "author": "Елена (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "В клинике чисто и уютно. Администраторы вежливые.",
-    "author": "Айгерим (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Администратор не отвечает на звонки. Врач очень внимательный, всё объяснил.",
-    "author": "Чолпон (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Доктор грамотный, сразу понял в чём дело. Душно и тесно.",
-    "author": "Мээрим (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Очень долго ждали в коридоре. Педиатр нашла подход к ребёнку.",
-    "author": "Жылдыз (демо)"
-   },
-   {
-    "rating": 2,
-    "text": "Огромная очередь. В клинике чисто и уютно.",
-    "author": "Елена (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Очереди не было, всё быстро. Администраторы вежливые.",
-    "author": "Ольга (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Цены выше чем по городу. Персонал приветливый.",
-    "author": "Елена (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Врач очень внимательный, всё объяснил. Огромная очередь.",
-    "author": "Жылдыз (демо)"
-   }
-  ],
-  "bookingUrl": null
- },
- {
-  "id": 35,
-  "name": "«Айкол Мед»",
-  "type": "private",
-  "district": "Первомайский",
-  "address": "ул. Токтогула, 200",
-  "lat": 42.87664,
-  "lon": 74.58744,
-  "hours": "Пн–Пт 8:30–19:00, Сб 9:00–15:00",
-  "phone": "+996 555 00-0035",
+  "district": "Ленинский",
+  "address": "ул. Калыка Акиева, 111",
+  "lat": 42.87937,
+  "lon": 74.57824,
+  "hours": "",
+  "phone": "",
   "services": [
    {
     "specialty": "therapist",
-    "price": 900,
-    "doctor": "Белова И.Н."
+    "price": 1500,
+    "doctor": null
    },
    {
-    "specialty": "cardiologist",
-    "price": 1550,
-    "doctor": "Сыдыков Н.Ж."
-   },
-   {
-    "specialty": "endocrinologist",
-    "price": 2150,
-    "doctor": "Асанова Г.К."
-   },
-   {
-    "specialty": "neurologist",
-    "price": 2200,
-    "doctor": "Асанова Г.К."
+    "specialty": "nephrologist",
+    "price": 2250,
+    "doctor": null
    },
    {
     "specialty": "gastroenterologist",
-    "price": 1300,
-    "doctor": "Ким Е.В."
+    "price": 2050,
+    "doctor": null
    },
    {
-    "specialty": "gynecologist",
-    "price": 1650,
-    "doctor": "Асанова Г.К."
+    "specialty": "pulmonologist",
+    "price": 2750,
+    "doctor": null
    },
    {
-    "specialty": "pediatrician",
-    "price": 1400,
-    "doctor": "Белова И.Н."
-   }
-  ],
-  "reviews": [
-   {
-    "rating": 5,
-    "text": "Медсестра доброжелательная. Доктор грамотный, сразу понял в чём дело.",
-    "author": "Жылдыз (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "В клинике чисто и уютно. Врач выслушал до конца, не торопил.",
-    "author": "Чолпон (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Дорого, ещё и анализы отдельно. В клинике чисто и уютно.",
-    "author": "Елена (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Врач выслушал до конца, не торопил. Огромная очередь.",
-    "author": "Айгерим (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "В клинике чисто и уютно. Приём недорогой.",
-    "author": "Мээрим (демо)"
-   },
-   {
-    "rating": 3,
-    "text": "Огромная очередь. В клинике чисто и уютно.",
-    "author": "Айгерим (демо)"
-   },
-   {
-    "rating": 5,
-    "text": "Администраторы вежливые. Очереди не было, всё быстро.",
-    "author": "Жылдыз (демо)"
-   },
-   {
-    "rating": 1,
-    "text": "Душно и тесно. Администратор не отвечает на звонки.",
-    "author": "Чолпон (демо)"
-   }
-  ],
-  "bookingUrl": null
- },
- {
-  "id": 36,
-  "name": "«Байтерек Клиник»",
-  "type": "private",
-  "district": "Ленинский",
-  "address": "ул. Байтик Баатыра, 17",
-  "lat": 42.86819,
-  "lon": 74.5697,
-  "hours": "Пн–Пт 8:30–19:00, Сб 9:00–15:00",
-  "phone": "+996 555 00-0036",
-  "services": [
-   {
-    "specialty": "rheumatologist",
-    "price": 2150,
-    "doctor": "Асанова Г.К."
+    "specialty": "dermatologist",
+    "price": 1750,
+    "doctor": null
    },
    {
     "specialty": "endocrinologist",
-    "price": 2300,
-    "doctor": "Иманалиев Т.С."
-   },
-   {
-    "specialty": "therapist",
-    "price": 1200,
-    "doctor": "Белова И.Н."
-   },
-   {
-    "specialty": "traumatologist",
     "price": 2100,
-    "doctor": "Жумабаева А.А."
+    "doctor": null
    }
   ],
   "reviews": [
+   {
+    "rating": 3,
+    "text": "Чисто, новое оборудование. Огромная очередь.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Доктор грамотный, сразу понял в чём дело. Дорого, ещё и анализы отдельно.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Администраторы вежливые. В клинике чисто и уютно.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Чисто, новое оборудование. Цены нормальные, без навязанных анализов.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Цены выше чем по городу. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цены выше чем по городу. Врач выслушал до конца, не торопил.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Врач очень внимательный, всё объяснил.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Душно и тесно. Приняли точно по записи.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Цена соответствует качеству. Ждали всего пять минут.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Педиатр нашла подход к ребёнку. Душно и тесно.",
+    "author": "Жылдыз (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n11091340162"
+ },
+ {
+  "id": 38,
+  "name": "Life Clinic",
+  "type": "private",
+  "district": "Первомайский",
+  "address": "ул. Байтик Баатыра, 70",
+  "lat": 42.85442,
+  "lon": 74.60933,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1450,
+    "doctor": null
+   },
+   {
+    "specialty": "traumatologist",
+    "price": 1500,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 1550,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 1650,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 2650,
+    "doctor": null
+   },
+   {
+    "specialty": "allergist",
+    "price": 1550,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 1400,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 2150,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 3000,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Ждали всего пять минут.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Дорого, ещё и анализы отдельно. Приняли точно по записи.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Врач выслушал до конца, не торопил. В коридоре грязно.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Цены нормальные, без навязанных анализов. Персонал приветливый.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Врач выслушал до конца, не торопил. Чисто, новое оборудование.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Педиатр нашла подход к ребёнку. В клинике чисто и уютно.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Персонал приветливый.",
+    "author": "Елена (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n7050613344"
+ },
+ {
+  "id": 39,
+  "name": "Медицинский центр «Эргэнэ»",
+  "type": "private",
+  "district": "Ленинский",
+  "address": "ул. Юдахина",
+  "lat": 42.85236,
+  "lon": 74.57883,
+  "hours": "Пн–Пт 08:00–18:00",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1200,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 2250,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 1950,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 1900,
+    "doctor": null
+   },
+   {
+    "specialty": "pulmonologist",
+    "price": 2500,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 1600,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 2050,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 5,
+    "text": "Персонал приветливый. Ждали всего пять минут.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Цены нормальные, без навязанных анализов. В клинике чисто и уютно.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Педиатр нашла подход к ребёнку. Администраторы вежливые.",
+    "author": "Айгерим (демо)"
+   },
    {
     "rating": 3,
     "text": "Дорого, ещё и анализы отдельно. Педиатр нашла подход к ребёнку.",
@@ -2743,8 +3234,8 @@
     "author": "Эрлан (демо)"
    },
    {
-    "rating": 3,
-    "text": "Регистратура грубит. Доктор грамотный, сразу понял в чём дело.",
+    "rating": 5,
+    "text": "Администраторы вежливые. Доктор грамотный, сразу понял в чём дело.",
     "author": "Ольга (демо)"
    },
    {
@@ -2758,6 +3249,1381 @@
     "author": "Чолпон (демо)"
    }
   ],
-  "bookingUrl": null
+  "bookingUrl": null,
+  "osm": "n4422400592"
+ },
+ {
+  "id": 40,
+  "name": "Бишкек Кардио",
+  "type": "private",
+  "district": "Ленинский",
+  "address": "ул. Махатмы Ганди",
+  "lat": 42.84761,
+  "lon": 74.5425,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "cardiologist",
+    "price": 2200,
+    "doctor": null
+   },
+   {
+    "specialty": "therapist",
+    "price": 1650,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Персонал приветливый. Очень долго ждали в коридоре.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цены выше чем по городу. Педиатр нашла подход к ребёнку.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Чисто, новое оборудование. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Регистратура грубит. Приём недорогой.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Доктор грамотный, сразу понял в чём дело. Медсестра доброжелательная.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "В коридоре грязно. Очереди не было, всё быстро.",
+    "author": "Айгерим (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n11893142869"
+ },
+ {
+  "id": 41,
+  "name": "Медицинский центр «Эдельвейс»",
+  "type": "private",
+  "district": "Октябрьский",
+  "address": "пр. Токомбаева, 8/2",
+  "lat": 42.82221,
+  "lon": 74.61821,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1400,
+    "doctor": null
+   },
+   {
+    "specialty": "traumatologist",
+    "price": 1350,
+    "doctor": null
+   },
+   {
+    "specialty": "rheumatologist",
+    "price": 2100,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 1650,
+    "doctor": null
+   },
+   {
+    "specialty": "pulmonologist",
+    "price": 2350,
+    "doctor": null
+   },
+   {
+    "specialty": "allergist",
+    "price": 1400,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Дорого, ещё и анализы отдельно. Врач очень внимательный, всё объяснил.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Регистратура грубит. Ждали всего пять минут.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Дорого, ещё и анализы отдельно. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Дорого, ещё и анализы отдельно. Персонал приветливый.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Администраторы вежливые. Приняли точно по записи.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Цены нормальные, без навязанных анализов. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Очень долго ждали в коридоре. Персонал приветливый.",
+    "author": "Бакыт (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n2180058522"
+ },
+ {
+  "id": 42,
+  "name": "Клиника Асымбековой",
+  "type": "private",
+  "district": "Ленинский",
+  "address": "ул. Тыналиева, 18",
+  "lat": 42.83167,
+  "lon": 74.56711,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1600,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 2800,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 2150,
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 3750,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 1550,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 3050,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 2250,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 1,
+    "text": "В коридоре грязно. Дорого, ещё и анализы отдельно.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Врач очень внимательный, всё объяснил. Персонал приветливый.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Ждали всего пять минут.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цены выше чем по городу. В клинике чисто и уютно.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Администраторы вежливые. Душно и тесно.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Чисто, новое оборудование. Врач очень внимательный, всё объяснил.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Персонал приветливый. Ждали всего пять минут.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Цены выше чем по городу. Душно и тесно.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Врач очень внимательный, всё объяснил. Персонал приветливый.",
+    "author": "Елена (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "w333988544"
+ },
+ {
+  "id": 43,
+  "name": "Ваш Доктор",
+  "type": "private",
+  "district": "Ленинский",
+  "address": "ул. Ахунбаева, 232",
+  "lat": 42.84353,
+  "lon": 74.55888,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1200,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 1650,
+    "doctor": null
+   },
+   {
+    "specialty": "allergist",
+    "price": 2150,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 1700,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 2200,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 2100,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Очень долго ждали в коридоре. Чисто, новое оборудование.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Персонал приветливый. Врач выслушал до конца, не торопил.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Очереди не было, всё быстро. Врач выслушал до конца, не торопил.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Доктор грамотный, сразу понял в чём дело. В клинике чисто и уютно.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Доктор грамотный, сразу понял в чём дело. Приняли точно по записи.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Цена соответствует качеству. Медсестра доброжелательная.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Медсестра доброжелательная. Очень долго ждали в коридоре.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Прождали больше часа, хотя была запись. Врач торопился и почти не слушал.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Администраторы вежливые. Врач очень внимательный, всё объяснил.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "В клинике чисто и уютно. Доктор назначил кучу лишних анализов.",
+    "author": "Жылдыз (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "w754861473"
+ },
+ {
+  "id": 44,
+  "name": "Гармония",
+  "type": "private",
+  "district": "Ленинский",
+  "address": "ул. Токтогула, 216",
+  "lat": 42.87296,
+  "lon": 74.58207,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 750,
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 3050,
+    "doctor": null
+   },
+   {
+    "specialty": "rheumatologist",
+    "price": 1850,
+    "doctor": null
+   },
+   {
+    "specialty": "pulmonologist",
+    "price": 1750,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 1800,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 2150,
+    "doctor": null
+   },
+   {
+    "specialty": "traumatologist",
+    "price": 1450,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 5,
+    "text": "Приём недорогой. Педиатр нашла подход к ребёнку.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Врач торопился и почти не слушал. В клинике чисто и уютно.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Цены нормальные, без навязанных анализов. Администраторы вежливые.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Чисто, новое оборудование. Приём недорогой.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "В коридоре грязно. Персонал приветливый.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Врач очень внимательный, всё объяснил. Администраторы вежливые.",
+    "author": "Нурлан (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n3699525344"
+ },
+ {
+  "id": 45,
+  "name": "Кортекс МЦ",
+  "type": "private",
+  "district": "Первомайский",
+  "address": "ул. Ахунбаева, 131/1",
+  "lat": 42.84391,
+  "lon": 74.59616,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "neurologist",
+    "price": 2250,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 2650,
+    "doctor": null
+   },
+   {
+    "specialty": "therapist",
+    "price": 950,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 5,
+    "text": "Врач очень внимательный, всё объяснил. Приём недорогой.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Доктор грамотный, сразу понял в чём дело. Регистратура грубит.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Педиатр нашла подход к ребёнку. Медсестра доброжелательная.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Педиатр нашла подход к ребёнку. Огромная очередь.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Цены выше чем по городу. Очень долго ждали в коридоре.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Цена соответствует качеству. В клинике чисто и уютно.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "В коридоре грязно. Цена соответствует качеству.",
+    "author": "Мээрим (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n4694870305"
+ },
+ {
+  "id": 46,
+  "name": "Нова-Мед",
+  "type": "private",
+  "district": "Свердловский",
+  "address": "ул. Курманжан датка, 266",
+  "lat": 42.88587,
+  "lon": 74.63568,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1350,
+    "doctor": null
+   },
+   {
+    "specialty": "dermatologist",
+    "price": 1150,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 2100,
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 1600,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 1750,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 1800,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 2250,
+    "doctor": null
+   },
+   {
+    "specialty": "traumatologist",
+    "price": 1950,
+    "doctor": null
+   },
+   {
+    "specialty": "rheumatologist",
+    "price": 1600,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 4,
+    "text": "В клинике чисто и уютно. Медсестра доброжелательная.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Доктор грамотный, сразу понял в чём дело. Огромная очередь.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Доктор грамотный, сразу понял в чём дело. В клинике чисто и уютно.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Врач выслушал до конца, не торопил. Ждали всего пять минут.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Прождали больше часа, хотя была запись. Врач выслушал до конца, не торопил.",
+    "author": "Ольга (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n9223708965"
+ },
+ {
+  "id": 47,
+  "name": "Клиника Прайм",
+  "type": "private",
+  "district": "Ленинский",
+  "address": "ул. Боконбаева, 202",
+  "lat": 42.86792,
+  "lon": 74.58029,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 950,
+    "doctor": null
+   },
+   {
+    "specialty": "rheumatologist",
+    "price": 2450,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 2300,
+    "doctor": null
+   },
+   {
+    "specialty": "pulmonologist",
+    "price": 2100,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 2850,
+    "doctor": null
+   },
+   {
+    "specialty": "dermatologist",
+    "price": 1550,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 1500,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 1500,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 2,
+    "text": "Администратор не отвечает на звонки. Приняли точно по записи.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Врач выслушал до конца, не торопил. Очереди не было, всё быстро.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Врач торопился и почти не слушал. Очереди не было, всё быстро.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цены выше чем по городу. Врач очень внимательный, всё объяснил.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Педиатр нашла подход к ребёнку. Приём недорогой.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Администраторы вежливые. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Администраторы вежливые. Доктор назначил кучу лишних анализов.",
+    "author": "Айгерим (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n6907727185"
+ },
+ {
+  "id": 48,
+  "name": "Banur Medical Centre",
+  "type": "private",
+  "district": "Октябрьский",
+  "address": "ул. Суеркулова",
+  "lat": 42.83952,
+  "lon": 74.61577,
+  "hours": "Пн–Пт 10:00–19:00",
+  "phone": "+996 551 975 110",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1000,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 2300,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 1300,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 2100,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 4150,
+    "doctor": null
+   },
+   {
+    "specialty": "dermatologist",
+    "price": 1400,
+    "doctor": null
+   },
+   {
+    "specialty": "pulmonologist",
+    "price": 2350,
+    "doctor": null
+   },
+   {
+    "specialty": "allergist",
+    "price": 1600,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 2450,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 5,
+    "text": "Приём недорогой. Администраторы вежливые.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Педиатр нашла подход к ребёнку. В коридоре грязно.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Приняли точно по записи. Администраторы вежливые.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цена соответствует качеству. Огромная очередь.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Врач очень внимательный, всё объяснил.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Чисто, новое оборудование. Приняли точно по записи.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Ждали всего пять минут. Педиатр нашла подход к ребёнку.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Приём недорогой. В коридоре грязно.",
+    "author": "Жылдыз (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n4423285492"
+ },
+ {
+  "id": 49,
+  "name": "ОВИС-МЕД",
+  "type": "private",
+  "district": "Первомайский",
+  "address": "ул. Абая, 115/1",
+  "lat": 42.84499,
+  "lon": 74.60111,
+  "hours": "",
+  "phone": "+996 312 54-86-66",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1300,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 1900,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 2900,
+    "doctor": null
+   },
+   {
+    "specialty": "dermatologist",
+    "price": 2100,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 2900,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 1250,
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 2450,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Дорого, ещё и анализы отдельно. Ждали всего пять минут.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Администраторы вежливые. Чисто, новое оборудование.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Врач очень внимательный, всё объяснил. В клинике чисто и уютно.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Очереди не было, всё быстро. Цены нормальные, без навязанных анализов.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Ждали всего пять минут. Медсестра доброжелательная.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Врач очень внимательный, всё объяснил. Цены выше чем по городу.",
+    "author": "Азамат (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n1972570162"
+ },
+ {
+  "id": 50,
+  "name": "Emsey Hospital",
+  "type": "private",
+  "district": "Октябрьский",
+  "address": "ул. Медерова",
+  "lat": 42.852,
+  "lon": 74.62101,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1350,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 2650,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 1250,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 2350,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 2850,
+    "doctor": null
+   },
+   {
+    "specialty": "dermatologist",
+    "price": 1500,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 2,
+    "text": "Приняли точно по записи. Дорого, ещё и анализы отдельно.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Очереди не было, всё быстро. Цены выше чем по городу.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Цены нормальные, без навязанных анализов. В клинике чисто и уютно.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цены нормальные, без навязанных анализов. В коридоре грязно.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Врач выслушал до конца, не торопил. Дорого, ещё и анализы отдельно.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Врач выслушал до конца, не торопил. Чисто, новое оборудование.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Приём недорогой. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Очереди не было, всё быстро.",
+    "author": "Айгерим (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n9050123117"
+ },
+ {
+  "id": 51,
+  "name": "Lokman Hekim Medical Center",
+  "type": "private",
+  "district": "Октябрьский",
+  "address": "ул. Ахунбаева, 92",
+  "lat": 42.84187,
+  "lon": 74.6139,
+  "hours": "",
+  "phone": "+996 502 260 260",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1450,
+    "doctor": null
+   },
+   {
+    "specialty": "rheumatologist",
+    "price": 2250,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 1450,
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 2750,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 1650,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 1300,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 1150,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 2,
+    "text": "Регистратура грубит. Врач очень внимательный, всё объяснил.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Доктор назначил кучу лишних анализов. Персонал приветливый.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "В коридоре грязно. Врач выслушал до конца, не торопил.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Приём недорогой. Очень долго ждали в коридоре.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Чисто, новое оборудование. Педиатр нашла подход к ребёнку.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Цены нормальные, без навязанных анализов. Очень долго ждали в коридоре.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Педиатр нашла подход к ребёнку. Медсестра доброжелательная.",
+    "author": "Эрлан (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n14442391902"
+ },
+ {
+  "id": 52,
+  "name": "Клиника Элдик",
+  "type": "private",
+  "district": "Ленинский",
+  "address": "ул. Боконбаева, 2/1",
+  "lat": 42.86816,
+  "lon": 74.57407,
+  "hours": "Пн–Пт 09:00–17:00, Сб 09:00–12:00",
+  "phone": "+996 312 65-20-79",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1200,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 1400,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 1250,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 2550,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Врач очень внимательный, всё объяснил. В коридоре грязно.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Чисто, новое оборудование. Врач выслушал до конца, не торопил.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "В коридоре грязно. Врач выслушал до конца, не торопил.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Медсестра доброжелательная. Педиатр нашла подход к ребёнку.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "В клинике чисто и уютно. Врач торопился и почти не слушал.",
+    "author": "Азамат (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n6114861786"
+ },
+ {
+  "id": 53,
+  "name": "КУБУЛ",
+  "type": "private",
+  "district": "Ленинский",
+  "address": "ул. Джунусалиева",
+  "lat": 42.84309,
+  "lon": 74.58053,
+  "hours": "",
+  "phone": "+996 312 25-03-56",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1650,
+    "doctor": null
+   },
+   {
+    "specialty": "dermatologist",
+    "price": 1150,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 1750,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 1850,
+    "doctor": null
+   },
+   {
+    "specialty": "traumatologist",
+    "price": 1350,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 1400,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 2200,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 5,
+    "text": "Ждали всего пять минут. Врач очень внимательный, всё объяснил.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Цена соответствует качеству. Чисто, новое оборудование.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цены выше чем по городу. Педиатр нашла подход к ребёнку.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Регистратура грубит. В клинике чисто и уютно.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Врач выслушал до конца, не торопил. Приняли точно по записи.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Врач очень внимательный, всё объяснил. Цена соответствует качеству.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Персонал приветливый. В клинике чисто и уютно.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Администраторы вежливые. Цены выше чем по городу.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Дорого, ещё и анализы отдельно. Чисто, новое оборудование.",
+    "author": "Бакыт (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n6132192085"
+ },
+ {
+  "id": 54,
+  "name": "Госпиталь микрохирургии глаза доктора Исманкулова",
+  "type": "private",
+  "district": "Первомайский",
+  "address": "ул. Байтик Баатыра, 5",
+  "lat": 42.84575,
+  "lon": 74.61214,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "ophthalmologist",
+    "price": 1900,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 5,
+    "text": "Доктор грамотный, сразу понял в чём дело. Администраторы вежливые.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Чисто, новое оборудование. Регистратура грубит.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Медсестра доброжелательная. Врач торопился и почти не слушал.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Прождали больше часа, хотя была запись. Медсестра доброжелательная.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Администратор не отвечает на звонки. В клинике чисто и уютно.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Чисто, новое оборудование. Врач торопился и почти не слушал.",
+    "author": "Тимур (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "w52467005"
+ },
+ {
+  "id": 55,
+  "name": "СтомДента",
+  "type": "private",
+  "district": "Первомайский",
+  "address": "ул. Боконбаева, 104А",
+  "lat": 42.86703,
+  "lon": 74.61091,
+  "hours": "Пн–Сб 08:00–19:00",
+  "phone": "+996 312 90-81-86",
+  "services": [
+   {
+    "specialty": "dentist",
+    "price": 600,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Педиатр нашла подход к ребёнку. Администратор не отвечает на звонки.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Прождали больше часа, хотя была запись. В клинике чисто и уютно.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Цены выше чем по городу. Администратор не отвечает на звонки.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Доктор назначил кучу лишних анализов. Администратор не отвечает на звонки.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Огромная очередь. Персонал приветливый.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Чисто, новое оборудование. Дорого, ещё и анализы отдельно.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Педиатр нашла подход к ребёнку. Прождали больше часа, хотя была запись.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Медсестра доброжелательная.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Администраторы вежливые. Чисто, новое оборудование.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Регистратура грубит. Врач очень внимательный, всё объяснил.",
+    "author": "Азамат (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "n2639209159"
+ },
+ {
+  "id": 56,
+  "name": "Скин Клиник",
+  "type": "private",
+  "district": "Октябрьский",
+  "address": "ул. Анкара, 1А",
+  "lat": 42.8569,
+  "lon": 74.64674,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "dermatologist",
+    "price": 1500,
+    "doctor": null
+   },
+   {
+    "specialty": "allergist",
+    "price": 2800,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 4,
+    "text": "В клинике чисто и уютно. Ждали всего пять минут.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Педиатр нашла подход к ребёнку. Дорого, ещё и анализы отдельно.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Персонал приветливый.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Ждали всего пять минут. Цены выше чем по городу.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Медсестра доброжелательная. В коридоре грязно.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Доктор грамотный, сразу понял в чём дело. Персонал приветливый.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Медсестра доброжелательная. Цены выше чем по городу.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Врач очень внимательный, всё объяснил. Цены нормальные, без навязанных анализов.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цены выше чем по городу. Персонал приветливый.",
+    "author": "Ольга (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": "w189475409"
  }
 ]
