@@ -1,0 +1,131 @@
+package kg.mednav.data;
+
+import kg.mednav.ai.ReviewSummarizer;
+import kg.mednav.model.Clinic;
+import org.springframework.stereotype.Service;
+
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+
+/** Поиск и ранжирование клиник, слоты и заявки на запись (слоты синтетические, в памяти). */
+@Service
+public class ClinicService {
+    /** Площадь Ала-Тоо: точка по умолчанию, если пользователь не дал геолокацию. */
+    public static final double CENTER_LAT = 42.8765, CENTER_LON = 74.6044;
+
+    private final DataStore data;
+    private final Set<String> booked = ConcurrentHashMap.newKeySet();
+    private final List<Booking> bookings = Collections.synchronizedList(new ArrayList<>());
+    private final AtomicInteger bookingSeq = new AtomicInteger(1000);
+
+    public ClinicService(DataStore data) {
+        this.data = data;
+    }
+
+    public record Query(String specialty, String type, String district, Integer maxPrice,
+                        Double lat, Double lon, String sort) {}
+
+    public record Card(int id, String name, String type, String district, String address, double lat, double lon,
+                       String hours, String phone, double rating, int reviewCount, double distanceKm,
+                       Integer price, String doctor, List<String> specialties, String reviewSummary,
+                       double score, List<String> scoreReasons, String bookingUrl) {}
+
+    public record Booking(String code, int clinicId, String clinicName, String specialty, String date,
+                          String time, String name, String phone) {}
+
+    public List<Card> search(Query q) {
+        double lat = q.lat() == null ? CENTER_LAT : q.lat();
+        double lon = q.lon() == null ? CENTER_LON : q.lon();
+        List<Card> out = new ArrayList<>();
+        for (Clinic c : data.clinics()) {
+            Clinic.Service s = q.specialty() == null || q.specialty().isBlank() ? null : c.service(q.specialty());
+            if (q.specialty() != null && !q.specialty().isBlank() && s == null) continue;
+            if (q.type() != null && !q.type().isBlank() && !q.type().equals(c.type())) continue;
+            if (q.district() != null && !q.district().isBlank() && !q.district().equals(c.district())) continue;
+            Integer price = s == null ? null : s.price();
+            if (q.maxPrice() != null && price != null && price > q.maxPrice()) continue;
+            out.add(card(c, s, distanceKm(lat, lon, c.lat(), c.lon())));
+        }
+        Comparator<Card> cmp = switch (q.sort() == null ? "ai" : q.sort()) {
+            case "price" -> Comparator.comparing((Card c) -> c.price() == null ? 0 : c.price());
+            case "rating" -> Comparator.comparingDouble(Card::rating).reversed();
+            case "distance" -> Comparator.comparingDouble(Card::distanceKm);
+            default -> Comparator.comparingDouble(Card::score).reversed();
+        };
+        out.sort(cmp);
+        return out;
+    }
+
+    public Card card(Clinic c, Clinic.Service s, double km) {
+        double rating = c.rating();
+        // AI-ранжирование: взвешенная сумма понятных факторов, каждый в [0..1].
+        double fRating = rating / 5.0;
+        double fDist = 1.0 / (1.0 + km / 2.5);
+        double fPrice = s == null ? 0.5 : 1.0 - Math.min(s.price(), 4000) / 4000.0;
+        double fVolume = Math.min(c.reviews().size(), 10) / 10.0;
+        ReviewSummarizer.Summary summary = ReviewSummarizer.summarize(c);
+        double fQueue = summary.complaints().contains("на очереди") ? 0 : 1;
+        double score = 0.35 * fRating + 0.25 * fDist + 0.2 * fPrice + 0.1 * fVolume + 0.1 * fQueue;
+        List<String> reasons = new ArrayList<>();
+        if (rating >= 4.2) reasons.add("высокий рейтинг");
+        if (km < 2.5) reasons.add("рядом");
+        if (s != null && s.price() == 0) reasons.add("бесплатно по направлению");
+        else if (s != null && s.price() <= 1300) reasons.add("недорогой приём");
+        if (fQueue == 0) reasons.add("в отзывах жалуются на очереди");
+        return new Card(c.id(), c.name(), c.type(), c.district(), c.address(), c.lat(), c.lon(), c.hours(),
+                c.phone(), Math.round(rating * 10) / 10.0, c.reviews().size(), Math.round(km * 10) / 10.0,
+                s == null ? null : s.price(), s == null ? null : s.doctor(),
+                c.services().stream().map(Clinic.Service::specialty).toList(), summary.text(),
+                Math.round(score * 100) / 100.0, reasons, c.bookingUrl());
+    }
+
+    static double distanceKm(double lat1, double lon1, double lat2, double lon2) {
+        double r = 6371, dLat = Math.toRadians(lat2 - lat1), dLon = Math.toRadians(lon2 - lon1);
+        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(Math.toRadians(lat1))
+                * Math.cos(Math.toRadians(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return 2 * r * Math.asin(Math.sqrt(a));
+    }
+
+    public record Day(String date, String label, List<String> times) {}
+
+    /** Свободные слоты на 3 рабочих дня вперёд. Детерминированно «случайные», минус уже занятые. */
+    public List<Day> slots(int clinicId, String specialty) {
+        List<Day> days = new ArrayList<>();
+        LocalDate d = LocalDate.now();
+        String[] names = {"Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"};
+        while (days.size() < 3) {
+            d = d.plusDays(1);
+            if (d.getDayOfWeek() == DayOfWeek.SUNDAY) continue;
+            Random rnd = new Random(Objects.hash(clinicId, specialty, d.toString()));
+            List<String> times = new ArrayList<>();
+            for (LocalTime t = LocalTime.of(9, 0); t.isBefore(LocalTime.of(18, 0)); t = t.plusMinutes(30)) {
+                String key = clinicId + "|" + specialty + "|" + d + "|" + t;
+                if (rnd.nextDouble() < 0.35 && !booked.contains(key)) times.add(t.toString());
+            }
+            days.add(new Day(d.toString(), names[d.getDayOfWeek().getValue() - 1] + " " + d.getDayOfMonth() + "." +
+                    String.format("%02d", d.getMonthValue()), times));
+        }
+        return days;
+    }
+
+    public Booking book(int clinicId, String specialty, String date, String time, String name, String phone) {
+        Clinic c = data.clinic(clinicId).orElseThrow(() -> new NoSuchElementException("Клиника не найдена"));
+        if (c.isGov()) throw new IllegalArgumentException("Запись в ЦСМ идёт через Sanarip Clinic");
+        if (c.service(specialty) == null) throw new IllegalArgumentException("В клинике нет такого специалиста");
+        String key = clinicId + "|" + specialty + "|" + date + "|" + time;
+        boolean free = slots(clinicId, specialty).stream()
+                .anyMatch(day -> day.date().equals(date) && day.times().contains(time));
+        if (!free || !booked.add(key)) throw new IllegalStateException("Это время уже заняли, выберите другое");
+        Booking b = new Booking("MN-" + bookingSeq.incrementAndGet(), clinicId, c.name(), specialty, date, time, name, phone);
+        bookings.add(b);
+        return b;
+    }
+
+    public List<Booking> bookings() {
+        return bookings;
+    }
+}
