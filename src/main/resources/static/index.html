@@ -136,13 +136,20 @@
 
 <!-- ЛЕКАРСТВА -->
 <section id="v-drugs" class="view" hidden>
-  <h2>Лекарства по назначению врача</h2>
-  <p class="lead small">Введите препарат, который назначил врач: покажем цены в аптеках Бишкека и где купить онлайн. Сервис не подбирает лекарства по симптомам.</p>
-  <div class="drug-search card">
-    <input type="text" id="drug-q" placeholder="Например: амоксициллин, омепразол, сорбифер" autocomplete="off">
-    <div class="chips" id="drug-chips"></div>
+  <h2>Лекарства и цены в аптеках Бишкека</h2>
+  <p class="lead small">Найдите препарат, который назначил врач: цены в аптеках города и где купить онлайн. Сервис не подбирает лекарства по симптомам.</p>
+  <div class="drug-bar">
+    <input type="text" id="drug-q" placeholder="Название: амоксициллин, омепразол…" autocomplete="off" aria-label="Название препарата">
+    <label class="btn primary drug-photo" for="drug-photo">
+      <input type="file" id="drug-photo" accept="image/*" capture="environment">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4 7.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.5L15 4H9Zm3 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" fill="currentColor"/></svg>
+      По фото упаковки или рецепта
+    </label>
   </div>
-  <div id="drug-out"></div>
+  <div id="drug-ocr" class="ocr-status" hidden><div class="bar"><i id="drug-ocr-bar"></i></div><span id="drug-ocr-text"></span></div>
+  <div class="chips" id="drug-groups"></div>
+  <div id="drug-note" class="small muted"></div>
+  <div id="drug-out" class="drug-grid"></div>
   <p class="muted small" id="drug-src"></p>
 </section>
 

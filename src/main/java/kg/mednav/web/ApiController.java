@@ -99,8 +99,15 @@ public class ApiController {
     // ---- Лекарства по назначению врача ----
 
     @GetMapping("/drugs")
-    public List<Map<String, Object>> drugs(@RequestParam String q) {
-        return drugs.search(q);
+    public List<Map<String, Object>> drugs(@RequestParam(defaultValue = "") String q,
+                                           @RequestParam(required = false) String group) {
+        return drugs.search(q, group);
+    }
+
+    /** Текст с фото упаковки или рецепта (распознан в браузере) → препараты из каталога. */
+    @PostMapping("/drugs/from-text")
+    public Map<String, Object> drugsFromText(@RequestBody TextRequest r) {
+        return drugs.fromText(r.text() == null ? "" : r.text());
     }
 
     @GetMapping("/drugs/meta")

@@ -21,8 +21,8 @@ import java.util.*;
 public class DrugService {
     public record Offer(String pharmacy, String address, Double price, String buyUrl, String buyLabel) {}
 
-    public record Drug(String name, String inn, String form, String category, Double minPrice, Double maxPrice,
-                       int pharmacies, String url, List<Offer> offers, String source) {}
+    public record Drug(String name, String inn, String form, String category, String group, String image,
+                       Double minPrice, Double maxPrice, int pharmacies, String url, List<Offer> offers, String source) {}
 
     public record NemanPrice(String name, double price, String url) {}
 
@@ -36,6 +36,9 @@ public class DrugService {
             meta.put("source", root.path("source").asText());
             meta.put("sourceUrl", root.path("sourceUrl").asText());
             meta.put("collectedAt", root.path("collectedAt").asText());
+            List<String> groups = new ArrayList<>();
+            root.path("groups").forEach(g -> groups.add(g.asText()));
+            meta.put("groups", groups);
             for (JsonNode d : root.path("items")) {
                 List<Offer> offers = new ArrayList<>();
                 for (JsonNode o : d.path("offers")) {
@@ -48,6 +51,8 @@ public class DrugService {
                 String[] parts = note.split("·");
                 drugs.add(new Drug(d.path("name").asText(), parts[0].strip(), parts.length > 1 ? parts[1].strip() : "",
                         d.hasNonNull("category") ? d.get("category").asText() : null,
+                        d.path("group").asText("Другое"),
+                        d.hasNonNull("image") ? d.get("image").asText() : null,
                         d.hasNonNull("minPrice") ? d.get("minPrice").asDouble() : null,
                         d.hasNonNull("maxPrice") ? d.get("maxPrice").asDouble() : null,
                         d.path("pharmacies").asInt(), d.path("url").asText(), offers, "apteki.kg"));
@@ -80,22 +85,101 @@ public class DrugService {
         return s == null ? "" : s.toLowerCase(Locale.ROOT).replace('ё', 'е').replaceAll("[^\\p{L}\\d ]+", " ").replaceAll("\\s+", " ").strip();
     }
 
-    public List<Map<String, Object>> search(String q) {
+    private Map<String, Object> view(Drug d) {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("drug", d);
+        String inn = norm(d.inn());
+        m.put("neman", neman.stream().filter(n -> {
+            String nn = norm(n.name());
+            return !inn.isEmpty() && (nn.contains(inn) || norm(d.name()).contains(nn));
+        }).findFirst().orElse(null));
+        return m;
+    }
+
+    /** Каталог: пустой запрос = все препараты (самые распространённые первыми), group сужает раздел. */
+    public List<Map<String, Object>> search(String q, String group) {
         String nq = norm(q);
-        if (nq.length() < 2) return List.of();
         List<Map<String, Object>> out = new ArrayList<>();
         for (Drug d : drugs) {
-            String hay = norm(d.name() + " " + d.inn());
-            boolean all = Arrays.stream(nq.split(" ")).allMatch(hay::contains);
-            if (!all) continue;
-            Map<String, Object> m = new LinkedHashMap<>();
-            m.put("drug", d);
-            m.put("neman", neman.stream().filter(n -> norm(n.name()).contains(nq) || nq.contains(norm(n.name())))
-                    .findFirst().orElse(null));
-            out.add(m);
+            if (group != null && !group.isBlank() && !group.equals(d.group())) continue;
+            String hay = norm(d.name() + " " + d.inn() + " " + d.form());
+            if (!nq.isEmpty() && !Arrays.stream(nq.split(" ")).allMatch(hay::contains)) continue;
+            out.add(view(d));
         }
         out.sort(Comparator.comparingInt((Map<String, Object> m) -> -((Drug) m.get("drug")).pharmacies()));
-        return out.size() > 12 ? out.subList(0, 12) : out;
+        return out;
+    }
+
+    public List<Map<String, Object>> search(String q) {
+        return search(q, null);
+    }
+
+    /**
+     * Поиск по тексту с фото упаковки или рецепта (OCR в браузере).
+     * Нечёткое сравнение слов: OCR путает буквы, а в рецептах МНН пишут латиницей (Omeprazoli, Amoxicillini).
+     */
+    public Map<String, Object> fromText(String text) {
+        String t = norm(text);
+        List<String> words = Arrays.stream(t.split(" ")).filter(w -> w.length() >= 5).map(DrugService::lat2cyr).toList();
+        Map<Drug, Integer> score = new LinkedHashMap<>();
+        Set<String> matched = new LinkedHashSet<>();
+        for (Drug d : drugs) {
+            List<String> keys = new ArrayList<>();
+            for (String k : norm(d.inn()).split(" ")) if (k.length() >= 5) keys.add(k);
+            String brand = norm(d.name()).split(" ")[0];
+            if (brand.length() >= 5) keys.add(brand);
+            int best = 0;
+            for (String k : keys) for (String w : words) {
+                if (close(w, k)) { best = Math.max(best, k.length()); matched.add(k); }
+            }
+            if (best > 0) score.put(d, best);
+        }
+        List<Map<String, Object>> found = score.entrySet().stream()
+                .sorted(Comparator.comparingInt((Map.Entry<Drug, Integer> e) -> -e.getValue())
+                        .thenComparingInt(e -> -e.getKey().pharmacies()))
+                .limit(12).map(e -> view(e.getKey())).toList();
+        return Map.of("matched", new ArrayList<>(matched), "items", found);
+    }
+
+    /** Слово OCR похоже на ключ: общий префикс и не больше 1–2 правок на длину ключа. */
+    static boolean close(String w, String k) {
+        int n = Math.min(w.length(), k.length() + 2);
+        String a = w.substring(0, n);
+        if (a.startsWith(k)) return true;
+        if (Math.abs(a.length() - k.length()) > 3 || a.charAt(0) != k.charAt(0)) return false;
+        int d = lev(a.substring(0, Math.min(a.length(), k.length())), k);
+        return d <= (k.length() >= 8 ? 2 : 1);
+    }
+
+    static int lev(String a, String b) {
+        int[] prev = new int[b.length() + 1], cur = new int[b.length() + 1];
+        for (int j = 0; j <= b.length(); j++) prev[j] = j;
+        for (int i = 1; i <= a.length(); i++) {
+            cur[0] = i;
+            for (int j = 1; j <= b.length(); j++)
+                cur[j] = Math.min(Math.min(cur[j - 1] + 1, prev[j] + 1), prev[j - 1] + (a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1));
+            int[] t = prev; prev = cur; cur = t;
+        }
+        return prev[b.length()];
+    }
+
+    private static final String[][] LAT = {{"sch", "щ"}, {"ch", "ч"}, {"sh", "ш"}, {"zh", "ж"}, {"ph", "ф"}, {"th", "т"},
+            {"x", "кс"}, {"ck", "к"}, {"qu", "кв"}, {"ae", "е"}, {"oe", "е"}, {"yo", "е"}, {"ya", "я"}, {"yu", "ю"},
+            {"a", "а"}, {"b", "б"}, {"c", "ц"}, {"d", "д"}, {"e", "е"}, {"f", "ф"}, {"g", "г"}, {"h", "х"}, {"i", "и"},
+            {"j", "й"}, {"k", "к"}, {"l", "л"}, {"m", "м"}, {"n", "н"}, {"o", "о"}, {"p", "п"}, {"q", "к"}, {"r", "р"},
+            {"s", "с"}, {"t", "т"}, {"u", "у"}, {"v", "в"}, {"w", "в"}, {"y", "и"}, {"z", "з"}};
+
+    /** Латиница рецепта → кириллица: amoxicillini → амоксициллини, omeprazoli → омепразоли. */
+    static String lat2cyr(String w) {
+        if (!w.matches(".*[a-z].*")) return w;
+        String s = w.replaceAll("ci", "ци").replaceAll("ce", "це").replaceAll("c(?=[aoukl])", "к");
+        StringBuilder out = new StringBuilder();
+        outer:
+        for (int i = 0; i < s.length(); ) {
+            for (String[] p : LAT) if (s.startsWith(p[0], i)) { out.append(p[1]); i += p[0].length(); continue outer; }
+            out.append(s.charAt(i++));
+        }
+        return out.toString();
     }
 
     public Map<String, Object> meta() {

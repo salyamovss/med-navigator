@@ -414,34 +414,106 @@
   });
 
   /* ---------- лекарства ---------- */
-  let drugMeta = null, drugTimer = null;
+  let drugMeta = null, drugTimer = null, drugGroup = '', drugList = [];
   const money = (n) => n == null ? '—' : Math.round(n).toLocaleString('ru-RU') + ' сом';
   const safeUrl = (u) => (u && /^https:\/\//.test(u) ? u : null);
+  const safeImg = (u) => (u && /^\/img\/drugs\/[\w.-]+\.jpg$/.test(u) ? u : null);
+  const GROUP_COLOR = ['#1d5bd8', '#0f8a5f', '#d6455d', '#b8730a', '#7b4fd6', '#0a8aa8', '#5b6475'];
+
+  // Если фото упаковки нет, рисуем иконку по форме выпуска.
+  function formIcon(form, color) {
+    const f = (form || '').toLowerCase();
+    const c = color || '#1d5bd8';
+    let body;
+    if (f.startsWith('капсул')) body = `<g transform="rotate(-35 60 60)"><rect x="22" y="46" width="76" height="28" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><path d="M60 46h24a14 14 0 0 1 0 28H60z" fill="${c}"/></g>`;
+    else if (/сироп|суспенз|раствор/.test(f)) body = `<rect x="44" y="18" width="32" height="14" rx="3" fill="${c}"/><rect x="34" y="32" width="52" height="72" rx="12" fill="#fff" stroke="${c}" stroke-width="4"/><rect x="40" y="62" width="40" height="36" rx="6" fill="${c}" opacity=".25"/><rect x="42" y="48" width="36" height="10" rx="3" fill="${c}" opacity=".6"/>`;
+    else if (f.startsWith('спрей')) body = `<rect x="50" y="14" width="20" height="16" rx="4" fill="${c}"/><path d="M70 20h14" stroke="${c}" stroke-width="4"/><rect x="38" y="30" width="44" height="76" rx="10" fill="#fff" stroke="${c}" stroke-width="4"/><rect x="44" y="54" width="32" height="26" rx="4" fill="${c}" opacity=".3"/>`;
+    else if (f.startsWith('капли')) body = `<path d="M60 12l10 22H50z" fill="${c}"/><rect x="42" y="34" width="36" height="70" rx="10" fill="#fff" stroke="${c}" stroke-width="4"/><path d="M60 58c6 9 9 14 9 18a9 9 0 0 1-18 0c0-4 3-9 9-18z" fill="${c}" opacity=".6"/>`;
+    else if (f.startsWith('мазь')) body = `<path d="M24 48h58l14 12-14 12H24z" fill="#fff" stroke="${c}" stroke-width="4"/><rect x="96" y="54" width="10" height="12" rx="2" fill="${c}"/><rect x="34" y="54" width="32" height="12" rx="3" fill="${c}" opacity=".35"/>`;
+    else if (f.startsWith('ампул')) body = `<path d="M52 16h16v20c8 6 10 12 10 20v40a10 10 0 0 1-10 10H52a10 10 0 0 1-10-10V56c0-8 2-14 10-20z" fill="#fff" stroke="${c}" stroke-width="4"/><path d="M44 74h32" stroke="${c}" stroke-width="4" opacity=".5"/>`;
+    else if (f.startsWith('суппоз')) body = `<path d="M60 18c14 16 18 34 18 52v26H42V70c0-18 4-36 18-52z" fill="#fff" stroke="${c}" stroke-width="4"/>`;
+    else if (f.startsWith('порош')) body = `<path d="M30 26h60l-4 74H34z" fill="#fff" stroke="${c}" stroke-width="4"/><path d="M30 38h60" stroke="${c}" stroke-width="4" stroke-dasharray="4 4"/><circle cx="60" cy="70" r="12" fill="${c}" opacity=".35"/>`;
+    else body = `<rect x="20" y="30" width="80" height="60" rx="10" fill="#fff" stroke="${c}" stroke-width="4"/>${[0, 1, 2].map((r) => [0, 1].map((k) => `<circle cx="${42 + r * 18}" cy="${50 + k * 20}" r="7" fill="${c}" opacity=".7"/>`).join('')).join('')}`;
+    return `<svg viewBox="0 0 120 120" aria-hidden="true">${body}</svg>`;
+  }
+
+  function drugCard({ drug: d }) {
+    const color = GROUP_COLOR[Math.max(0, (drugMeta.groups || []).indexOf(d.group))];
+    return `<button type="button" class="drug-card" data-drug="${esc(d.url)}">
+      <div class="drug-pic">${safeImg(d.image) ? `<img src="${safeImg(d.image)}" alt="" loading="lazy">` : formIcon(d.form, color)}</div>
+      <div class="drug-info">
+        <span class="drug-group" style="color:${color}">${esc(d.group)}</span>
+        <b class="drug-name">${esc(d.name)}</b>
+        <span class="small muted">${esc(d.inn)}${d.form ? ' · ' + esc(d.form) : ''}</span>
+        <span class="drug-price">от ${money(d.minPrice)}</span>
+        <span class="small muted">в ${esc(d.pharmacies)} аптеках</span>
+      </div>
+    </button>`;
+  }
+
+  function renderDrugs(list, note) {
+    drugList = list;
+    $('#drug-note').textContent = note || '';
+    $('#drug-out').innerHTML = list.length ? list.map(drugCard).join('') : `<div class="card" style="grid-column:1/-1"><p>В нашем каталоге такого препарата нет. Поищите напрямую:</p><div class="btns"><a class="btn ghost" href="https://neman.kg/" target="_blank" rel="noopener">Искать в «Неман» (neman.kg)</a> <a class="btn ghost" href="https://apteki.kg/" target="_blank" rel="noopener">Открыть apteki.kg</a></div></div>`;
+  }
+
   async function loadDrugs() {
     if (drugMeta) return;
     drugMeta = await api('/drugs/meta');
-    $('#drug-chips').innerHTML = (drugMeta.popular || []).map((p) => `<button type="button" class="chip">${esc(p)}</button>`).join('');
-    $('#drug-src').innerHTML = `Цены: снимок агрегатора <a href="${esc(drugMeta.sourceUrl)}" target="_blank" rel="noopener">${esc(drugMeta.source)}</a> от ${esc(drugMeta.collectedAt)}, ${esc(drugMeta.count)} позиций. Цены и наличие меняются, уточняйте в аптеке.`;
+    $('#drug-groups').innerHTML = ['', ...(drugMeta.groups || [])].map((g) => `<button type="button" class="chip ${g === '' ? 'on' : ''}" data-g="${esc(g)}">${g ? esc(g) : 'Все'}</button>`).join('');
+    $('#drug-src').innerHTML = `Цены и фото упаковок: <a href="${esc(drugMeta.sourceUrl)}" target="_blank" rel="noopener">${esc(drugMeta.source)}</a>, снимок от ${esc(drugMeta.collectedAt)}, ${esc(drugMeta.count)} препаратов. Цены и наличие меняются, уточняйте в аптеке.`;
+    searchDrugs();
   }
   async function searchDrugs() {
     const q = $('#drug-q').value.trim();
-    if (q.length < 2) { $('#drug-out').innerHTML = ''; return; }
-    const list = await api('/drugs?q=' + encodeURIComponent(q));
-    const neman = `<a class="btn ghost" href="https://neman.kg/" target="_blank" rel="noopener">Искать в «Неман» (neman.kg)</a>`;
-    if (!list.length) {
-      $('#drug-out').innerHTML = `<div class="card"><p>В нашем снимке такого препарата нет. Проверьте название или поищите напрямую:</p><div class="btns">${neman} <a class="btn ghost" href="https://apteki.kg/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">Искать на apteki.kg</a></div></div>`;
-      return;
-    }
-    $('#drug-out').innerHTML = list.map(({ drug: d, neman: n }) => `<article class="clinic">
-      <div class="clinic-head"><div><h3>${esc(d.name)}</h3><div class="small muted">${esc(d.inn)}${d.form ? ' · ' + esc(d.form) : ''}${d.category ? ' · ' + esc(d.category) : ''}</div></div>
-        <div class="price">от ${money(d.minPrice)}</div></div>
-      <div class="meta"><span>${d.maxPrice && d.maxPrice !== d.minPrice ? 'до ' + money(d.maxPrice) + ' · ' : ''}есть в ${esc(d.pharmacies)} аптеках Бишкека</span>${n ? `<span><b>«Неман»: ${money(n.price)}</b></span>` : ''}</div>
-      ${d.offers.length ? `<details><summary class="small"><b>Где дешевле</b></summary>${d.offers.map((o) => `<div class="svc"><span>${esc(o.pharmacy)}<br><span class="muted small">${esc(o.address)}</span></span><span style="text-align:right"><b>${money(o.price)}</b>${safeUrl(o.buyUrl) ? `<br><a class="small" href="${esc(safeUrl(o.buyUrl))}" target="_blank" rel="noopener nofollow">${esc(o.buyLabel || 'Купить онлайн')}</a>` : ''}</span></div>`).join('')}</details>` : ''}
-      <div class="btns">${safeUrl(d.url) ? `<a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener">Все аптеки и цены</a>` : ''}${n && safeUrl(n.url) ? `<a class="btn primary" href="${esc(n.url)}" target="_blank" rel="noopener">Заказать в «Неман»</a>` : neman}</div>
-    </article>`).join('');
+    const list = await api('/drugs?q=' + encodeURIComponent(q.length < 2 ? '' : q) + (drugGroup ? '&group=' + encodeURIComponent(drugGroup) : ''));
+    renderDrugs(list, q.length >= 2 ? `Найдено: ${list.length}` : (drugGroup ? '' : 'Самые распространённые в аптеках Бишкека'));
   }
+
+  function openDrug(url) {
+    const item = drugList.find((x) => x.drug.url === url);
+    if (!item) return;
+    const { drug: d, neman: n } = item;
+    const color = GROUP_COLOR[Math.max(0, (drugMeta.groups || []).indexOf(d.group))];
+    const nemanBtn = n && safeUrl(n.url) ? `<a class="btn primary" href="${esc(n.url)}" target="_blank" rel="noopener">Заказать в «Неман» · ${money(n.price)}</a>` : `<a class="btn ghost" href="https://neman.kg/" target="_blank" rel="noopener">Искать в «Неман» (neman.kg)</a>`;
+    openModal(`<div class="drug-modal-head"><div class="drug-pic big">${safeImg(d.image) ? `<img src="${safeImg(d.image)}" alt="Упаковка: ${esc(d.name)}">` : formIcon(d.form, color)}</div>
+      <div><h3 id="m-title" style="font-size:22px">${esc(d.name)}</h3><div class="small muted">${esc(d.inn)}${d.form ? ' · ' + esc(d.form) : ''} · ${esc(d.group)}</div>
+      <div class="drug-price" style="font-size:24px;margin-top:8px">от ${money(d.minPrice)}${d.maxPrice && d.maxPrice !== d.minPrice ? ` <span class="small muted">до ${money(d.maxPrice)}</span>` : ''}</div>
+      <div class="small muted">есть в ${esc(d.pharmacies)} аптеках Бишкека</div></div></div>
+      ${d.offers.length ? `<h3 style="margin-top:16px">Где дешевле</h3>${d.offers.map((o) => `<div class="svc"><span>${esc(o.pharmacy)}<br><span class="muted small">${esc(o.address)}</span></span><span style="text-align:right"><b>${money(o.price)}</b>${safeUrl(o.buyUrl) ? `<br><a class="small" href="${esc(safeUrl(o.buyUrl))}" target="_blank" rel="noopener nofollow">${esc(o.buyLabel || 'Купить онлайн')}</a>` : ''}</span></div>`).join('')}` : ''}
+      <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">${safeUrl(d.url) ? `<a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener">Все аптеки на apteki.kg</a>` : ''}${nemanBtn}</div>
+      <p class="muted small">Принимайте лекарства только по назначению врача.</p>`);
+  }
+
+  async function drugFromPhoto(file) {
+    if (!window.Tesseract) { alertBox('Распознавание не загрузилось. Введите название вручную.'); return; }
+    const setP = (p, t) => { $('#drug-ocr').hidden = false; $('#drug-ocr-bar').style.width = Math.round(p * 100) + '%'; $('#drug-ocr-text').textContent = t; };
+    setP(0.02, 'Загружаем распознавание…');
+    try {
+      const { data } = await Tesseract.recognize(file, 'rus+eng', {
+        workerPath: '/vendor/tesseract/worker.min.js', corePath: '/vendor/tesseract/core', langPath: '/vendor/tesseract/lang',
+        logger: (m) => setP(m.progress || 0, m.status === 'recognizing text' ? 'Читаем текст на фото… ' + Math.round((m.progress || 0) * 100) + '%' : 'Готовим: ' + m.status),
+      });
+      const r = await api('/drugs/from-text', { text: data.text });
+      setP(1, r.items.length ? `Нашли на фото: ${r.matched.join(', ')}` : 'На фото не нашли препараты из каталога. Попробуйте снять ближе или введите название.');
+      $('#drug-q').value = '';
+      document.querySelectorAll('#drug-groups .chip').forEach((c) => c.classList.remove('on'));
+      if (r.items.length) renderDrugs(r.items, 'Препараты с фото:');
+    } catch (e) {
+      setP(0, 'Не получилось распознать. Сфотографируйте ровнее и при хорошем свете.');
+    }
+  }
+
   $('#drug-q').addEventListener('input', () => { clearTimeout(drugTimer); drugTimer = setTimeout(searchDrugs, 250); });
-  $('#drug-chips').addEventListener('click', (e) => { if (e.target.classList.contains('chip')) { $('#drug-q').value = e.target.textContent; searchDrugs(); } });
+  $('#drug-groups').addEventListener('click', (e) => {
+    const c = e.target.closest('.chip');
+    if (!c) return;
+    drugGroup = c.dataset.g;
+    document.querySelectorAll('#drug-groups .chip').forEach((x) => x.classList.toggle('on', x === c));
+    searchDrugs();
+  });
+  $('#drug-out').addEventListener('click', (e) => { const c = e.target.closest('[data-drug]'); if (c) openDrug(c.dataset.drug); });
+  $('#drug-photo').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) drugFromPhoto(f); e.target.value = ''; });
 
   /* ---------- кабинет клиники ---------- */
   let cabTimer = null;
