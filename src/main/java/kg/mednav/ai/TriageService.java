@@ -5,6 +5,7 @@ import kg.mednav.model.Specialty;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -34,53 +35,76 @@ public class TriageService {
     public record Result(String referralId, String text, Specialty specialty, double confidence,
                          List<Candidate> top3, String urgency, String urgencyLabel, String urgencyAdvice,
                          List<RedFlagRules.Flag> redFlags, boolean emergency, boolean child,
-                         boolean needsClarification, List<String> why, String modelVersion) {}
+                         boolean needsClarification, boolean generalComplaint, String sex, Integer age,
+                         List<String> why, String modelVersion) {}
 
-    /** Ранжирование специальностей тем же конвейером, что и в triage (для оценки на тестовом наборе). */
+    /** Пол и возраст, если человек их назвал («я мужчина, мне 20 лет», «аялмын», «сыну 5 лет»). */
+    public record Context(String sex, Integer age, boolean child) {}
+
+    private static final Pattern MALE = Pattern.compile("мужчин|парень|я муж|\\bэркек", Pattern.UNICODE_CASE | Pattern.CASE_INSENSITIVE);
+    private static final Pattern FEMALE = Pattern.compile("женщин|девушк|беремен|месячн|\\bаял|кыз киши", Pattern.UNICODE_CASE | Pattern.CASE_INSENSITIVE);
+    private static final Pattern AGE = Pattern.compile("(?:мне|ему|ей|сыну|дочке|дочери|ребенку|ребёнку|возраст)\\D{0,3}(\\d{1,3})\\s*(?:лет|год|жаш)|(\\d{1,3})\\s*(?:лет|года?|жаш)(?!\\s*(?:назад|подряд|курю|стаж))",
+            Pattern.UNICODE_CASE | Pattern.CASE_INSENSITIVE);
+
+    static Context context(String text) {
+        String sex = MALE.matcher(text).find() ? "m" : FEMALE.matcher(text).find() ? "f" : null;
+        Integer age = null;
+        Matcher m = AGE.matcher(text);
+        if (m.find()) age = Integer.parseInt(m.group(1) != null ? m.group(1) : m.group(2));
+        boolean child = age != null ? age < 18 : CHILD.matcher(text).find() && !NOT_CHILD.matcher(text).find();
+        return new Context(sex, age, child);
+    }
+
+    /** Модель ранжирует специальности, правила учитывают контекст: детям педиатр, мужчинам не гинеколог. */
+    public static List<Map.Entry<String, Double>> ranked(String text, NaiveBayesClassifier model) {
+        Context ctx = context(text);
+        List<Map.Entry<String, Double>> probs = new ArrayList<>(model.predict(text));
+        if ("m".equals(ctx.sex())) probs.removeIf(e -> e.getKey().equals("gynecologist"));
+        probs.removeIf(e -> e.getKey().equals("pediatrician"));
+        // После удаления классов перенормируем, чтобы проценты в интерфейсе складывались честно.
+        double sum = probs.stream().mapToDouble(Map.Entry::getValue).sum();
+        if (sum > 0) probs.replaceAll(e -> Map.entry(e.getKey(), e.getValue() / sum));
+        if (ctx.child() && !probs.get(0).getKey().equals("dentist")) {
+            // Детей сначала смотрит педиатр; узкие специалисты остаются подсказкой с долей 10%.
+            probs.replaceAll(e -> Map.entry(e.getKey(), e.getValue() * 0.1));
+            probs.add(0, Map.entry("pediatrician", 0.9));
+        }
+        return probs;
+    }
+
+    /** Для оценки на тестовом наборе: что сервис покажет первым. */
     public static List<String> rank(String text, NaiveBayesClassifier model) {
-        List<String> labels = new ArrayList<>(model.predict(text).stream().map(Map.Entry::getKey).toList());
-        if (isChild(text) && !labels.get(0).equals("dentist")) {
-            labels.remove("pediatrician");
-            labels.add(0, "pediatrician");
+        List<Map.Entry<String, Double>> probs = ranked(text, model);
+        List<String> labels = new ArrayList<>(probs.stream().map(Map.Entry::getKey).toList());
+        if (probs.get(0).getValue() < GENERAL_THRESHOLD && !context(text).child()) {
+            labels.remove("therapist");
+            labels.add(0, "therapist");
         }
         return labels;
     }
 
-    static boolean isChild(String text) {
-        return CHILD.matcher(text).find() && !NOT_CHILD.matcher(text).find();
-    }
+    /** Ниже этой уверенности жалоба считается общей: начинаем с терапевта. */
+    public static final double GENERAL_THRESHOLD = 0.2;
 
     public Result triage(String text) {
         NaiveBayesClassifier model = models.current();
         List<RedFlagRules.Flag> flags = RedFlagRules.check(text);
         Urgency urgency = Urgency.of(text, flags);
-        List<Map.Entry<String, Double>> probs = model.predict(text);
-        boolean child = isChild(text);
+        Context ctx = context(text);
+        List<Map.Entry<String, Double>> probs = ranked(text, model);
 
-        List<Candidate> top = new ArrayList<>();
-        if (child && !probs.get(0).getKey().equals("dentist")) {
-            top.add(new Candidate(data.specialty("pediatrician"), Math.max(0.9, probs.get(0).getValue())));
-        }
-        for (var e : probs) {
-            if (top.size() == 3) break;
-            if (top.stream().anyMatch(c -> c.specialty().id().equals(e.getKey()))) continue;
-            top.add(new Candidate(data.specialty(e.getKey()), e.getValue()));
-        }
-        boolean unsure = top.get(0).probability() < CONFIDENCE_THRESHOLD && !child;
-        if (unsure && top.get(0).probability() < 0.35) {
-            // Жалоба слишком общая: начинать с терапевта, он направит дальше.
-            Candidate gp = top.stream().filter(c -> c.specialty().id().equals("therapist")).findFirst()
-                    .orElse(new Candidate(data.specialty("therapist"), probs.stream()
-                            .filter(e -> e.getKey().equals("therapist")).findFirst().map(Map.Entry::getValue).orElse(0.0)));
-            top.remove(gp);
-            top.add(0, gp);
-            if (top.size() > 3) top.remove(3);
-        }
-        Candidate best = top.get(0);
-        List<String> why = model.explain(text, probs.get(0).getKey(), 3);
-        String id = models.logReferral(text, best.specialty().id(), best.probability());
-        return new Result(id, text, best.specialty(), best.probability(), top, urgency.name(), urgency.label,
-                urgency.advice, flags, urgency == Urgency.EMERGENCY, child, unsure && flags.isEmpty(),
+        List<Candidate> top = probs.stream().limit(3)
+                .map(e -> new Candidate(data.specialty(e.getKey()), e.getValue())).toList();
+        double conf = top.get(0).probability();
+        boolean unsure = conf < CONFIDENCE_THRESHOLD && !ctx.child();
+        boolean general = conf < GENERAL_THRESHOLD && !ctx.child();
+        // Если модель не уверена ни в ком, советуем терапевта как первый шаг, а варианты модели
+        // показываем отдельно в их настоящем порядке, чтобы человек мог выбрать сам.
+        Specialty best = general ? data.specialty("therapist") : top.get(0).specialty();
+        List<String> why = general ? List.of() : model.explain(text, top.get(0).specialty().id(), 3);
+        String id = models.logReferral(text, best.id(), conf);
+        return new Result(id, text, best, conf, top, urgency.name(), urgency.label, urgency.advice, flags,
+                urgency == Urgency.EMERGENCY, ctx.child(), unsure && flags.isEmpty(), general, ctx.sex(), ctx.age(),
                 why, models.currentVersion());
     }
 }

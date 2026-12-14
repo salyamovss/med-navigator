@@ -33,12 +33,12 @@
     const dict = lang === 'kg' ? KG : RU;
     document.querySelectorAll('[data-i18n]').forEach((el) => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
     $('#complaint').placeholder = dict.askPh;
-    $('#lang').textContent = lang === 'kg' ? 'РУС' : 'КЫР';
+    document.querySelectorAll('#lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     document.documentElement.lang = lang === 'kg' ? 'ky' : 'ru';
     renderExamples();
     try { localStorage.setItem('mn-lang', lang); } catch (e) { /* без localStorage */ }
   }
-  $('#lang').addEventListener('click', () => setLang(state.lang === 'ru' ? 'kg' : 'ru'));
+  $('#lang').addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
 
   /* ---------- главная ---------- */
   const EXAMPLES = {
@@ -82,32 +82,89 @@
       return;
     }
     const spec = chosenId ? state.specById[chosenId] : r.specialty;
-    const clarify = r.needsClarification && !chosenId;
-    out.innerHTML = `<div class="result">
-      <div class="card">
-        <p class="quote">«${esc(r.text)}»</p>
-        <div class="muted small">${clarify ? 'Возможно, вам к врачу:' : 'Вам к врачу:'}</div>
-        <div class="spec-name">${esc(spec.name)}</div>
-        <p class="muted" style="margin-top:0">${esc(spec.about)}</p>
-        <span class="pill u-${esc(r.urgency)}">${esc(r.urgencyLabel)}</span>
-        <p>${esc(r.urgencyAdvice)}</p>
-        ${r.child ? '<p class="small"><b>Ребёнок:</b> детей сначала смотрит педиатр, он направит к узкому специалисту.</p>' : ''}
-        ${clarify ? `<div class="clarify"><b>Не до конца уверен. Что ближе к вашей ситуации?</b>
-          <div class="chips">${r.top3.map((c) => `<button type="button" class="chip" data-choose="${esc(c.specialty.id)}">${esc(c.specialty.name)}: ${esc(c.specialty.about.toLowerCase())}</button>`).join('')}</div></div>` : ''}
-      </div>
-      <div class="card">
+    const ask = r.needsClarification && !chosenId;
+    const known = [r.sex === 'm' ? 'мужчина' : r.sex === 'f' ? 'женщина' : '', r.age ? r.age + ' лет' : ''].filter(Boolean);
+    const badges = `<div class="badges"><span class="pill u-${esc(r.urgency)}">${esc(r.urgencyLabel)}</span>${known.length ? `<span class="pill soft">Учли: ${esc(known.join(', '))}</span>` : ''}</div>`;
+    const why = `<div class="card">
         <h3>Почему так</h3>
         ${r.why.length ? `<div class="muted small">Ключевые слова в вашей жалобе:</div><div class="why">${r.why.map((w) => `<span>${esc(w)}</span>`).join('')}</div>` : ''}
         <div class="muted small" style="margin-top:14px">Насколько модель уверена (можно выбрать другого):</div>
         ${r.top3.map((c) => `<div class="prob"><button type="button" data-choose="${esc(c.specialty.id)}">${esc(c.specialty.name)}</button><div class="track"><i style="width:${Math.max(3, c.probability * 100)}%"></i></div><span>${pct(c.probability)}</span></div>`).join('')}
+        ${ask ? '' : '<div id="tmap" class="tmap"></div>'}
         <p class="muted small">Модель ${esc(r.modelVersion)}: классификатор на словах и частях слов (рус/кыргыз) плюс правила красных флагов. Это подсказка, а не диагноз.</p>
+      </div>`;
+    if (ask) {
+      // Модель не уверена: не показываем крупный ответ, сначала спрашиваем.
+      const opts = r.top3.map((c) => c.specialty);
+      if (!opts.some((o) => o.id === 'therapist')) opts.push(state.specById.therapist);
+      out.innerHTML = `<div class="result">
+        <div class="card">
+          <p class="quote">«${esc(r.text)}»</p>
+          ${badges}
+          <h2 class="ask-q">Уточните, что ближе к вашей ситуации</h2>
+          <p class="muted" style="margin-top:0">По описанию подходят несколько врачей. Выберите, что больше похоже на ваш случай.</p>
+          <div class="opts">${opts.map((o) => `<button type="button" class="opt" data-choose="${esc(o.id)}">
+            ${icon(o.id)}<span><b>${o.id === 'therapist' ? 'Не знаю, начать с терапевта' : esc(o.name)}</b><small>${esc(o.about)}</small></span></button>`).join('')}</div>
+        </div>
+        ${why}
+      </div>`;
+      return;
+    }
+    out.innerHTML = `<div class="result">
+      <div class="card">
+        <p class="quote">«${esc(r.text)}»</p>
+        ${badges}
+        <div class="muted small">Вам к врачу:</div>
+        <div class="spec-row">${icon(spec.id)}<div class="spec-name">${esc(spec.name)}</div></div>
+        <p class="muted" style="margin-top:0">${esc(spec.about)}</p>
+        <p>${esc(r.urgencyAdvice)}</p>
+        ${r.generalComplaint && !chosenId ? '<p class="small">Жалоба общая: терапевт осмотрит и направит к нужному специалисту.</p>' : ''}
+        ${r.child ? '<p class="small"><b>Ребёнок:</b> детей сначала смотрит педиатр, он направит к узкому специалисту.</p>' : ''}
       </div>
+      ${why}
     </div>
     <h2>Где принимает ${esc(spec.name.toLowerCase())}</h2>
     <div id="triage-clinics" class="mini-list"><div class="loading">Подбираем клиники…</div></div>
     <p><a class="btn outline" href="#clinics" data-spec="${esc(spec.id)}">Все клиники с этим врачом и карта</a></p>`;
-    loadMiniClinics('#triage-clinics', spec.id);
+    loadMiniClinics('#triage-clinics', spec.id).then((list) => miniMap('tmap', list, spec.id));
   }
+
+  /* Иконки специальностей (простые линейные SVG). */
+  const ICONS = {
+    heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+    head: 'M12 3a7 7 0 0 0-4 12.7V21h8v-5.3A7 7 0 0 0 12 3zM9 10h.01M15 10h.01',
+    tooth: 'M7 4c-2 0-3 2-3 4 0 3 2 4 2 7s1 5 2 5 1-3 2-5 1-2 2-2 1 0 2 2 1 5 2 5 2-2 2-5 2-4 2-7c0-2-1-4-3-4s-3 1-5 1-3-1-5-1z',
+    eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+    ear: 'M7 9a5 5 0 1 1 10 0c0 3.5-3.5 4.5-3.5 8a3 3 0 0 1-5.5 1.5M10 9a2 2 0 1 1 4 0',
+    stomach: 'M9 3v5c0 2-4 3-4 7a6 6 0 0 0 12 0c0-2-2-3-4-3s-2 2-4 2',
+    bone: 'M8 16l8-8M6 14a2.5 2.5 0 1 0 1.5 4.5A2.5 2.5 0 1 0 10 17M18 10a2.5 2.5 0 1 0-1.5-4.5A2.5 2.5 0 1 0 14 7',
+    drop: 'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z',
+    lungs: 'M12 3v9M12 12c-2 0-3-4-5-4s-3 5-3 9 2 3 4 3 4-2 4-8zM12 12c2 0 3-4 5-4s3 5 3 9-2 3-4 3-4-2-4-8z',
+    skin: 'M4 6h16v12H4zM8 10h.01M13 9h.01M10 14h.01M16 13h.01',
+    child: 'M12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM7 21v-5a5 5 0 0 1 10 0v5',
+    steth: 'M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-3M18 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  };
+  const ICON_OF = { cardiologist: 'heart', neurologist: 'head', psychotherapist: 'head', dentist: 'tooth', ophthalmologist: 'eye',
+    ent: 'ear', gastroenterologist: 'stomach', surgeon: 'stomach', traumatologist: 'bone', rheumatologist: 'bone',
+    hematologist: 'drop', endocrinologist: 'drop', nephrologist: 'drop', urologist: 'drop', pulmonologist: 'lungs',
+    allergist: 'lungs', dermatologist: 'skin', pediatrician: 'child', gynecologist: 'child' };
+  function icon(id) {
+    return `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[ICON_OF[id] || 'steth']}"/></svg></span>`;
+  }
+
+  function miniMap(elId, list, spec) {
+    const el = document.getElementById(elId);
+    if (!el || !window.L || !list.length) { if (el) el.remove(); return; }
+    if (state.tmap) { state.tmap.remove(); state.tmap = null; }
+    const m = L.map(el, { scrollWheelZoom: false, zoomControl: false, attributionControl: true });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(m);
+    const pts = list.map((c) => [c.lat, c.lon]);
+    list.forEach((c) => L.circleMarker([c.lat, c.lon], { radius: 9, weight: 2, color: '#fff', fillOpacity: 1, fillColor: c.type === 'gov' ? '#16834a' : '#1d5bd8' })
+      .bindTooltip(c.name, { permanent: true, direction: 'right', className: 'tip' }).addTo(m));
+    m.fitBounds(pts, { padding: [40, 40], maxZoom: 14 });
+    state.tmap = m;
+  }
+
   $('#triage-out').addEventListener('click', (e) => {
     const b = e.target.closest('[data-choose]');
     if (b && lastTriage) renderTriage(lastTriage, b.dataset.choose);
@@ -240,6 +297,7 @@
     const gov = list.find((c) => c.type === 'gov');
     if (gov) top.push(gov); else if (list[2]) top.push(list[2]);
     $(sel).innerHTML = top.length ? top.map((c) => clinicCard(c, spec)).join('') : '<div class="card">Пока нет клиник с этим врачом в демо-реестре.</div>';
+    return top;
   }
 
   async function loadClinics() {
@@ -359,7 +417,7 @@
     $('#versions').innerHTML = m.versions.map((v) => `<div class="vrow"><b>${esc(v.version)}</b>
       <div class="track"><i class="${v.promoted ? '' : 'rej'}" style="width:${v.top1 * 100}%"></i></div><b>${pct(v.top1)}</b>
       <div class="vnote">top-1 · top-3 ${pct(v.top3)} · ${esc(v.doctorExamples)} отметок врачей · ${esc(v.note)}</div></div>`).join('')
-      + `<p class="small">Сейчас работает <b>${esc(m.modelVersion)}</b>. Точность считается на 100 отложенных жалобах, которые модель не видела.</p>`;
+      + `<p class="small">Сейчас работает <b>${esc(m.modelVersion)}</b>. Точность считается на отложенных жалобах, которые модель не видела.</p>`;
     $('#fb-count').textContent = `Отметок врачей в обучающих данных: ${m.feedbackCount}`;
   }
   $('#referrals').addEventListener('click', async (e) => {
@@ -396,7 +454,7 @@
       </div>
       <div class="card"><h3>Как устроено и как меряем</h3>
         <p class="small"><b>Жалоба → специальность.</b> Наивный байесовский классификатор на словах и символьных n-граммах: ловит формы слов на русском и кыргызском без словарей. 20 специальностей. Если уверенность ниже 50%, сервис задаёт уточняющий вопрос.</p>
-        <p class="small"><b>Красные флаги.</b> 17 жёстких правил, работают до модели и не зависят от неё. Цель: полнота 100%, лучше лишний раз отправить на 103.</p>
+        <p class="small"><b>Красные флаги.</b> 18 жёстких правил, работают до модели и не зависят от неё. Цель: полнота 100%, лучше лишний раз отправить на 103.</p>
         <p class="small"><b>Анализы.</b> OCR в браузере (Tesseract), затем разбор строк: показатель, значение, референс с бланка, сравнение с нормой, взвешенный выбор врача.</p>
         <p class="small"><b>Врач в контуре.</b> Отметки врачей добавляются к обучающим данным, модель переобучается и выходит, только если точность не упала.</p>
         <p class="small muted">Тестовые наборы написаны отдельно от обучающих. Правила красных флагов настраивались на этом наборе, поэтому для честной оценки нужен новый набор от врачей: собираем на интервью.</p>

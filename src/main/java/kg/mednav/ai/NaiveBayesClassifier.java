@@ -12,7 +12,7 @@ public class NaiveBayesClassifier {
     private static final double ALPHA = 0.3;
     private static final double TEMPERATURE = 2.5;
     private static final Set<String> STOP = Set.of("болит", "боль", "ооруйт", "жатат", "уже", "каждый", "день",
-            "меня", "мени", "очень", "сильно", "давно", "дня", "дней", "неделю", "месяц", "часто", "все", "время", "хочу", "третий");
+            "меня", "мени", "очень", "сильно", "давно", "дня", "дней", "неделю", "месяц", "часто", "все", "время", "хочу", "третий", "лет", "год", "мне", "мужчина", "женщина", "куда", "идти", "делать");
 
     private final Map<String, Map<String, Integer>> counts = new HashMap<>();
     private final Map<String, Integer> totals = new HashMap<>();

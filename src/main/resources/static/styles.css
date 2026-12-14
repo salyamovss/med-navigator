@@ -5,7 +5,7 @@
   --ink: #121826;
   --muted: #5b6475;
   --line: #e2e6ee;
-  --blue: #1446a0;
+  --blue: #1d5bd8;
   --blue-2: #e8eefb;
   --red: #e4312b;
   --red-2: #fdecea;
@@ -32,7 +32,9 @@ button, input, select, textarea { font: inherit; }
 .nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
 .nav a { padding: 10px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
 .nav a:hover, .nav a.on { background: var(--blue-2); color: var(--blue); }
-.lang { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-weight: 700; cursor: pointer; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.lang button { min-height: 40px; padding: 0 12px; border: 0; background: none; font-weight: 700; cursor: pointer; color: var(--muted); }
+.lang button[aria-pressed=true] { background: var(--blue); color: #fff; }
 @media (max-width: 640px) { .nav a { padding: 8px; font-size: 14px; } .logo span { display: none; } }
 
 main { max-width: 1240px; margin: 0 auto; padding: 20px max(16px, 4vw) 40px; }
@@ -59,7 +61,7 @@ textarea:focus, select:focus, input:focus { border-color: var(--blue); outline: 
   font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; }
 .btn.big { width: 100%; min-height: 54px; font-size: 17px; }
 .btn.primary { background: var(--blue); color: #fff; }
-.btn.primary:hover { background: #0f3884; }
+.btn.primary:hover { background: #1647b0; }
 .btn.outline { border-color: var(--blue); color: var(--blue); background: #fff; }
 .btn.ghost { background: var(--blue-2); color: var(--blue); }
 .btn.red { background: var(--red); color: #fff; }
@@ -183,3 +185,20 @@ textarea:focus, select:focus, input:focus { border-color: var(--blue); outline: 
 .foot { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 16px 40px; }
 .loading { color: var(--muted); padding: 20px 0; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* результат: бейджи, вопрос, карточки выбора, мини-карта */
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.pill.soft { background: #eef1f6; color: var(--muted); }
+.spec-row { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; }
+.spec-row .spec-name { margin: 0; }
+.ico { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--blue-2); color: var(--blue); }
+.ask-q { font-size: clamp(24px, 3vw, 30px); color: var(--blue); }
+.opts { display: grid; gap: 10px; }
+.opt { display: flex; align-items: center; gap: 14px; text-align: left; width: 100%; padding: 14px; border: 1.5px solid var(--line); border-radius: 14px;
+  background: #fff; cursor: pointer; color: var(--ink); font: inherit; transition: border-color .15s, box-shadow .15s; }
+.opt:hover, .opt:focus-visible { border-color: var(--blue); box-shadow: 0 8px 24px -14px rgba(29,91,216,.6); }
+.opt b { display: block; font-size: 17px; }
+.opt small { display: block; color: var(--muted); font-size: 14px; }
+.opt::after { content: "→"; margin-left: auto; color: var(--blue); font-weight: 800; font-size: 20px; }
+.tmap { height: 240px; border-radius: 12px; margin: 16px 0 8px; border: 1px solid var(--line); background: #e9eef6; }
+.tip { font: 600 12px Manrope, system-ui, sans-serif; }
