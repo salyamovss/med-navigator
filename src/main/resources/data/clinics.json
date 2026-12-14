@@ -3,6 +3,8 @@
   "id": 1,
   "name": "Центр семейной медицины №1",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "Киевская ул.",
   "lat": 42.87669,
@@ -74,12 +76,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n2918358311"
+  "osm": "n2918358311",
+  "source": "OpenStreetMap"
  },
  {
   "id": 2,
   "name": "ЦСМ №2",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Курчатова (Джал)",
   "lat": 42.84225,
@@ -166,12 +171,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n1754753794"
+  "osm": "n1754753794",
+  "source": "OpenStreetMap"
  },
  {
   "id": 3,
   "name": "Центр семейной медицины №3",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Якова Логвиненко, 30/1",
   "lat": 42.88228,
@@ -243,12 +251,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n1723737067"
+  "osm": "n1723737067",
+  "source": "OpenStreetMap"
  },
  {
   "id": 4,
   "name": "ЦСМ №4",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Свердловский",
   "address": "ул. Ибраимова, 181",
   "lat": 42.8837,
@@ -320,12 +331,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n685060832"
+  "osm": "n685060832",
+  "source": "OpenStreetMap"
  },
  {
   "id": 5,
   "name": "Центр семейной медицины №6",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Октябрьский",
   "address": "ул. Жукеева-Пудовкина, 75",
   "lat": 42.83915,
@@ -402,12 +416,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n1788778959"
+  "osm": "n1788778959",
+  "source": "OpenStreetMap"
  },
  {
   "id": 6,
   "name": "Центр семейной медицины №7",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "Киевская ул., 154",
   "lat": 42.87506,
@@ -489,12 +506,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n667994889"
+  "osm": "n667994889",
+  "source": "OpenStreetMap"
  },
  {
   "id": 7,
   "name": "Центр семейной медицины №8",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Свердловский",
   "address": "пр. Чуй, 18/1",
   "lat": 42.87455,
@@ -576,12 +596,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "w48226456"
+  "osm": "w48226456",
+  "source": "OpenStreetMap"
  },
  {
   "id": 8,
   "name": "Поликлиника №9",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Свердловский",
   "address": "ул. Курманжан датка, 111",
   "lat": 42.882,
@@ -668,12 +691,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "w48169541"
+  "osm": "w48169541",
+  "source": "OpenStreetMap"
  },
  {
   "id": 9,
   "name": "Центр семейной медицины №12",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Ак-Кайын",
   "lat": 42.83988,
@@ -745,12 +771,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n10774687293"
+  "osm": "n10774687293",
+  "source": "OpenStreetMap"
  },
  {
   "id": 10,
   "name": "Центр семейной медицины №13",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Токтогула",
   "lat": 42.87335,
@@ -822,12 +851,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n3360871180"
+  "osm": "n3360871180",
+  "source": "OpenStreetMap"
  },
  {
   "id": 11,
   "name": "ЦСМ №15",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Октябрьский",
   "address": "мкр Тунгуч (по карте)",
   "lat": 42.82599,
@@ -904,12 +936,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n1221376703"
+  "osm": "n1221376703",
+  "source": "OpenStreetMap"
  },
  {
   "id": 12,
   "name": "ЦСМ №16",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Панфилова",
   "lat": 42.84769,
@@ -991,12 +1026,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n1225401920"
+  "osm": "n1225401920",
+  "source": "OpenStreetMap"
  },
  {
   "id": 13,
   "name": "ЦСМ №18",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Октябрьский",
   "address": "ул. Тыныстанова, 1",
   "lat": 42.8388,
@@ -1078,12 +1116,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n1333612473"
+  "osm": "n1333612473",
+  "source": "OpenStreetMap"
  },
  {
   "id": 14,
   "name": "ЦСМ №19",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Октябрьский",
   "address": "Октябрьский р-н (по карте)",
   "lat": 42.83511,
@@ -1155,12 +1196,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n1224278475"
+  "osm": "n1224278475",
+  "source": "OpenStreetMap"
  },
  {
   "id": 15,
   "name": "Городская поликлиника студентов",
   "type": "gov",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Рыскулова, 8",
   "lat": 42.87832,
@@ -1237,12 +1281,15 @@
    }
   ],
   "bookingUrl": "https://mis.med.kg",
-  "osm": "n1119809672"
+  "osm": "n1119809672",
+  "source": "OpenStreetMap"
  },
  {
   "id": 16,
   "name": "Бейиш МЦ",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "пр. Чуй, 122а",
   "lat": 42.87558,
@@ -1334,12 +1381,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n4778145931"
+  "osm": "n4778145931",
+  "source": "OpenStreetMap"
  },
  {
   "id": 17,
   "name": "Неомед",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Сагынбая, 46",
   "lat": 42.87124,
@@ -1421,12 +1471,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "w64441687"
+  "osm": "w64441687",
+  "source": "OpenStreetMap"
  },
  {
   "id": 18,
   "name": "Мама Доктор",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Орозбекова",
   "lat": 42.88216,
@@ -1493,12 +1546,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n14218803373"
+  "osm": "n14218803373",
+  "source": "OpenStreetMap"
  },
  {
   "id": 19,
   "name": "Acibadem",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Сагымбая, 101",
   "lat": 42.87079,
@@ -1605,12 +1661,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n11255212379"
+  "osm": "n11255212379",
+  "source": "OpenStreetMap"
  },
  {
   "id": 20,
   "name": "КардиоМед",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Тоголок Молдо, 14",
   "lat": 42.87223,
@@ -1677,12 +1736,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n4716940281"
+  "osm": "n4716940281",
+  "source": "OpenStreetMap"
  },
  {
   "id": 21,
   "name": "Диагностический центр MediPark",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Боконбаева",
   "lat": 42.86697,
@@ -1774,12 +1836,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n2574207729"
+  "osm": "n2574207729",
+  "source": "OpenStreetMap"
  },
  {
   "id": 22,
   "name": "Медицинский центр «Надежда»",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Свердловский",
   "address": "ул. Усенбаева, 52",
   "lat": 42.87015,
@@ -1866,12 +1931,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n3994389457"
+  "osm": "n3994389457",
+  "source": "OpenStreetMap"
  },
  {
   "id": 23,
   "name": "Медицинский центр доктора Громовой",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Свердловский",
   "address": "ул. Тыныстанова, 160а",
   "lat": 42.88536,
@@ -1958,12 +2026,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n4212460400"
+  "osm": "n4212460400",
+  "source": "OpenStreetMap"
  },
  {
   "id": 24,
   "name": "Центр андрологии и урологии",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Боконбаева",
   "lat": 42.866,
@@ -2025,12 +2096,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n5621239021"
+  "osm": "n5621239021",
+  "source": "OpenStreetMap"
  },
  {
   "id": 25,
   "name": "Корейский медцентр",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Боконбаева",
   "lat": 42.86708,
@@ -2122,12 +2196,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "w156416700"
+  "osm": "w156416700",
+  "source": "OpenStreetMap"
  },
  {
   "id": 26,
   "name": "Поликлиника 312",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Исанова, 60",
   "lat": 42.87344,
@@ -2214,12 +2291,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n4613497309"
+  "osm": "n4613497309",
+  "source": "OpenStreetMap"
  },
  {
   "id": 27,
   "name": "Турмеда Азия",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Свердловский",
   "address": "ул. Токтогула, 68A",
   "lat": 42.87191,
@@ -2301,12 +2381,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n3417272157"
+  "osm": "n3417272157",
+  "source": "OpenStreetMap"
  },
  {
   "id": 28,
   "name": "Золотое яблоко",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Исанова, 25а",
   "lat": 42.87033,
@@ -2383,12 +2466,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n11136260332"
+  "osm": "n11136260332",
+  "source": "OpenStreetMap"
  },
  {
   "id": 29,
   "name": "Юни Клиник",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Свердловский",
   "address": "ул. Ибраимова, 29а",
   "lat": 42.86552,
@@ -2480,12 +2566,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n5581999686"
+  "osm": "n5581999686",
+  "source": "OpenStreetMap"
  },
  {
   "id": 30,
   "name": "Радуга",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Турусбекова, 122а",
   "lat": 42.88268,
@@ -2532,12 +2621,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n11126763042"
+  "osm": "n11126763042",
+  "source": "OpenStreetMap"
  },
  {
   "id": 31,
   "name": "Китайский медицинский центр",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Свердловский",
   "address": "ул. Суюмбаева, 123/5",
   "lat": 42.87652,
@@ -2589,12 +2681,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n11251858522"
+  "osm": "n11251858522",
+  "source": "OpenStreetMap"
  },
  {
   "id": 32,
   "name": "Кроха",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Свердловский",
   "address": "ул. Ибраимова, 84",
   "lat": 42.87292,
@@ -2646,12 +2741,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n4558386995"
+  "osm": "n4558386995",
+  "source": "OpenStreetMap"
  },
  {
   "id": 33,
   "name": "Малыш, детская поликлиника",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Туголбай Ата, 67/1",
   "lat": 42.86437,
@@ -2728,12 +2826,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n1838572822"
+  "osm": "n1838572822",
+  "source": "OpenStreetMap"
  },
  {
   "id": 34,
   "name": "К-мед",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Гагарина",
   "lat": 42.85202,
@@ -2790,12 +2891,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n12142216006"
+  "osm": "n12142216006",
+  "source": "OpenStreetMap"
  },
  {
   "id": 35,
   "name": "Авиценна",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Октябрьский",
   "address": "ул. Жукеева-Пудовкина, 122",
   "lat": 42.84182,
@@ -2877,12 +2981,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n12148849141"
+  "osm": "n12148849141",
+  "source": "OpenStreetMap"
  },
  {
   "id": 36,
   "name": "Ала-Тоо медицинский центр",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Октябрьский",
   "address": "ул. Скрябина",
   "lat": 42.85035,
@@ -2964,12 +3071,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n3257658037"
+  "osm": "n3257658037",
+  "source": "OpenStreetMap"
  },
  {
   "id": 37,
   "name": "MedCity",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Калыка Акиева, 111",
   "lat": 42.87937,
@@ -3061,12 +3171,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n11091340162"
+  "osm": "n11091340162",
+  "source": "OpenStreetMap"
  },
  {
   "id": 38,
   "name": "Life Clinic",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Байтик Баатыра, 70",
   "lat": 42.85442,
@@ -3158,12 +3271,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n7050613344"
+  "osm": "n7050613344",
+  "source": "OpenStreetMap"
  },
  {
   "id": 39,
   "name": "Медицинский центр «Эргэнэ»",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Юдахина",
   "lat": 42.85236,
@@ -3250,12 +3366,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n4422400592"
+  "osm": "n4422400592",
+  "source": "OpenStreetMap"
  },
  {
   "id": 40,
   "name": "Бишкек Кардио",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Махатмы Ганди",
   "lat": 42.84761,
@@ -3307,12 +3426,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n11893142869"
+  "osm": "n11893142869",
+  "source": "OpenStreetMap"
  },
  {
   "id": 41,
   "name": "Медицинский центр «Эдельвейс»",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Октябрьский",
   "address": "пр. Токомбаева, 8/2",
   "lat": 42.82221,
@@ -3389,12 +3511,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n2180058522"
+  "osm": "n2180058522",
+  "source": "OpenStreetMap"
  },
  {
   "id": 42,
   "name": "Клиника Асымбековой",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Тыналиева, 18",
   "lat": 42.83167,
@@ -3486,12 +3611,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "w333988544"
+  "osm": "w333988544",
+  "source": "OpenStreetMap"
  },
  {
   "id": 43,
   "name": "Ваш Доктор",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Ахунбаева, 232",
   "lat": 42.84353,
@@ -3583,12 +3711,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "w754861473"
+  "osm": "w754861473",
+  "source": "OpenStreetMap"
  },
  {
   "id": 44,
   "name": "Гармония",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Токтогула, 216",
   "lat": 42.87296,
@@ -3665,12 +3796,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n3699525344"
+  "osm": "n3699525344",
+  "source": "OpenStreetMap"
  },
  {
   "id": 45,
   "name": "Кортекс МЦ",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Ахунбаева, 131/1",
   "lat": 42.84391,
@@ -3732,12 +3866,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n4694870305"
+  "osm": "n4694870305",
+  "source": "OpenStreetMap"
  },
  {
   "id": 46,
   "name": "Нова-Мед",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Свердловский",
   "address": "ул. Курманжан датка, 266",
   "lat": 42.88587,
@@ -3819,12 +3956,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n9223708965"
+  "osm": "n9223708965",
+  "source": "OpenStreetMap"
  },
  {
   "id": 47,
   "name": "Клиника Прайм",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Боконбаева, 202",
   "lat": 42.86792,
@@ -3911,12 +4051,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n6907727185"
+  "osm": "n6907727185",
+  "source": "OpenStreetMap"
  },
  {
   "id": 48,
   "name": "Banur Medical Centre",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Октябрьский",
   "address": "ул. Суеркулова",
   "lat": 42.83952,
@@ -4013,12 +4156,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n4423285492"
+  "osm": "n4423285492",
+  "source": "OpenStreetMap"
  },
  {
   "id": 49,
   "name": "ОВИС-МЕД",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Абая, 115/1",
   "lat": 42.84499,
@@ -4095,12 +4241,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n1972570162"
+  "osm": "n1972570162",
+  "source": "OpenStreetMap"
  },
  {
   "id": 50,
   "name": "Emsey Hospital",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Октябрьский",
   "address": "ул. Медерова",
   "lat": 42.852,
@@ -4182,12 +4331,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n9050123117"
+  "osm": "n9050123117",
+  "source": "OpenStreetMap"
  },
  {
   "id": 51,
   "name": "Lokman Hekim Medical Center",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Октябрьский",
   "address": "ул. Ахунбаева, 92",
   "lat": 42.84187,
@@ -4269,12 +4421,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n14442391902"
+  "osm": "n14442391902",
+  "source": "OpenStreetMap"
  },
  {
   "id": 52,
   "name": "Клиника Элдик",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Боконбаева, 2/1",
   "lat": 42.86816,
@@ -4331,12 +4486,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n6114861786"
+  "osm": "n6114861786",
+  "source": "OpenStreetMap"
  },
  {
   "id": 53,
   "name": "КУБУЛ",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Ленинский",
   "address": "ул. Джунусалиева",
   "lat": 42.84309,
@@ -4428,12 +4586,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n6132192085"
+  "osm": "n6132192085",
+  "source": "OpenStreetMap"
  },
  {
   "id": 54,
   "name": "Госпиталь микрохирургии глаза доктора Исманкулова",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Байтик Баатыра, 5",
   "lat": 42.84575,
@@ -4480,12 +4641,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "w52467005"
+  "osm": "w52467005",
+  "source": "OpenStreetMap"
  },
  {
   "id": 55,
   "name": "СтомДента",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Первомайский",
   "address": "ул. Боконбаева, 104А",
   "lat": 42.86703,
@@ -4552,12 +4716,15 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "n2639209159"
+  "osm": "n2639209159",
+  "source": "OpenStreetMap"
  },
  {
   "id": 56,
   "name": "Скин Клиник",
   "type": "private",
+  "region": "Бишкек",
+  "city": "Бишкек",
   "district": "Октябрьский",
   "address": "ул. Анкара, 1А",
   "lat": 42.8569,
@@ -4624,6 +4791,1607 @@
    }
   ],
   "bookingUrl": null,
-  "osm": "w189475409"
+  "osm": "w189475409",
+  "source": "OpenStreetMap"
+ },
+ {
+  "id": 57,
+  "name": "Ошская городская клиническая больница",
+  "type": "gov",
+  "region": "Ош",
+  "city": "Ош",
+  "district": "",
+  "address": "мкр Ак-Тилек",
+  "lat": 40.49904,
+  "lon": 72.76746,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "+996 322 26-11-54",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "dentist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Приём недорогой. Очень долго ждали в коридоре.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Ждали всего пять минут. Администраторы вежливые.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Цена соответствует качеству. Администраторы вежливые.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Очереди не было, всё быстро. Администратор не отвечает на звонки.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Приём недорогой. Медсестра доброжелательная.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Цена соответствует качеству. В коридоре грязно.",
+    "author": "Айгерим (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 58,
+  "name": "Ошский межобластной стоматологический центр",
+  "type": "gov",
+  "region": "Ош",
+  "city": "Ош",
+  "district": "",
+  "address": "ул. Алебастрова, 27",
+  "lat": 40.53272,
+  "lon": 72.79441,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "+996 322 27-28-49",
+  "services": [
+   {
+    "specialty": "dentist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 1,
+    "text": "Душно и тесно. Прождали больше часа, хотя была запись.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Врач торопился и почти не слушал. В коридоре грязно.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Огромная очередь. Администратор не отвечает на звонки.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Огромная очередь. Регистратура грубит.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Очень долго ждали в коридоре. Цены нормальные, без навязанных анализов.",
+    "author": "Нурлан (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 59,
+  "name": "Kyrgyz Russian Clinic",
+  "type": "private",
+  "region": "Ош",
+  "city": "Ош",
+  "district": "",
+  "address": "ул. Курманжан Датка, 92/1",
+  "lat": 40.51191,
+  "lon": 72.80782,
+  "hours": "",
+  "phone": "+996 551 10-30-00",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 750,
+    "doctor": null
+   },
+   {
+    "specialty": "allergist",
+    "price": 1400,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 1650,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 1300,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 1600,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 1500,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 1650,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 2000,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 2,
+    "text": "Огромная очередь. Врач выслушал до конца, не торопил.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Администраторы вежливые. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Приём недорогой. Врач очень внимательный, всё объяснил.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "В коридоре грязно. Педиатр нашла подход к ребёнку.",
+    "author": "Мээрим (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 60,
+  "name": "Медицинская клиника ОшГУ",
+  "type": "private",
+  "region": "Ош",
+  "city": "Ош",
+  "district": "",
+  "address": "ул. Водозаборная, 215",
+  "lat": 40.48823,
+  "lon": 72.82717,
+  "hours": "",
+  "phone": "+996 990 14-31-43",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 1050,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 1050,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 1400,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 1350,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 1650,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 1500,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 1,
+    "text": "Прождали больше часа, хотя была запись. Дорого, ещё и анализы отдельно.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Дорого, ещё и анализы отдельно. Врач выслушал до конца, не торопил.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Приняли точно по записи. Дорого, ещё и анализы отдельно.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Администраторы вежливые. Дорого, ещё и анализы отдельно.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "В коридоре грязно. Приём недорогой.",
+    "author": "Нурлан (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 61,
+  "name": "Диагностический центр MEDXPERT",
+  "type": "private",
+  "region": "Ош",
+  "city": "Ош",
+  "district": "",
+  "address": "ул. Алымбека Датка, 300",
+  "lat": 40.52485,
+  "lon": 72.79917,
+  "hours": "",
+  "phone": "+996 990 56-06-56",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 650,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 1400,
+    "doctor": null
+   },
+   {
+    "specialty": "hematologist",
+    "price": 1550,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 2550,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 1800,
+    "doctor": null
+   },
+   {
+    "specialty": "allergist",
+    "price": 1600,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 1550,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 4,
+    "text": "В клинике чисто и уютно. Медсестра доброжелательная.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Душно и тесно. Доктор грамотный, сразу понял в чём дело.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Доктор грамотный, сразу понял в чём дело. Ждали всего пять минут.",
+    "author": "Нурлан (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 62,
+  "name": "Kyrgyz-Turkish International Hospital",
+  "type": "private",
+  "region": "Ош",
+  "city": "Ош",
+  "district": "",
+  "address": "",
+  "lat": 40.52681,
+  "lon": 72.79724,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 750,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 1350,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 1800,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 1350,
+    "doctor": null
+   },
+   {
+    "specialty": "traumatologist",
+    "price": 1550,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 1750,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 1,
+    "text": "Регистратура грубит. Очень долго ждали в коридоре.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Ждали всего пять минут. Врач очень внимательный, всё объяснил.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Цена соответствует качеству. Ждали всего пять минут.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Дорого, ещё и анализы отдельно. Прождали больше часа, хотя была запись.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Персонал приветливый. Педиатр нашла подход к ребёнку.",
+    "author": "Асель (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 63,
+  "name": "Кардио Азия",
+  "type": "private",
+  "region": "Ош",
+  "city": "Ош",
+  "district": "",
+  "address": "ул. Шакирова",
+  "lat": 40.51423,
+  "lon": 72.81768,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "cardiologist",
+    "price": 1500,
+    "doctor": null
+   },
+   {
+    "specialty": "therapist",
+    "price": 600,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 5,
+    "text": "Доктор грамотный, сразу понял в чём дело. Приняли точно по записи.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Врач очень внимательный, всё объяснил. Дорого, ещё и анализы отдельно.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Дорого, ещё и анализы отдельно. Очень долго ждали в коридоре.",
+    "author": "Тимур (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 64,
+  "name": "Dobromed",
+  "type": "private",
+  "region": "Ош",
+  "city": "Ош",
+  "district": "",
+  "address": "мкр Кулатова, 26а",
+  "lat": 40.52549,
+  "lon": 72.79444,
+  "hours": "",
+  "phone": "+996 559 22-22-72",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 600,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 1550,
+    "doctor": null
+   },
+   {
+    "specialty": "urologist",
+    "price": 850,
+    "doctor": null
+   },
+   {
+    "specialty": "pulmonologist",
+    "price": 1150,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 1000,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 2450,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 5,
+    "text": "Доктор грамотный, сразу понял в чём дело. Чисто, новое оборудование.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Врач выслушал до конца, не торопил. Цены нормальные, без навязанных анализов.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Очень долго ждали в коридоре. Педиатр нашла подход к ребёнку.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Доктор грамотный, сразу понял в чём дело. В коридоре грязно.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Персонал приветливый. Очень долго ждали в коридоре.",
+    "author": "Жылдыз (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Медсестра доброжелательная.",
+    "author": "Ольга (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 65,
+  "name": "Эрдент Стоматология",
+  "type": "private",
+  "region": "Ош",
+  "city": "Ош",
+  "district": "",
+  "address": "мкр Толойкон, 11/42",
+  "lat": 40.52065,
+  "lon": 72.76693,
+  "hours": "",
+  "phone": "+996 505 26-26-26",
+  "services": [
+   {
+    "specialty": "dentist",
+    "price": 900,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Администратор не отвечает на звонки. Приём недорогой.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Доктор назначил кучу лишних анализов. Прождали больше часа, хотя была запись.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Врач торопился и почти не слушал. Огромная очередь.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Ждали всего пять минут. Администраторы вежливые.",
+    "author": "Ольга (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Администратор не отвечает на звонки. Врач торопился и почти не слушал.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Дорого, ещё и анализы отдельно. Врач очень внимательный, всё объяснил.",
+    "author": "Асель (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 66,
+  "name": "Клиника «Ак-Куу Ош»",
+  "type": "private",
+  "region": "Ош",
+  "city": "Ош",
+  "district": "",
+  "address": "ул. Исанова, 49",
+  "lat": 40.5305,
+  "lon": 72.81052,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "psychotherapist",
+    "price": 2000,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 1550,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 5,
+    "text": "Доктор грамотный, сразу понял в чём дело. Очереди не было, всё быстро.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Администраторы вежливые. В клинике чисто и уютно.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Персонал приветливый. В клинике чисто и уютно.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Персонал приветливый. Очереди не было, всё быстро.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Медсестра доброжелательная.",
+    "author": "Чолпон (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Дорого, ещё и анализы отдельно. Прождали больше часа, хотя была запись.",
+    "author": "Эрлан (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 67,
+  "name": "Клиника «Заманмед»",
+  "type": "private",
+  "region": "Ошская область",
+  "city": "Араван",
+  "district": "",
+  "address": "",
+  "lat": 40.51077,
+  "lon": 72.50528,
+  "hours": "",
+  "phone": "+996 551 12-31-23",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 850,
+    "doctor": null
+   },
+   {
+    "specialty": "traumatologist",
+    "price": 1100,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 1050,
+    "doctor": null
+   },
+   {
+    "specialty": "nephrologist",
+    "price": 1300,
+    "doctor": null
+   },
+   {
+    "specialty": "rheumatologist",
+    "price": 2200,
+    "doctor": null
+   },
+   {
+    "specialty": "allergist",
+    "price": 1400,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 2,
+    "text": "Цены нормальные, без навязанных анализов. Врач торопился и почти не слушал.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Очень долго ждали в коридоре. Врач выслушал до конца, не торопил.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Чисто, новое оборудование. Приём недорогой.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Чисто, новое оборудование. Администраторы вежливые.",
+    "author": "Азамат (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 68,
+  "name": "ЦОВП Мырза-Аке",
+  "type": "gov",
+  "region": "Ошская область",
+  "city": "Узгенский район",
+  "district": "",
+  "address": "с. Мырза-Аке",
+  "lat": 40.75759,
+  "lon": 73.41509,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "+996 323 35-55-11",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "dentist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 1,
+    "text": "Прождали больше часа, хотя была запись. Администратор не отвечает на звонки.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Приём недорогой. Регистратура грубит.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Очень долго ждали в коридоре. Цены нормальные, без навязанных анализов.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Врач очень внимательный, всё объяснил. Регистратура грубит.",
+    "author": "Ольга (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 69,
+  "name": "Центральная городская больница г. Кызыл-Кия",
+  "type": "gov",
+  "region": "Баткенская область",
+  "city": "Кызыл-Кия",
+  "district": "",
+  "address": "",
+  "lat": 40.26167,
+  "lon": 72.13195,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Педиатр нашла подход к ребёнку. Регистратура грубит.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Ждали всего пять минут. Педиатр нашла подход к ребёнку.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "В клинике чисто и уютно. Врач очень внимательный, всё объяснил.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Регистратура грубит. Очень долго ждали в коридоре.",
+    "author": "Эрлан (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 70,
+  "name": "Саламат Hospital",
+  "type": "private",
+  "region": "Баткенская область",
+  "city": "Уч-Коргон",
+  "district": "",
+  "address": "",
+  "lat": 40.24303,
+  "lon": 72.05261,
+  "hours": "",
+  "phone": "+996 777 60-67-67",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 950,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 850,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 1150,
+    "doctor": null
+   },
+   {
+    "specialty": "gastroenterologist",
+    "price": 1600,
+    "doctor": null
+   },
+   {
+    "specialty": "psychotherapist",
+    "price": 2050,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 1700,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 1150,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 1250,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 5,
+    "text": "Чисто, новое оборудование. Педиатр нашла подход к ребёнку.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Очереди не было, всё быстро. Врач очень внимательный, всё объяснил.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Ждали всего пять минут. Персонал приветливый.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Доктор грамотный, сразу понял в чём дело. Регистратура грубит.",
+    "author": "Елена (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 71,
+  "name": "Сузакская территориальная больница",
+  "type": "gov",
+  "region": "Джалал-Абадская область",
+  "city": "Сузак",
+  "district": "",
+  "address": "ул. Палван Кара, 27",
+  "lat": 40.93064,
+  "lon": 72.97719,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Регистратура грубит. Цены нормальные, без навязанных анализов.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "В коридоре грязно. Очень долго ждали в коридоре.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Педиатр нашла подход к ребёнку. Приняли точно по записи.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Прождали больше часа, хотя была запись. Доктор назначил кучу лишних анализов.",
+    "author": "Эрлан (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 72,
+  "name": "Таласская областная объединённая больница",
+  "type": "gov",
+  "region": "Таласская область",
+  "city": "Талас",
+  "district": "",
+  "address": "ул. Бердике Баатыра, 1а",
+  "lat": 42.53004,
+  "lon": 72.19776,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "cardiologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 4,
+    "text": "Доктор грамотный, сразу понял в чём дело. Цены нормальные, без навязанных анализов.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Врач торопился и почти не слушал. Приём недорогой.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Регистратура грубит. Цены нормальные, без навязанных анализов.",
+    "author": "Бакыт (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 73,
+  "name": "Нарынский областной центр семейной медицины",
+  "type": "gov",
+  "region": "Нарынская область",
+  "city": "Нарын",
+  "district": "",
+  "address": "ул. Качкынова, 5",
+  "lat": 41.42576,
+  "lon": 76.00287,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "+996 779 79-56-51",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "dentist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Администратор не отвечает на звонки. Цена соответствует качеству.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Доктор назначил кучу лишних анализов. Цены выше чем по городу.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 4,
+    "text": "Цены нормальные, без навязанных анализов. В клинике чисто и уютно.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Очень долго ждали в коридоре. Персонал приветливый.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Душно и тесно. Регистратура грубит.",
+    "author": "Эрлан (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 74,
+  "name": "Иссык-Кульская территориальная больница",
+  "type": "gov",
+  "region": "Иссык-Кульская область",
+  "city": "Чолпон-Ата",
+  "district": "",
+  "address": "",
+  "lat": 42.65265,
+  "lon": 77.10351,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "dentist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 3,
+    "text": "Очень долго ждали в коридоре. Врач очень внимательный, всё объяснил.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "В коридоре грязно. Дорого, ещё и анализы отдельно.",
+    "author": "Айгерим (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "Доктор грамотный, сразу понял в чём дело. Прождали больше часа, хотя была запись.",
+    "author": "Бакыт (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 75,
+  "name": "Сокулукская территориальная больница",
+  "type": "gov",
+  "region": "Чуйская область",
+  "city": "Сокулук",
+  "district": "",
+  "address": "",
+  "lat": 42.85371,
+  "lon": 74.28627,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ent",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 1,
+    "text": "В коридоре грязно. Регистратура грубит.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цена соответствует качеству. Администратор не отвечает на звонки.",
+    "author": "Эрлан (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Прождали больше часа, хотя была запись. Душно и тесно.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 2,
+    "text": "В коридоре грязно. Цена соответствует качеству.",
+    "author": "Тимур (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Цена соответствует качеству. В коридоре грязно.",
+    "author": "Айгерим (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 76,
+  "name": "Глазной госпиталь доктора Саитова",
+  "type": "private",
+  "region": "Чуйская область",
+  "city": "Александровка",
+  "district": "",
+  "address": "ул. Фрунзе, 58",
+  "lat": 42.8541,
+  "lon": 74.23518,
+  "hours": "",
+  "phone": "+996 555 15-03-58",
+  "services": [
+   {
+    "specialty": "ophthalmologist",
+    "price": 1000,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 2,
+    "text": "Педиатр нашла подход к ребёнку. Прождали больше часа, хотя была запись.",
+    "author": "Мээрим (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Ждали всего пять минут. Чисто, новое оборудование.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Педиатр нашла подход к ребёнку. Очереди не было, всё быстро.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Врач очень внимательный, всё объяснил. Прождали больше часа, хотя была запись.",
+    "author": "Азамат (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Очень долго ждали в коридоре. Цена соответствует качеству.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Приняли точно по записи. Доктор назначил кучу лишних анализов.",
+    "author": "Айгерим (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 77,
+  "name": "Медицинский центр «Профимед»",
+  "type": "private",
+  "region": "Чуйская область",
+  "city": "Кант",
+  "district": "",
+  "address": "ул. Джакыпова, 78",
+  "lat": 42.87939,
+  "lon": 74.85093,
+  "hours": "",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 800,
+    "doctor": null
+   },
+   {
+    "specialty": "dermatologist",
+    "price": 1250,
+    "doctor": null
+   },
+   {
+    "specialty": "traumatologist",
+    "price": 1150,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 850,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 1650,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 1300,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 1500,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 2,
+    "text": "Очень долго ждали в коридоре. В клинике чисто и уютно.",
+    "author": "Асель (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Очень долго ждали в коридоре. Персонал приветливый.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Приём недорогой.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 1,
+    "text": "Доктор назначил кучу лишних анализов. В коридоре грязно.",
+    "author": "Бакыт (демо)"
+   }
+  ],
+  "bookingUrl": null,
+  "osm": null,
+  "source": "Overture Maps"
+ },
+ {
+  "id": 78,
+  "name": "Городская больница г. Токмок",
+  "type": "gov",
+  "region": "Чуйская область",
+  "city": "Токмок",
+  "district": "",
+  "address": "ул. Гагарина, 140",
+  "lat": 42.8414,
+  "lon": 75.2883,
+  "hours": "Пн–Пт 8:00–17:00 (уточняйте)",
+  "phone": "",
+  "services": [
+   {
+    "specialty": "therapist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "pediatrician",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "gynecologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "neurologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "surgeon",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "ophthalmologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "endocrinologist",
+    "price": 0,
+    "doctor": null
+   },
+   {
+    "specialty": "dentist",
+    "price": 0,
+    "doctor": null
+   }
+  ],
+  "reviews": [
+   {
+    "rating": 4,
+    "text": "Педиатр нашла подход к ребёнку. Цены нормальные, без навязанных анализов.",
+    "author": "Бакыт (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "В клинике чисто и уютно. Цена соответствует качеству.",
+    "author": "Елена (демо)"
+   },
+   {
+    "rating": 3,
+    "text": "Регистратура грубит. Врач очень внимательный, всё объяснил.",
+    "author": "Нурлан (демо)"
+   },
+   {
+    "rating": 5,
+    "text": "Цены нормальные, без навязанных анализов. Медсестра доброжелательная.",
+    "author": "Асель (демо)"
+   }
+  ],
+  "bookingUrl": "https://mis.med.kg",
+  "osm": null,
+  "source": "Overture Maps"
  }
 ]

@@ -7,6 +7,8 @@ root = pathlib.Path(__file__).resolve().parent.parent
 raw = json.loads((root / "tools/apteki_snapshot_raw.json").read_text(encoding="utf-8"))
 img_dir = root / "src/main/resources/static/img/drugs"
 
+GROUPS_KG = ["Оору жана ысытма", "Антибиотиктер жана вируска каршы", "Жүрөк жана кан басым", "Ашказан жана ичеги",
+             "Аллергия, жөтөл, мурун", "Гормондор, витаминдер, минералдар", "Антисептиктер жана сырттан колдонуучу"]
 GROUPS = {
     "Боль и температура": ["Парацетамол", "Ибупрофен", "Диклофенак", "Дротаверин"],
     "Антибиотики и противовирусные": ["Амоксициллин", "Азитромицин", "Цефтриаксон", "Ацикловир"],
@@ -46,6 +48,6 @@ for name, slug, note, cat, mn, mx, n, offers, buy_url, buy_label in raw:
                     "buyUrl": buy_url, "buyLabel": buy_label} for p, a, pr in offers],
     })
 out = {"source": "apteki.kg", "sourceUrl": "https://apteki.kg", "collectedAt": "14.12.2026",
-       "groups": list(GROUPS), "items": items}
+       "groups": list(GROUPS), "groupsKg": GROUPS_KG, "items": items}
 (root / "src/main/resources/data/drugs.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print(len(items), "препаратов,", sum(1 for i in items if i["image"]), "с фото")

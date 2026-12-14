@@ -1,0 +1,442 @@
+[
+{
+"name": "Здоровый Мир Ош",
+"locality": "Osh",
+"address": "Кыргызстан",
+"lat": 40.53433,
+"lon": 72.80834,
+"phone": "+996990160160",
+"confidence": 0.74,
+"overtureId": "fcd5ff8c-6822-4e46-9ab8-2cbea4d2189a"
+},
+{
+"name": "Здоровый Мир Ош",
+"locality": "Osh",
+"address": "Кыргызстан",
+"lat": 40.5094,
+"lon": 72.78868,
+"phone": "+996990160160",
+"confidence": 0.73,
+"overtureId": "bebdabf1-1f42-456b-b9a2-c5c7c41bc735"
+},
+{
+"name": "Аптека Лекарь | Lekar Pharmacy Drugstore",
+"locality": null,
+"address": "Алтын Казык",
+"lat": 42.52258,
+"lon": 72.26579,
+"phone": null,
+"confidence": 0.55,
+"overtureId": "c8c4f54d-c9f2-4d1c-a1e7-96c40fe07dbf"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "Проспект Мира, 97/4 (пересекает Южную магистраль)",
+"lat": 42.82978,
+"lon": 74.58388,
+"phone": "+996312597211",
+"confidence": 0.64,
+"overtureId": "f974f788-e2d0-4a0a-8ee0-f3661ad20ed0"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "Bishkek 56",
+"lat": 42.84393,
+"lon": 74.58587,
+"phone": "+996312662402",
+"confidence": 0.53,
+"overtureId": "fb6152d8-7107-4cc8-ba06-64950de16663"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "микрорайон Джал 23, 90-1",
+"lat": 42.84297,
+"lon": 74.5681,
+"phone": "+996312257156",
+"confidence": 0.69,
+"overtureId": "5f09dfa8-0ee2-489f-8e8b-d5858eda631a"
+},
+{
+"name": "Сеть аптек «Лекарь»",
+"locality": "Bishkek",
+"address": "Джамгерчинова 11",
+"lat": 42.87128,
+"lon": 74.54259,
+"phone": null,
+"confidence": 0.79,
+"overtureId": "93e1694f-a77c-4b03-b9a8-d1379860e49b"
+},
+{
+"name": "Неман-Фарм №28",
+"locality": "Bishkek",
+"address": "208 Toktogul Street",
+"lat": 42.87283,
+"lon": 74.58423,
+"phone": "+996312317535",
+"confidence": 0.57,
+"overtureId": "44840766-77a0-4bce-b468-6d1e86da5642"
+},
+{
+"name": "Неман-Фарм №25",
+"locality": "Bishkek",
+"address": "14 Togolok Moldo St",
+"lat": 42.87234,
+"lon": 74.59541,
+"phone": "+996312663350",
+"confidence": 0.72,
+"overtureId": "e4f21223-728e-428f-b556-2669cd21daf0"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Московская, 130",
+"lat": 42.86952,
+"lon": 74.60069,
+"phone": "+996312625665",
+"confidence": 0.68,
+"overtureId": "207464d1-f461-4631-83e2-8184cbb609f2"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "проспект Манаса, 8",
+"lat": 42.86736,
+"lon": 74.58709,
+"phone": "+996312315634",
+"confidence": 0.65,
+"overtureId": "cb322ea8-b105-4b62-a6e3-8d632d7d1b94"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Льва Толстого, 59",
+"lat": 42.86509,
+"lon": 74.55386,
+"phone": "+996312351690",
+"confidence": 0.69,
+"overtureId": "4f1888f6-1ac9-4b78-94b8-fe64e5da2198"
+},
+{
+"name": "Доктор Зина   /лечение пиявками пчелами апитерапия гирудотерапия/",
+"locality": "Bishkek",
+"address": "Бишкек, Рабочий городок, ул. Верхняя 7А. Ориентир:  Гагарина/Некрасова",
+"lat": 42.85232,
+"lon": 74.56424,
+"phone": null,
+"confidence": 0.35,
+"overtureId": "c3edb9cc-ee5e-47d7-905e-90878a67ba07"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. 3-линия, 58/1",
+"lat": 42.85151,
+"lon": 74.58337,
+"phone": "+996312218703",
+"confidence": 0.68,
+"overtureId": "edb27f73-b97a-4d74-832e-8bdb57a866e1"
+},
+{
+"name": "Сеть аптек «Лекарь»",
+"locality": "Bishkek",
+"address": "Джамгерчинова 11",
+"lat": 42.8485,
+"lon": 74.59555,
+"phone": null,
+"confidence": 0.77,
+"overtureId": "f4c510a4-b353-4cbf-be4c-48a898162311"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Байтик Баатыра, 5б",
+"lat": 42.84771,
+"lon": 74.60999,
+"phone": "+996312542841",
+"confidence": 0.65,
+"overtureId": "c63ca43b-0d08-4642-8b74-974602176e7d"
+},
+{
+"name": "Разработка Сайтов в Бишкеке",
+"locality": "Bishkek",
+"address": "Байтик Баатыра 1",
+"lat": 42.84819,
+"lon": 74.60936,
+"phone": "+996509884142",
+"confidence": 0.85,
+"overtureId": "be8d856d-c0d2-4332-82b9-7deee1ef920f"
+},
+{
+"name": "Фармамир",
+"locality": "Bishkek",
+"address": "Байтик Баатыра 9а",
+"lat": 42.85072,
+"lon": 74.60943,
+"phone": null,
+"confidence": 0.59,
+"overtureId": "eaa5af34-620f-4eca-a35c-87f8c8cdced2"
+},
+{
+"name": "Неман-Фарм №61",
+"locality": "Bishkek",
+"address": "Тунгуч, мк-р, 64/6",
+"lat": 42.85464,
+"lon": 74.68739,
+"phone": "+996312447179",
+"confidence": 0.55,
+"overtureId": "9d54b341-f927-4502-94a6-419ee6b1395a"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "микрорайон Тунгуч, 6-77",
+"lat": 42.85498,
+"lon": 74.68434,
+"phone": "+996312448243",
+"confidence": 0.64,
+"overtureId": "4f916a9e-8740-49ab-8d8e-d6fd519c1df3"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Байтик-Баатыра, 57",
+"lat": 42.85793,
+"lon": 74.61086,
+"phone": "+996312542814",
+"confidence": 0.59,
+"overtureId": "1b4ba5a6-58b0-4655-8577-35b5a592fd53"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "Bishkek 33",
+"lat": 42.87416,
+"lon": 74.61654,
+"phone": "+996312680575",
+"confidence": 0.57,
+"overtureId": "a45a2ecc-4085-4b78-8bfb-1ca6d50e2024"
+},
+{
+"name": "Неман-Фарм №68",
+"locality": "Bishkek",
+"address": "113, 4 Gogol St",
+"lat": 42.87426,
+"lon": 74.62036,
+"phone": "+996312434569",
+"confidence": 0.58,
+"overtureId": "f114fb20-b53d-4107-8d38-cd1cacb0c2fa"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Жукеев-Пудовкин, 75",
+"lat": 42.83929,
+"lon": 74.61474,
+"phone": "+996312930393",
+"confidence": 0.57,
+"overtureId": "a65411ce-0358-43a4-af96-23baa9aee0da"
+},
+{
+"name": "Неман-Фарм",
+"locality": "Bishkek",
+"address": "3-микрорайон, 24",
+"lat": 42.8359,
+"lon": 74.62124,
+"phone": "+996312511945",
+"confidence": 0.54,
+"overtureId": "05b5a18e-2fb1-4497-8101-ab1cfb0dd722"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Жукеев-Пудовкин, 79",
+"lat": 42.82851,
+"lon": 74.6143,
+"phone": "+996312574551",
+"confidence": 0.68,
+"overtureId": "0bbed60e-c828-41ee-b04e-f489cc8213f4"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "микрорайон Асанбай, 52",
+"lat": 42.81424,
+"lon": 74.63103,
+"phone": "+996312527271",
+"confidence": 0.56,
+"overtureId": "9a181099-5004-4df1-9546-aa84897bea82"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Ден Сяо Пина, 173",
+"lat": 42.87603,
+"lon": 74.54556,
+"phone": "+996312883018",
+"confidence": 0.69,
+"overtureId": "3ff13097-9ae0-4d2f-8d55-714b22b75f04"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Фучика, 18",
+"lat": 42.87523,
+"lon": 74.5638,
+"phone": "+996312654210",
+"confidence": 0.77,
+"overtureId": "fb01c04d-9041-4418-9aff-ddf3d8812f2b"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Фучика, 18",
+"lat": 42.87743,
+"lon": 74.56097,
+"phone": "+996312654210",
+"confidence": 0.79,
+"overtureId": "b402e1b7-4735-43aa-9ca0-067b838ece27"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Павлова, 99",
+"lat": 42.88467,
+"lon": 74.56786,
+"phone": "+996312883019",
+"confidence": 0.52,
+"overtureId": "03ea0e93-20e7-4d1c-91c1-fad9522d3485"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Бейшеналиева, 19",
+"lat": 42.87595,
+"lon": 74.57143,
+"phone": "+996312657350",
+"confidence": 0.69,
+"overtureId": "bd479d02-5c25-4e4b-8092-2228f952da7f"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Бейшеналиева, 19",
+"lat": 42.87699,
+"lon": 74.57309,
+"phone": "+996312657350",
+"confidence": 0.66,
+"overtureId": "e9a17c5b-83e3-4fa6-8d68-8e87c7f970d4"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Жибек-Жолу, 407а",
+"lat": 42.88516,
+"lon": 74.61167,
+"phone": "+996312304539",
+"confidence": 0.69,
+"overtureId": "e22cbcd8-803f-433c-b1ac-5b1f35e36d36"
+},
+{
+"name": "Аптека No. 1",
+"locality": "Bishkek",
+"address": "Sovetskaya st.",
+"lat": 42.8804,
+"lon": 74.61217,
+"phone": "+996312623198",
+"confidence": 0.74,
+"overtureId": "ff93504e-c02c-4d87-9cf7-9c67d2580b14"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": null,
+"lat": 42.88201,
+"lon": 74.61671,
+"phone": "+996550778872",
+"confidence": 0.41,
+"overtureId": "4c6f8bf1-af0e-4f2e-892a-3447691849e6"
+},
+{
+"name": "Неман-Фарм №24",
+"locality": "Bishkek",
+"address": "125 Chuy Ave",
+"lat": 42.87544,
+"lon": 74.62428,
+"phone": "+996312437526",
+"confidence": 0.66,
+"overtureId": "e0d895c2-2e71-4c46-a5a2-f3a0a58af280"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "Проспект Чуй, 113",
+"lat": 42.87483,
+"lon": 74.63171,
+"phone": "+996312364439",
+"confidence": 0.58,
+"overtureId": "57d10e36-5132-4f19-ade5-ca1de0dcc73c"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Жибек-Жолу, 174",
+"lat": 42.88748,
+"lon": 74.63475,
+"phone": "+996312368761",
+"confidence": 0.77,
+"overtureId": "ba1aeb40-f242-4878-bb65-8ec43567eb3f"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Жибек-Жолу, 174",
+"lat": 42.8882,
+"lon": 74.63473,
+"phone": "+996312368761",
+"confidence": 0.75,
+"overtureId": "02bccaca-ada4-4e7e-b4f3-62333c3b85ce"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "Проспект Чуй, 4а",
+"lat": 42.87473,
+"lon": 74.64356,
+"phone": "+996312360496",
+"confidence": 0.76,
+"overtureId": "73b2f99c-1511-4c83-9538-890e963e0d3e"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Кольбаева, 36",
+"lat": 42.87706,
+"lon": 74.67524,
+"phone": "+996312635402",
+"confidence": 0.6,
+"overtureId": "b9c996d7-511b-4531-9dce-3b365b838e6c"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "пр. Эркиндик, 58А, Сервисный-Центр",
+"lat": 42.882,
+"lon": 74.67811,
+"phone": "+996312661942",
+"confidence": 0.59,
+"overtureId": "591e2fe4-ebad-4fad-95e6-ecd3df9a5475"
+},
+{
+"name": "Сеть аптек Неман-Фарм",
+"locality": "Bishkek",
+"address": "ул. Ауэзова, 3В",
+"lat": 42.87673,
+"lon": 74.69011,
+"phone": "+996312884492",
+"confidence": 0.58,
+"overtureId": "01df79dc-85c2-4734-b591-8ac666a25fb9"
+}
+]

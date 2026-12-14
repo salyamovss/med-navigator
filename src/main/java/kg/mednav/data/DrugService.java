@@ -21,7 +21,7 @@ import java.util.*;
 public class DrugService {
     public record Offer(String pharmacy, String address, Double price, String buyUrl, String buyLabel) {}
 
-    public record Drug(String name, String inn, String form, String category, String group, String image,
+    public record Drug(String id, String name, String inn, String form, String category, String group, String image,
                        Double minPrice, Double maxPrice, int pharmacies, String url, List<Offer> offers, String source) {}
 
     public record NemanPrice(String name, double price, String url) {}
@@ -39,6 +39,9 @@ public class DrugService {
             List<String> groups = new ArrayList<>();
             root.path("groups").forEach(g -> groups.add(g.asText()));
             meta.put("groups", groups);
+            List<String> groupsKg = new ArrayList<>();
+            root.path("groupsKg").forEach(g -> groupsKg.add(g.asText()));
+            meta.put("groupsKg", groupsKg);
             for (JsonNode d : root.path("items")) {
                 List<Offer> offers = new ArrayList<>();
                 for (JsonNode o : d.path("offers")) {
@@ -49,7 +52,7 @@ public class DrugService {
                 }
                 String note = d.path("note").asText("");
                 String[] parts = note.split("·");
-                drugs.add(new Drug(d.path("name").asText(), parts[0].strip(), parts.length > 1 ? parts[1].strip() : "",
+                drugs.add(new Drug(d.path("slug").asText(), d.path("name").asText(), parts[0].strip(), parts.length > 1 ? parts[1].strip() : "",
                         d.hasNonNull("category") ? d.get("category").asText() : null,
                         d.path("group").asText("Другое"),
                         d.hasNonNull("image") ? d.get("image").asText() : null,
@@ -180,6 +183,14 @@ public class DrugService {
             out.append(s.charAt(i++));
         }
         return out.toString();
+    }
+
+    public Optional<Drug> drug(String id) {
+        return drugs.stream().filter(d -> d.id().equals(id)).findFirst();
+    }
+
+    public List<Drug> all() {
+        return drugs;
     }
 
     public Map<String, Object> meta() {
