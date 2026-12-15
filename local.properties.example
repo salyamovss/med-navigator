@@ -1,0 +1,5 @@
+# Скопируйте этот файл в local.properties (он не попадает в git) и вставьте свой ключ.
+# Бесплатный ключ: https://aistudio.google.com/apikey
+mednav.llm.gemini-key=
+# Запасная локальная модель (необязательно): установите Ollama и выполните  ollama pull qwen2.5:7b
+#mednav.llm.ollama-model=qwen2.5:7b

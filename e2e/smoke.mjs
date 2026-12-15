@@ -23,6 +23,16 @@ async function newPage(browser, opts = {}) {
   return page;
 }
 const shot = (page, name, full = false) => page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: full });
+/** Чат подбора: отвечаем первым вариантом, пока не появится итог. */
+async function finishChat(page) {
+  for (let i = 0; i < 8; i++) {
+    await page.waitForSelector('#chat-log .ans:not([disabled]), #chat-result .spec-hero', { timeout: 30000 });
+    if (await page.locator('#chat-result .spec-hero').count()) return;
+    await page.locator('#chat-log .ans:not([disabled])').first().click();
+    await page.waitForTimeout(300);
+  }
+  await page.waitForSelector('#chat-result .spec-hero');
+}
 async function go(page, hash) { await page.goto(BASE + '/' + hash); await page.waitForLoadState('networkidle'); }
 async function demo(page, role) {
   await go(page, '#/login');
@@ -70,8 +80,11 @@ try {
   log('подбор врача');
   await p.fill('#complaint', 'болит зуб и опухла десна');
   await p.click('#go');
-  await p.waitForSelector('.spec-hero');
+  await p.waitForSelector('#chat-log .ans');
+  await shot(p, 'd-ru-chat');
+  await finishChat(p);
   await p.waitForSelector('#tr-clinics .clinic');
+  expect(await p.locator('#chat-result .cond').count() >= 1, 'нет карточки состояния');
   expect((await p.textContent('.spec-hero h2')).includes('Стоматолог'), 'зуб → не стоматолог');
   await shot(p, 'd-ru-triage', true);
 
@@ -256,7 +269,7 @@ try {
   await noRussianUi(p, 'главная');
   await p.fill('#complaint', 'тишим ооруйт');
   await p.click('#go');
-  await p.waitForSelector('.spec-hero');
+  await finishChat(p);
   await p.waitForSelector('#tr-clinics .clinic, #tr-clinics .empty');
   await shot(p, 'd-kg-triage', true);
   await noRussianUi(p, 'подбор');
@@ -292,7 +305,8 @@ try {
   await go(m, '');
   await m.fill('#complaint', 'ребенку 3 года, температура и сыпь');
   await m.click('#go');
-  await m.waitForSelector('.spec-hero');
+  await finishChat(m);
+  await m.waitForSelector('#tr-clinics [data-open]');
   expect((await m.textContent('.spec-hero h2')).includes('Педиатр'), 'ребёнок → не педиатр');
   await shot(m, 'm-ru-triage', true);
   await m.click('#tr-clinics [data-open]');

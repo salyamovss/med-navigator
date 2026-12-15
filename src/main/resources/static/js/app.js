@@ -263,68 +263,175 @@ ROUTES.home = () => {
     <div class="step"><b>3</b><div><h3>${t('s3')}</h3><p class="muted small">${t('s3p')}</p></div></div>
   </section>`;
   const ta = $('#complaint');
-  if (S.triage) ta.value = S.triage.text;
+  if (S.chat) ta.value = S.chat.text;
   $('#examples').onclick = (e) => { const c = e.target.closest('.chip'); if (c) { ta.value = c.textContent; ta.focus(); } };
   const go = () => {
     const text = ta.value.trim();
     if (!text) { toast(t('askEmpty'), 'err'); ta.focus(); return; }
-    busy($('#go'), async () => {
-      S.triage = await api('/triage', { body: { text } });
-      location.hash = '#/triage';
-    });
+    S.chat = { text, answers: {} };
+    location.hash = '#/triage';
   };
   $('#go').onclick = go;
   ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(); } });
 };
 
-/* ================= результат подбора ================= */
+/* ================= чат подбора врача ================= */
 ROUTES.triage = async () => {
-  if (!S.triage) { location.hash = '#/'; return; }
-  // при смене языка переспрашиваем, чтобы тексты пришли на нужном языке
-  if ((S.triage._lang || 'ru') !== S.lang) { S.triage = await api('/triage', { body: { text: S.triage.text } }); }
-  S.triage._lang = S.lang;
-  const r = S.triage;
+  if (!S.chat) { location.hash = '#/'; return; }
+  view().innerHTML = `
+  <div class="page-head"><div><a href="#/" class="small">← ${t('newComplaint')}</a><h1 style="margin-top:6px">${t('chatTitle')}</h1><p>${t('chatLead')}</p></div></div>
+  <div class="chat-layout">
+    <div class="card chat" id="chat"><div id="chat-log"></div></div>
+    <div id="chat-result"></div>
+  </div>
+  <div id="tr-clinics-wrap"></div>`;
+  if (S.chat.offline) { await chatStep(); return; }
+  if (!S.chat.messages) S.chat.messages = [{ role: 'user', text: S.chat.text }];
+  await agentStep();
+};
+
+/* AI-агент: языковая модель ведёт разговор; без неё — готовые вопросы встроенной модели */
+async function agentStep() {
+  const log = $('#chat-log');
+  if (!log) return;
+  if (!S.chat.agent) renderAgent(null);
+  const typing = document.createElement('div');
+  typing.className = 'msg bot typing';
+  typing.innerHTML = '<span></span><span></span><span></span>';
+  log.append(typing);
+  typing.scrollIntoView({ block: 'nearest' });
+  let d;
+  try { d = await api('/agent', { body: { messages: S.chat.messages } }); }
+  catch (e) { typing.remove(); toast(e.message, 'err'); return; }
+  if (d.mode === 'offline') { S.chat.offline = true; typing.remove(); return chatStep(); }
+  S.chat.agent = d;
+  S.chat.messages.push({ role: 'assistant', text: d.reply });
+  renderAgent(d);
+}
+
+function renderAgent(d) {
+  const log = $('#chat-log');
+  const msgs = S.chat.messages || [{ role: 'user', text: S.chat.text }];
+  let html = msgs.map((m) => `<div class="msg ${m.role === 'user' ? 'user' : 'bot'}">${esc(m.text)}</div>`).join('');
+  if (d && !d.done) {
+    html += `<div class="answers" id="answers">${d.options.map((o) => `<button type="button" class="ans" data-text="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+      <form class="agent-form" id="agent-form"><input id="agent-in" maxlength="500" autocomplete="off" placeholder="${t('chatType')}" aria-label="${t('chatType')}"><button class="btn primary sm" type="submit">${t('chatSend')}</button></form>`;
+  }
+  if (d) html += `<div class="chat-tools"><button class="btn ghost sm" type="button" id="chat-restart">↺ ${t('chatRestart')}</button><span class="ai-badge">${t(d.provider === 'ollama' ? 'aiLocal' : 'aiCloud')}</span></div>`;
+  log.innerHTML = html;
+  if (!d) { $('#chat-result').innerHTML = `<div class="card muted-card">${empty('💬', t('chatWait'))}</div>`; return; }
+  const send = (text) => {
+    text = text.trim(); if (!text) return;
+    S.chat.messages.push({ role: 'user', text });
+    $$('#answers .ans, #agent-form button').forEach((x) => { x.disabled = true; });
+    renderAgent({ ...d, options: [], done: false, pending: true });
+    $('#answers')?.remove(); $('#agent-form')?.remove();
+    agentStep();
+  };
+  $('#answers')?.addEventListener('click', (e) => { const b = e.target.closest('.ans'); if (b) send(b.dataset.text); });
+  const form = $('#agent-form');
+  if (form) form.onsubmit = (e) => { e.preventDefault(); send($('#agent-in').value); };
+  $('#chat-restart').onclick = () => { location.hash = '#/'; };
+  if (d.pending) return;
+  log.lastElementChild?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (d.done) renderOutcome(d.result);
+  else { $('#chat-result').innerHTML = `<div class="card muted-card">${empty('💬', t('chatWait'))}</div>`; $('#tr-clinics-wrap').innerHTML = ''; }
+}
+
+async function chatStep() {
+  const log = $('#chat-log');
+  if (!log) return;
+  const typing = document.createElement('div');
+  typing.className = 'msg bot typing';
+  typing.innerHTML = '<span></span><span></span><span></span>';
+  log.append(typing);
+  let d;
+  try { d = await api('/chat', { body: { text: S.chat.text, answers: S.chat.answers } }); }
+  catch (e) { typing.remove(); toast(e.message, 'err'); return; }
+  S.chat.last = d;
+  renderChat(d);
+}
+
+function renderChat(d) {
+  const log = $('#chat-log');
+  const detected = d.facts.filter((f) => f.fromText);
+  const asked = d.facts.filter((f) => !f.fromText);
+  let html = `<div class="msg user">${esc(S.chat.text)}</div>`;
+  html += `<div class="msg bot">${t('chatHello')}${detected.length ? `<div class="detected">${t('chatUnderstood')} ${detected.map((f) => `<span class="tag">${esc(f.answer)}</span>`).join(' ')}</div>` : ''}</div>`;
+  asked.forEach((f) => { html += `<div class="msg bot">${esc(f.question)}</div><div class="msg user">${esc(f.answer)}</div>`; });
+  if (d.status === 'question') {
+    const q = d.question;
+    html += `<div class="msg bot"><div class="q-step">${t('chatStep', { a: d.asked + 1, b: d.total })}</div>${esc(q.text)}</div>
+      <div class="answers" id="answers">${q.options.map((o) => `<button type="button" class="ans" data-q="${esc(q.id)}" data-o="${esc(o.id)}">${esc(o.label)}</button>`).join('')}</div>`;
+  } else {
+    html += `<div class="msg bot">${d.result.emergency ? t('chatEmergency') : t('chatDone')}</div>`;
+  }
+  html += `<div class="chat-tools"><button class="btn ghost sm" type="button" id="chat-restart">↺ ${t('chatRestart')}</button>${asked.length && d.status === 'question' ? `<button class="btn ghost sm" type="button" id="chat-back">← ${t('chatBack')}</button>` : ''}</div>`;
+  log.innerHTML = html;
+  $('#answers')?.addEventListener('click', (e) => {
+    const b = e.target.closest('.ans'); if (!b) return;
+    S.chat.answers[b.dataset.q] = b.dataset.o;
+    $$('#answers .ans').forEach((x) => { x.disabled = true; x.classList.toggle('on', x === b); });
+    chatStep();
+  });
+  $('#chat-restart').onclick = () => { location.hash = '#/'; };
+  const back = $('#chat-back');
+  if (back) back.onclick = () => {
+    const keys = Object.keys(S.chat.answers);
+    delete S.chat.answers[keys[keys.length - 1]];
+    chatStep();
+  };
+  if (window.innerWidth < 1020 || d.status === 'question') log.lastElementChild?.previousElementSibling?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (d.status === 'result') renderOutcome(d.result);
+  else { $('#chat-result').innerHTML = `<div class="card muted-card">${empty('💬', t('chatWait'))}</div>`; $('#tr-clinics-wrap').innerHTML = ''; }
+}
+
+function renderOutcome(r) {
   const sp = r.specialty;
   const urgCls = { EMERGENCY: 'emergency-l', TODAY: 'urgent', SOON: 'soon', ROUTINE: 'routine' }[r.urgency] || 'routine';
-  view().innerHTML = `
-  <div class="page-head"><div><a href="#/" class="small">← ${t('newComplaint')}</a><h1 style="margin-top:6px">${t('trTitle')}</h1><p>«${esc(r.text)}»</p></div></div>
-  ${r.emergency ? `<div class="emergency"><div><h2>${esc(r.urgencyLabel)}</h2><div>${esc(r.urgencyAdvice)}</div></div><a class="btn big" href="tel:103">📞 103</a></div>` : ''}
-  <div class="grid g2">
+  (S.drugsCache = S.drugsCache || {});
+  r.conditions.forEach((c) => c.meds.forEach((m) => { if (m.drugId && !S.drugsCache[m.drugId]) S.drugsCache[m.drugId] = { drug: { id: m.drugId, name: m.name, minPrice: m.minPrice, image: m.image } }; }));
+  const cond = (c, i) => `
+    <article class="card cond ${i ? '' : 'main'}" data-id="cond-${esc(c.id)}">
+      <div class="spread" style="align-items:flex-start"><div><span class="tag ${i ? '' : 'info'}">${i ? t('condPossible') : t('condLikely')}</span><h2 style="margin:8px 0 4px">${esc(c.name)}</h2></div>
+        ${r.conditions.length > 1 ? `<span class="lik">${c.likelihood}%</span>` : ''}</div>
+      <p>${esc(c.about)}</p>
+      ${c.serious ? `<div class="note warn"><b>${t('condSerious')}</b> ${esc(c.serious)}</div>` : ''}
+      <details ${i ? '' : 'open'}>
+        <summary>${t('condMore')}</summary>
+        <h4>${t('condHome')}</h4><p>${esc(c.home)}</p>
+        <h4>${t('condTreat')}</h4><p>${esc(c.treat)}</p>
+        ${c.meds.length ? `<h4>${t('condMeds')}</h4><div class="meds">${c.meds.map((m) => `<div class="med" data-id="${esc(m.drugId || '')}"><div><b>${esc(m.name)}</b>${m.minPrice != null ? ` <span class="muted small">${priceFrom(m.minPrice)}</span>` : ''}<div class="small muted">${esc(m.note)}</div></div>
+          ${m.drugId ? `<div class="foot">${cartControl({ id: m.drugId })}</div>` : ''}</div>`).join('')}</div><p class="muted small">${t('condMedsNote')}</p>` : ''}
+        <h4>${t('condDoctor')}</h4><p>${esc(c.doctor)}</p>
+      </details>
+    </article>`;
+  $('#chat-result').innerHTML = `
+    ${r.emergency ? `<div class="emergency"><div><h2>${esc(r.urgencyLabel)}</h2>${r.flags.map((f) => `<div>${esc(f)}</div>`).join('')}</div><a class="btn big" href="tel:103">📞 103</a></div>` : ''}
     <div class="card">
       <div class="spec-hero">
         <div class="spec-ico">${SPEC_ICON[sp.id] || '🩺'}</div>
-        <div style="flex:1">
-          <div class="muted small" style="font-weight:700">${t('trWho')}</div>
-          <h2 style="margin:2px 0 4px">${esc(specName(sp))}</h2>
-          <div class="muted">${esc(specAbout(sp))}</div>
-          <div class="conf"><div class="progress"><i style="width:${Math.round(r.confidence * 100)}%"></i></div>${t('confidence')} ${Math.round(r.confidence * 100)}%</div>
-        </div>
+        <div style="flex:1"><div class="muted small" style="font-weight:700">${t('trWho')}</div><h2 style="margin:2px 0 4px">${esc(specName(sp))}</h2><div class="muted">${esc(specAbout(sp))}</div></div>
       </div>
-      ${r.child ? `<div class="note info" style="margin-top:14px">${t('trChild')}</div>` : ''}
-      ${r.needsClarification ? `<div class="note warn" style="margin-top:14px">${t('trUnsure')}</div>` : ''}
-      ${r.generalComplaint ? `<div class="note" style="margin-top:14px">${t('trGeneral')}</div>` : ''}
       <div class="urg ${urgCls}"><b>${esc(r.urgencyLabel)}.</b> ${esc(r.urgencyAdvice)}</div>
-      ${r.redFlags.length ? `<div class="note danger" style="margin-top:12px"><b>${t('redFlags')}</b><ul style="margin:6px 0 0;padding-left:18px">${r.redFlags.map((f) => `<li>${esc(f.message)}</li>`).join('')}</ul></div>` : ''}
-      <div class="row" style="margin-top:16px">
-        <a class="btn primary" href="#/clinics?specialty=${sp.id}">${t('findClinics')}</a>
-        <a class="btn" href="#/">${t('changeText')}</a>
-      </div>
+      <div class="row" style="margin-top:14px"><a class="btn primary" href="#/clinics?specialty=${sp.id}">${t('findClinics')}</a></div>
     </div>
-    <div class="card">
-      <h3>${t('trWhy')}</h3>
-      ${r.why && r.why.length ? `<ul class="why" style="padding-left:18px;margin:0 0 14px">${r.why.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : `<p class="muted">${t('trWhyNone')}</p>`}
-      <h3>${t('trAlso')}</h3>
-      <div class="alts">${r.top3.slice(1).map((c) => `<a class="alt" href="#/clinics?specialty=${c.specialty.id}">${SPEC_ICON[c.specialty.id] || ''} ${esc(specName(c.specialty))}<small>${Math.round(c.probability * 100)}%</small></a>`).join('')}</div>
-      <p class="muted small" style="margin-top:14px">${t('trModel', { v: esc(r.modelVersion) })}</p>
-    </div>
-  </div>
-  <div class="spread" style="margin:26px 0 12px"><h2 style="margin:0">${t('trClinics', { s: esc(specName(sp)) })}</h2><a href="#/clinics?specialty=${sp.id}">${t('allClinics')} →</a></div>
-  <div id="tr-clinics">${loading()}</div>`;
+    ${r.conditions.map(cond).join('')}
+    ${!r.conditions.length && !r.emergency ? `<div class="card"><p>${t('condNone')}</p></div>` : ''}
+    <p class="muted small" style="margin-top:12px">${t('condDisc', { v: esc(r.modelVersion) })}</p>`;
+  $('#chat-result').onclick = (e) => handleCartClick(e);
+  loadTriageClinics(sp);
+}
+
+async function loadTriageClinics(sp) {
+  const wrap = $('#tr-clinics-wrap');
+  wrap.innerHTML = `<div class="spread" style="margin:26px 0 12px"><h2 style="margin:0">${t('trClinics', { s: esc(specName(sp)) })}</h2><a href="#/clinics?specialty=${sp.id}">${t('allClinics')} →</a></div><div id="tr-clinics">${loading()}</div>`;
   const f = S.clinicFilters;
   const list = await api('/clinics?' + qs({ specialty: sp.id, region: f.region, city: f.city, lat: S.geo?.lat, lon: S.geo?.lon }));
+  if (!$('#tr-clinics')) return;
   $('#tr-clinics').innerHTML = list.length ? `<div class="grid g3">${list.slice(0, 3).map(clinicCard).join('')}</div>` : empty('🏥', t('noClinics'));
   bindClinicCards($('#tr-clinics'), sp.id);
-};
+}
 
 /* ================= клиники ================= */
 function clinicCard(c) {
@@ -475,7 +582,7 @@ async function openClinic(id, specialty) {
       <select id="b-spec">${services.map((s) => `<option value="${s.specialty}" ${s.specialty === chosen ? 'selected' : ''}>${esc(specName(s.specialty))} · ${s.price === 0 ? t('free') : money(s.price)}</option>`).join('')}</select>
       <div id="b-slots" style="margin-top:12px">${loading()}</div>
       <div class="field" style="margin-top:12px"><label class="f" for="b-phone">${t('phone')}</label><input id="b-phone" type="tel" value="${esc(S.user.phone || '')}" placeholder="+996 ..."></div>
-      <div class="field"><label class="f" for="b-comment">${t('comment')}</label><input id="b-comment" type="text" maxlength="300" value="${esc(S.triage ? S.triage.text : '')}"></div>
+      <div class="field"><label class="f" for="b-comment">${t('comment')}</label><input id="b-comment" type="text" maxlength="300" value="${esc(S.chat ? S.chat.text : '')}"></div>
       <button class="btn primary block" id="b-go" type="button" disabled>${t('chooseTime')}</button>`;
     $('#b-spec').onchange = (e) => { chosen = e.target.value; slot = null; draw(); };
     const ds = await api('/clinics/' + id + '/slots?specialty=' + chosen, { lang: false });

@@ -1,8 +1,10 @@
 package kg.mednav.web;
 
+import kg.mednav.ai.ChatService;
 import kg.mednav.ai.LabAnalyzer;
 import kg.mednav.ai.ReviewSummarizer;
 import kg.mednav.ai.TriageService;
+import kg.mednav.ai.llm.AgentService;
 import kg.mednav.data.ClinicService;
 import kg.mednav.data.DataStore;
 import kg.mednav.data.DrugService;
@@ -23,9 +25,14 @@ public class PublicController {
     private final ClinicService clinics;
     private final DrugService drugs;
     private final PharmacyService pharmacies;
+    private final ChatService chat;
+    private final AgentService agent;
 
     public PublicController(DataStore data, TriageService triage, LabAnalyzer labs, ClinicService clinics,
-                            DrugService drugs, PharmacyService pharmacies) {
+                            DrugService drugs, PharmacyService pharmacies, ChatService chat,
+                            AgentService agent) {
+        this.chat = chat;
+        this.agent = agent;
         this.data = data;
         this.triage = triage;
         this.labs = labs;
@@ -51,6 +58,34 @@ public class PublicController {
             throw new IllegalArgumentException(kg(lang) ? "Эмне тынчсыздандырып жатканын жазыңыз" : "Опишите, что беспокоит");
         if (req.text().length() > 1000) throw new IllegalArgumentException("Слишком длинный текст");
         return triage.triage(req.text().strip(), kg(lang));
+    }
+
+    public record ChatRequest(String text, Map<String, String> answers) {}
+
+    /** Диалог: жалоба и ответы на уже заданные вопросы → следующий вопрос или итог. */
+    @PostMapping("/chat")
+    public ChatService.Step chat(@RequestBody ChatRequest req, @RequestParam(required = false) String lang) {
+        if (req.text() == null || req.text().isBlank())
+            throw new IllegalArgumentException(kg(lang) ? "Эмне тынчсыздандырып жатканын жазыңыз" : "Опишите, что беспокоит");
+        if (req.text().length() > 1000) throw new IllegalArgumentException("Слишком длинный текст");
+        return chat.step(req.text().strip(), req.answers(), kg(lang));
+    }
+
+    public record AgentRequest(List<AgentService.Turn> messages) {}
+
+    /** AI-агент: весь диалог приходит от браузера, в ответ — следующая реплика или итог. */
+    @PostMapping("/agent")
+    public AgentService.Reply agent(@RequestBody AgentRequest req, @RequestParam(required = false) String lang) {
+        if (req.messages() == null || req.messages().isEmpty() || req.messages().stream().noneMatch(m -> "user".equals(m.role())))
+            throw new IllegalArgumentException(kg(lang) ? "Эмне тынчсыздандырып жатканын жазыңыз" : "Опишите, что беспокоит");
+        if (req.messages().size() > 24 || req.messages().stream().anyMatch(m -> m.text() == null || m.text().length() > 2000))
+            throw new IllegalArgumentException("Слишком длинный диалог");
+        return agent.step(req.messages(), kg(lang));
+    }
+
+    @GetMapping("/agent/status")
+    public Map<String, Object> agentStatus() {
+        return agent.status();
     }
 
     @PostMapping("/labs/parse")

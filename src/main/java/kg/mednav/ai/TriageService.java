@@ -130,6 +130,11 @@ public class TriageService {
     }
 
     public Result triage(String text, boolean kg) {
+        return triage(text, kg, true);
+    }
+
+    /** log=false: промежуточные шаги чата не попадают в журнал направлений для врачей. */
+    public Result triage(String text, boolean kg, boolean log) {
         NaiveBayesClassifier model = models.current();
         List<RedFlagRules.Flag> flags = RedFlagRules.check(text, kg);
         Urgency urgency = Urgency.of(text, flags);
@@ -145,7 +150,7 @@ public class TriageService {
         // показываем отдельно в их настоящем порядке, чтобы человек мог выбрать сам.
         Specialty best = general ? data.specialty("therapist") : top.get(0).specialty();
         List<String> why = general ? List.of() : model.explain(text, top.get(0).specialty().id(), 3);
-        String id = models.logReferral(text, best.id(), conf);
+        String id = log ? models.logReferral(text, best.id(), conf) : null;
         return new Result(id, text, best, conf, top, urgency.name(), urgency.label(kg), urgency.advice(kg), flags,
                 urgency == Urgency.EMERGENCY, ctx.child(), unsure && flags.isEmpty(), general, ctx.sex(), ctx.age(),
                 why, models.currentVersion());

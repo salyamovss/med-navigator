@@ -12,7 +12,12 @@ public class NaiveBayesClassifier {
     private static final double ALPHA = 0.3;
     private static final double TEMPERATURE = 2.5;
     private static final Set<String> STOP = Set.of("болит", "боль", "ооруйт", "жатат", "уже", "каждый", "день",
-            "меня", "мени", "очень", "сильно", "давно", "дня", "дней", "неделю", "месяц", "часто", "все", "время", "хочу", "третий", "лет", "год", "мне", "мужчина", "женщина", "куда", "идти", "делать");
+            "меня", "мени", "очень", "сильно", "давно", "дня", "дней", "неделю", "месяц", "часто", "все", "время", "хочу", "третий", "лет", "год", "мне", "мужчина", "женщина", "куда", "идти", "делать",
+            "после", "потом", "перед", "когда", "тогда", "почему", "понятно", "непонятно", "было", "была", "были", "будет",
+            "этот", "этого", "того", "тоже", "также", "только", "просто", "немного", "чуть", "сейчас", "сегодня", "вчера",
+            "утром", "вечером", "ночью", "себя", "свой", "своей", "который", "которая", "какой", "какая", "можно", "нужно",
+            "надо", "есть", "нету", "стало", "стал", "стала", "начал", "начала", "началось", "иногда", "постоянно", "легко",
+            "кажется", "наверное", "может", "менен", "жана", "бирок", "кийин", "дагы", "азыр", "бүгүн", "кечээ");
 
     private final Map<String, Map<String, Integer>> counts = new HashMap<>();
     private final Map<String, Integer> totals = new HashMap<>();
@@ -72,7 +77,8 @@ public class NaiveBayesClassifier {
         if (!counts.containsKey(label)) return List.of();
         Map<String, Double> score = new LinkedHashMap<>();
         for (String w : TextFeatures.words(text)) {
-            if (STOP.contains(w) || w.chars().allMatch(Character::isDigit)) continue;
+            // Короткие служебные слова («не», «из», «за») ничего не объясняют человеку.
+            if (w.length() < 4 || STOP.contains(w) || w.chars().allMatch(Character::isDigit)) continue;
             double own = 0, others = 0;
             List<String> feats = TextFeatures.features(w);
             for (String f : feats) {

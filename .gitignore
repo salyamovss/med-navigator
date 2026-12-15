@@ -6,3 +6,5 @@ target/
 .DS_Store
 e2e/screens/
 e2e/node_modules/
+local.properties
+.env
