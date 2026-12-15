@@ -61,6 +61,21 @@ class ChatFlowTest {
     }
 
     @Test
+    void ownWordsAnswerAndSecondComplaint() throws Exception {
+        Map<String, String> answers = new LinkedHashMap<>(Map.of("back_trigger", "_free:поднимал тяжёлый шкаф вчера"));
+        JsonNode d = post("/api/chat", Map.of("text", "болит спина и голова", "answers", answers));
+        assertThat(d.path("facts").toString()).contains("шкаф");
+        answers.putAll(Map.of("back_leg", "no", "back_red", "none", "duration", "today"));
+        JsonNode r = post("/api/chat", Map.of("text", "болит спина и голова", "answers", answers)).path("result");
+        assertThat(r.path("alsoMentioned").path(0).path("id").asText()).isEqualTo("head");
+        JsonNode head = post("/api/chat", Map.of("text", "болит спина и голова", "answers", Map.of("_group", "head")));
+        assertThat(head.path("question").path("id").asText()).startsWith("head");
+        // свой ответ с опасным признаком сразу ведёт к 103
+        JsonNode e = post("/api/chat", Map.of("text", "болит спина", "answers", Map.of("back_trigger", "_free:онемела промежность и не могу помочиться")));
+        assertThat(e.path("status").asText()).isEqualTo("result");
+    }
+
+    @Test
     void dangerousComplaintGoesStraightTo103() throws Exception {
         JsonNode d = post("/api/chat", Map.of("text", "давит в груди, отдаёт в левую руку, холодный пот", "answers", Map.of()));
         assertThat(d.path("status").asText()).isEqualTo("result");

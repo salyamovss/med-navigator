@@ -47,12 +47,22 @@ public class LlmClient {
                      @Value("${mednav.llm.ollama-model:qwen2.5:7b}") String ollamaModel,
                      @Value("${mednav.llm.ollama-enabled:true}") boolean ollamaEnabled) {
         this.mapper = mapper;
-        this.geminiKey = geminiKey == null ? "" : geminiKey.strip();
+        this.geminiKey = geminiKey == null ? "" : geminiKey.strip().replaceAll("^[\"']|[\"']$", "");
         this.geminiModel = geminiModel;
         this.geminiUrl = geminiUrl.replaceAll("/+$", "");
         this.ollamaUrl = ollamaUrl.replaceAll("/+$", "");
         this.ollamaModel = ollamaModel;
         this.ollamaEnabled = ollamaEnabled;
+        log.info(this.geminiKey.isEmpty()
+                ? "Gemini: ключ не задан (local.properties → mednav.llm.gemini-key или GEMINI_API_KEY). Чат будет на Ollama или встроенной модели."
+                : "Gemini: ключ найден, модель " + geminiModel);
+    }
+
+    private volatile String lastError;
+
+    /** Почему последний запрос к модели не удался (для подсказки в интерфейсе). */
+    public String lastError() {
+        return lastError;
     }
 
     public boolean geminiConfigured() {
@@ -71,8 +81,11 @@ public class LlmClient {
     public Optional<Answer> complete(String system, List<Message> dialog) {
         if (geminiConfigured()) {
             try {
-                return Optional.of(new Answer("gemini", gemini(system, dialog)));
+                Answer a = new Answer("gemini", gemini(system, dialog));
+                lastError = null;
+                return Optional.of(a);
             } catch (Exception e) {
+                lastError = "Gemini: " + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
                 log.warn("Gemini недоступен: {}", e.getMessage());
             }
         }
@@ -102,7 +115,12 @@ public class LlmClient {
                 .header("x-goog-api-key", geminiKey)
                 .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(body))).build();
         HttpResponse<String> res = http.send(req, HttpResponse.BodyHandlers.ofString());
-        if (res.statusCode() != 200) throw new IllegalStateException("HTTP " + res.statusCode() + " " + shorten(res.body()));
+        if (res.statusCode() != 200) {
+            String msg;
+            try { msg = mapper.readTree(res.body()).path("error").path("message").asText(shorten(res.body())); }
+            catch (Exception e) { msg = shorten(res.body()); }
+            throw new IllegalStateException("HTTP " + res.statusCode() + " " + msg);
+        }
         JsonNode parts = mapper.readTree(res.body()).path("candidates").path(0).path("content").path("parts");
         StringBuilder sb = new StringBuilder();
         for (JsonNode p : parts) if (!p.path("thought").asBoolean(false)) sb.append(p.path("text").asText(""));

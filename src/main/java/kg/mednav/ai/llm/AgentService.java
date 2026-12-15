@@ -31,7 +31,11 @@ public class AgentService {
     public record Turn(String role, String text) {}
 
     public record Reply(String mode, String provider, String reply, List<String> options, boolean done,
-                        ChatService.Outcome result) {}
+                        ChatService.Outcome result, String problem) {
+        Reply(String mode, String provider, String reply, List<String> options, boolean done, ChatService.Outcome result) {
+            this(mode, provider, reply, options, done, result, null);
+        }
+    }
 
     private final LlmClient llm;
     private final TriageService triage;
@@ -53,6 +57,7 @@ public class AgentService {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("gemini", llm.geminiConfigured() ? llm.geminiModel() : null);
         m.put("ollama", llm.ollamaModel());
+        m.put("lastError", llm.lastError());
         return m;
     }
 
@@ -66,7 +71,7 @@ public class AgentService {
 
         List<LlmClient.Message> dialog = turns.stream().map(t -> new LlmClient.Message(t.role(), t.text())).toList();
         Optional<LlmClient.Answer> ans = llm.complete(systemPrompt(tr, kg, userTurns >= MAX_USER_TURNS || !flags.isEmpty()), dialog);
-        if (ans.isEmpty()) return new Reply("offline", null, null, List.of(), false, null);
+        if (ans.isEmpty()) return new Reply("offline", null, null, List.of(), false, null, llm.lastError());
 
         JsonNode j;
         try {
@@ -114,7 +119,7 @@ public class AgentService {
         Urgency u = Urgency.valueOf(urgency);
         String id = models.logReferral(userText, spec.id(), tr.confidence());
         return new ChatService.Outcome(spec, urgency, u.label(kg), u.advice(kg), urgency.equals("EMERGENCY"), allFlags, views,
-                tr.top3(), id, version);
+                tr.top3(), id, version, List.of());
     }
 
     String systemPrompt(TriageService.Result tr, boolean kg, boolean finish) {

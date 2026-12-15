@@ -303,7 +303,7 @@ async function agentStep() {
   let d;
   try { d = await api('/agent', { body: { messages: S.chat.messages } }); }
   catch (e) { typing.remove(); toast(e.message, 'err'); return; }
-  if (d.mode === 'offline') { S.chat.offline = true; typing.remove(); return chatStep(); }
+  if (d.mode === 'offline') { S.chat.offline = true; S.chat.problem = d.problem; typing.remove(); return chatStep(); }
   S.chat.agent = d;
   S.chat.messages.push({ role: 'assistant', text: d.reply });
   renderAgent(d);
@@ -362,11 +362,12 @@ function renderChat(d) {
   if (d.status === 'question') {
     const q = d.question;
     html += `<div class="msg bot"><div class="q-step">${t('chatStep', { a: d.asked + 1, b: d.total })}</div>${esc(q.text)}</div>
-      <div class="answers" id="answers">${q.options.map((o) => `<button type="button" class="ans" data-q="${esc(q.id)}" data-o="${esc(o.id)}">${esc(o.label)}</button>`).join('')}</div>`;
+      <div class="answers" id="answers">${q.options.map((o) => `<button type="button" class="ans" data-q="${esc(q.id)}" data-o="${esc(o.id)}">${esc(o.label)}</button>`).join('')}</div>
+      <form class="agent-form" id="chat-free"><input id="chat-free-in" maxlength="300" autocomplete="off" placeholder="${t('chatType')}" aria-label="${t('chatType')}"><button class="btn primary sm" type="submit">${t('chatSend')}</button></form>`;
   } else {
     html += `<div class="msg bot">${d.result.emergency ? t('chatEmergency') : t('chatDone')}</div>`;
   }
-  html += `<div class="chat-tools"><button class="btn ghost sm" type="button" id="chat-restart">↺ ${t('chatRestart')}</button>${asked.length && d.status === 'question' ? `<button class="btn ghost sm" type="button" id="chat-back">← ${t('chatBack')}</button>` : ''}</div>`;
+  html += `<div class="chat-tools"><button class="btn ghost sm" type="button" id="chat-restart">↺ ${t('chatRestart')}</button>${asked.length && d.status === 'question' ? `<button class="btn ghost sm" type="button" id="chat-back">← ${t('chatBack')}</button>` : ''}<span class="ai-badge">${t('aiBuiltin')}</span></div>${S.chat.problem ? `<div class="note warn small">${t('aiProblem')} ${esc(S.chat.problem)}</div>` : ''}`;
   log.innerHTML = html;
   $('#answers')?.addEventListener('click', (e) => {
     const b = e.target.closest('.ans'); if (!b) return;
@@ -374,6 +375,14 @@ function renderChat(d) {
     $$('#answers .ans').forEach((x) => { x.disabled = true; x.classList.toggle('on', x === b); });
     chatStep();
   });
+  const free = $('#chat-free');
+  if (free) free.onsubmit = (e) => {
+    e.preventDefault();
+    const v = $('#chat-free-in').value.trim(); if (!v) return;
+    S.chat.answers[d.question.id] = '_free:' + v;
+    $$('#answers .ans, #chat-free button').forEach((x) => { x.disabled = true; });
+    chatStep();
+  };
   $('#chat-restart').onclick = () => { location.hash = '#/'; };
   const back = $('#chat-back');
   if (back) back.onclick = () => {
@@ -418,8 +427,13 @@ function renderOutcome(r) {
     </div>
     ${r.conditions.map(cond).join('')}
     ${!r.conditions.length && !r.emergency ? `<div class="card"><p>${t('condNone')}</p></div>` : ''}
+    ${r.alsoMentioned?.length ? `<div class="card also"><b>${t('chatAlso')}</b><div class="row" style="margin-top:10px">${r.alsoMentioned.map((g) => `<button class="btn sm" type="button" data-also="${esc(g.id)}">${t('chatAlsoBtn', { s: esc(g.label) })}</button>`).join('')}</div></div>` : ''}
     <p class="muted small" style="margin-top:12px">${t('condDisc', { v: esc(r.modelVersion) })}</p>`;
-  $('#chat-result').onclick = (e) => handleCartClick(e);
+  $('#chat-result').onclick = (e) => {
+    const a = e.target.closest('[data-also]');
+    if (a) { S.chat = { text: S.chat.text, answers: { _group: a.dataset.also }, offline: true, problem: S.chat.problem }; route(); window.scrollTo(0, 0); return; }
+    handleCartClick(e);
+  };
   loadTriageClinics(sp);
 }
 
@@ -613,11 +627,13 @@ ROUTES.labs = async () => {
   view().innerHTML = `
   <div class="page-head"><div><h1>${t('labsTitle')}</h1><p>${t('labsLead')}</p></div></div>
   <div class="grid g2">
-    <div class="card">
+    <div class="card" id="lab-card">
       <div class="row" style="margin-bottom:12px">
-        <label class="btn primary"><input type="file" accept="image/*" id="lab-photo" hidden>📷 ${t('labsPhoto')}</label>
-        <button class="btn" id="ocr-demo" type="button">${t('labsDemo')}</button>
+        <label class="btn primary"><input type="file" accept="image/*,application/pdf,.pdf,.txt,text/plain" id="lab-file" hidden>📎 ${t('labsUpload')}</label>
+        <label class="btn"><input type="file" accept="image/*" capture="environment" id="lab-photo" hidden>📷 ${t('labsPhoto')}</label>
+        <button class="btn ghost" id="ocr-demo" type="button">${t('labsDemo')}</button>
       </div>
+      <p class="small muted" style="margin:-4px 0 8px">${t('labsUploadHint')}</p>
       <div class="ocr-box" id="ocr" hidden><div class="progress"><i id="ocr-bar" style="width:0"></i></div><span class="small muted" id="ocr-text"></span></div>
       <img id="ocr-prev" alt="" hidden style="max-height:180px;border-radius:12px;margin:10px 0;border:1px solid var(--line)">
       <label class="f" for="lab-text" style="margin-top:10px">${t('labsText')}</label>
@@ -649,7 +665,53 @@ ROUTES.labs = async () => {
       setP(1, t('ocrDone'));
     } catch (e) { setP(0, t('ocrFail')); }
   };
-  $('#lab-photo').onchange = (e) => { const f = e.target.files[0]; if (!f) return; $('#ocr-prev').src = URL.createObjectURL(f); $('#ocr-prev').hidden = false; ocr(f); };
+  // PDF из лаборатории: сначала берём текст из файла, если его нет (скан) — распознаём страницы как фото
+  const fromPdf = async (f) => {
+    $('#ocr').hidden = false;
+    $('#ocr-bar').style.width = '5%'; $('#ocr-text').textContent = t('ocrLoad');
+    try {
+      const pdfjs = await import('/vendor/pdfjs/pdf.min.js');
+      pdfjs.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.js';
+      const doc = await pdfjs.getDocument({ data: await f.arrayBuffer() }).promise;
+      const pages = Math.min(doc.numPages, 5);
+      let text = '';
+      for (let i = 1; i <= pages; i++) {
+        const page = await doc.getPage(i);
+        const c = await page.getTextContent();
+        // собираем строки по координате y, чтобы «Гемоглобин … 105 … г/л» осталось в одной строке
+        const rows = new Map();
+        c.items.forEach((it) => { const y = Math.round(it.transform[5]); rows.set(y, (rows.get(y) || '') + ' ' + it.str); });
+        text += [...rows.entries()].sort((a, b) => b[0] - a[0]).map((r) => r[1].trim()).filter(Boolean).join('\n') + '\n';
+      }
+      if (text.replace(/\s/g, '').length > 30) {
+        $('#lab-text').value = text.trim();
+        $('#ocr-bar').style.width = '100%'; $('#ocr-text').textContent = t('ocrDone');
+        return;
+      }
+      const page = await doc.getPage(1);
+      const vp = page.getViewport({ scale: 2.5 });
+      const canvas = document.createElement('canvas');
+      canvas.width = vp.width; canvas.height = vp.height;
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+      $('#ocr-prev').src = canvas.toDataURL('image/png'); $('#ocr-prev').hidden = false;
+      await ocr(canvas);
+    } catch (e) { $('#ocr-bar').style.width = '0'; $('#ocr-text').textContent = t('ocrFail'); }
+  };
+  const loadFile = async (f) => {
+    if (!f) return;
+    $('#ocr-prev').hidden = true;
+    if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) return fromPdf(f);
+    if (f.type.startsWith('text/') || /\.txt$/i.test(f.name)) { $('#lab-text').value = (await f.text()).trim(); return; }
+    if (!f.type.startsWith('image/')) { toast(t('labsBadFile'), 'err'); return; }
+    $('#ocr-prev').src = URL.createObjectURL(f); $('#ocr-prev').hidden = false;
+    ocr(f);
+  };
+  $('#lab-file').onchange = (e) => loadFile(e.target.files[0]);
+  $('#lab-photo').onchange = (e) => loadFile(e.target.files[0]);
+  const card = $('#lab-card');
+  card.ondragover = (e) => { e.preventDefault(); card.classList.add('drop'); };
+  card.ondragleave = () => card.classList.remove('drop');
+  card.ondrop = (e) => { e.preventDefault(); card.classList.remove('drop'); loadFile(e.dataTransfer.files[0]); };
   $('#ocr-demo').onclick = () => { $('#ocr-prev').src = 'samples/blank-demo.png'; $('#ocr-prev').hidden = false; ocr('/samples/blank-demo.png'); };
   $('#lab-go').onclick = (e) => {
     const text = $('#lab-text').value.trim();

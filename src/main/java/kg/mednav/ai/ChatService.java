@@ -53,7 +53,7 @@ public class ChatService {
 
     public record Outcome(Specialty specialty, String urgency, String urgencyLabel, String urgencyAdvice, boolean emergency,
                           List<String> flags, List<ConditionView> conditions, List<TriageService.Candidate> alternatives,
-                          String referralId, String modelVersion) {}
+                          String referralId, String modelVersion, List<OptionView> alsoMentioned) {}
 
     public record Step(String status, QuestionView question, int asked, int total, List<Fact> facts, Outcome result) {}
 
@@ -137,25 +137,49 @@ public class ChatService {
         return q.options().stream().filter(o -> o.id().equals(oid)).findFirst().orElse(null);
     }
 
-    public Step step(String text, Map<String, String> given, boolean kg) {
+    /** Свой ответ вместо готового варианта: значение ответа «_free:текст». */
+    private static final String FREE = "_free:";
+    /** Разобрать другую жалобу из того же сообщения: ответ «_group» = id группы вопросов. */
+    private static final String FORCE_GROUP = "_group";
+
+    private static final Map<String, String[]> GROUP_LABELS = Map.of(
+            "back", new String[]{"Боль в спине", "Бел оорусу"},
+            "head", new String[]{"Головная боль", "Баш оору"},
+            "chest", new String[]{"Грудь, сердце, давление", "Көкүрөк, жүрөк, кан басым"},
+            "belly", new String[]{"Боль в животе", "Ич оорусу"});
+
+    public Step step(String complaint, Map<String, String> given, boolean kg) {
+        Map<String, String> in = given == null ? Map.of() : given;
+        // Свои ответы человека дописываем к жалобе: по ним ищем признаки, ключевые слова и опасные симптомы.
+        Map<String, String> free = new LinkedHashMap<>();
+        in.forEach((k, v) -> { if (v != null && v.startsWith(FREE) && questions.containsKey(k) && v.length() > FREE.length())
+            free.put(k, v.substring(FREE.length()).strip()); });
+        String text = free.isEmpty() ? complaint : complaint + ". " + String.join(". ", free.values());
         String t = norm(text);
         TriageService.Result tr = triage.triage(text, kg, false);
-        Group g = pickGroup(t, tr);
+        TriageService.Result first = free.isEmpty() ? tr : triage.triage(complaint, kg, false);
+        Group g = groups.stream().filter(x -> x.id().equals(in.get(FORCE_GROUP))).findFirst()
+                .orElseGet(() -> pickGroup(norm(complaint), first));
         List<String> plan = g.questions().stream().filter(questions::containsKey).limit(MAX_QUESTIONS).toList();
 
         Map<String, String> answers = new LinkedHashMap<>();
         Set<String> fromText = new HashSet<>();
-        if (given != null) given.forEach((k, v) -> { if (option(k, v) != null) answers.put(k, v); });
+        in.forEach((k, v) -> { if (option(k, v) != null) answers.put(k, v); });
+        // свой ответ, в котором узнаётся один из вариантов, считаем этим вариантом
+        free.forEach((qid, ft) -> detect(questions.get(qid), norm(ft)).ifPresent(a -> answers.put(qid, a)));
         for (String qid : plan) {
-            if (answers.containsKey(qid)) continue;
+            if (answers.containsKey(qid) || free.containsKey(qid)) continue;
             detect(questions.get(qid), t).ifPresent(a -> { answers.put(qid, a); fromText.add(qid); });
         }
         List<Fact> facts = new ArrayList<>();
-        answers.forEach((qid, oid) -> {
+        for (String qid : plan) {
             Question q = questions.get(qid);
-            Option o = option(qid, oid);
-            facts.add(new Fact(kg ? q.textKg() : q.text(), kg ? o.labelKg() : o.label(), fromText.contains(qid)));
-        });
+            if (free.containsKey(qid)) facts.add(new Fact(kg ? q.textKg() : q.text(), free.get(qid), false));
+            else if (answers.containsKey(qid)) {
+                Option o = option(qid, answers.get(qid));
+                facts.add(new Fact(kg ? q.textKg() : q.text(), kg ? o.labelKg() : o.label(), fromText.contains(qid)));
+            }
+        }
 
         List<String> flags = new ArrayList<>();
         tr.redFlags().forEach(f -> flags.add(f.message()));
@@ -164,19 +188,24 @@ public class ChatService {
             if (o.flag() != null) flags.add(kg ? o.flagKg() : o.flag());
         });
 
-        int asked = (int) plan.stream().filter(answers::containsKey).count();
+        int asked = (int) plan.stream().filter(q -> answers.containsKey(q) || free.containsKey(q)).count();
         if (flags.isEmpty()) {
             for (String qid : plan) {
-                if (answers.containsKey(qid)) continue;
+                if (answers.containsKey(qid) || free.containsKey(qid)) continue;
                 Question q = questions.get(qid);
                 List<OptionView> opts = q.options().stream().map(o -> new OptionView(o.id(), kg ? o.labelKg() : o.label())).toList();
                 return new Step("question", new QuestionView(q.id(), kg ? q.textKg() : q.text(), opts), asked, plan.size(), facts, null);
             }
         }
-        return new Step("result", null, asked, plan.size(), facts, outcome(text, t, tr, answers, flags, kg));
+        // другие жалобы из того же сообщения («болит спина и голова») предлагаем разобрать отдельно
+        String c = norm(complaint);
+        List<OptionView> also = groups.stream().filter(x -> !x.id().equals(g.id()) && x.keywords() != null && GROUP_LABELS.containsKey(x.id())
+                && pattern(x.keywords()).matcher(c).find()).map(x -> new OptionView(x.id(), GROUP_LABELS.get(x.id())[kg ? 1 : 0])).toList();
+        return new Step("result", null, asked, plan.size(), facts, outcome(text, t, tr, answers, flags, kg, also));
     }
 
-    private Outcome outcome(String text, String t, TriageService.Result tr, Map<String, String> answers, List<String> flags, boolean kg) {
+    private Outcome outcome(String text, String t, TriageService.Result tr, Map<String, String> answers, List<String> flags, boolean kg,
+                            List<OptionView> also) {
         String sex = tr.sex();
         boolean child = tr.child();
         Set<String> top3 = new HashSet<>();
@@ -229,7 +258,7 @@ public class ChatService {
         Urgency u = Urgency.valueOf(urgency);
         String id = models.logReferral(text, spec.id(), tr.confidence());
         return new Outcome(spec, urgency, u.label(kg), u.advice(kg), urgency.equals("EMERGENCY"), flags, views,
-                tr.top3(), id, tr.modelVersion());
+                tr.top3(), id, tr.modelVersion(), also);
     }
 
     /** Препарат из каталога по запросу; если в каталоге нет — просто название без цены. */
