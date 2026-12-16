@@ -1,0 +1,9 @@
+target/
+data/
+e2e/
+.git/
+.idea/
+*.iml
+local.properties
+.env
+*.log

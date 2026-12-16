@@ -1,0 +1,14 @@
+# Render Blueprint: New → Blueprint → выбрать этот репозиторий
+services:
+  - type: web
+    name: med-navigator
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/specialties
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false   # значение вводится на сайте Render, в репозиторий не попадает
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
