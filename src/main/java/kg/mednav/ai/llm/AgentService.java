@@ -101,12 +101,17 @@ public class AgentService {
         if (!flags.isEmpty()) urgency = "EMERGENCY";
         if ("EMERGENCY".equals(urgency) && allFlags.isEmpty()) allFlags.add(kg ? "Абал коркунучтуу болушу мүмкүн" : "Состояние может быть опасным");
 
+        // Без врача — только если так решила модель И это разрешают наши правила (срочность, флаги, ребёнок).
+        int days = Math.max(1, Math.min(14, j.path("selfCareDays").asInt(5)));
+        boolean doctorNeeded = j.path("doctorNeeded").asBoolean(true)
+                || !ChatService.selfCareAllowed(days, urgency, allFlags, tr.child(), Map.of());
+
         List<ChatService.ConditionView> views = new ArrayList<>();
         int i = 0;
         for (JsonNode c : j.path("conditions")) {
             if (i++ >= 3) break;
             List<ChatService.MedView> meds = new ArrayList<>();
-            for (JsonNode d : c.path("drugs")) {
+            if (!doctorNeeded) for (JsonNode d : c.path("drugs")) {
                 String q = d.path("name").asText(d.asText(""));
                 if (!q.isBlank() && meds.size() < 4) meds.add(chat.med(q.strip(), d.path("note").asText("")));
             }
@@ -119,7 +124,7 @@ public class AgentService {
         Urgency u = Urgency.valueOf(urgency);
         String id = models.logReferral(userText, spec.id(), tr.confidence());
         return new ChatService.Outcome(spec, urgency, u.label(kg), u.advice(kg), urgency.equals("EMERGENCY"), allFlags, views,
-                tr.top3(), id, version, List.of());
+                tr.top3(), id, version, List.of(), doctorNeeded, doctorNeeded ? null : days);
     }
 
     String systemPrompt(TriageService.Result tr, boolean kg, boolean finish) {
@@ -145,7 +150,10 @@ public class AgentService {
                   Не успокаивай без оснований и не пугай без оснований.
                 - Для каждого: about (что это и почему похоже, 2–3 предложения), serious (какое опасное состояние с похожими признаками надо исключить и по каким признакам),
                   home (что можно сделать сейчас), treat (как это обычно лечат), doctor (при каких признаках срочно к врачу или 103).
-                - drugs: только безрецептурные препараты по международному названию (например "ибупрофен", "парацетамол", "омепразол") с короткой заметкой,
+                - doctorNeeded: false, только если это лёгкое состояние, которое взрослый обычно лечит дома сам (простуда, растяжение мышц,
+                  изжога, лёгкое отравление и т.п.), и нет признаков, требующих осмотра. Тогда selfCareDays — через сколько дней идти к врачу,
+                  если не станет лучше (обычно 3–7). Если сомневаешься — doctorNeeded: true.
+                - drugs: заполняй только при doctorNeeded=false. Только безрецептурные препараты по международному названию (например "ибупрофен", "парацетамол", "омепразол") с короткой заметкой,
                   как принимать в общем виде. Рецептурные препараты (антибиотики, гормоны и т.п.) не называй в drugs — пиши в treat, что их назначает врач.
                 - specialty: ровно один id из списка ниже — к кому идти в первую очередь.
                 - urgency: EMERGENCY (звонить 103 сейчас), TODAY (сегодня), SOON (1–3 дня), ROUTINE (планово).
@@ -164,7 +172,7 @@ public class AgentService {
 
                 Отвечай строго JSON без пояснений вокруг:
                 {"reply": "текст сообщения человеку", "options": ["вариант", ...], "done": false,
-                 "specialty": "id", "urgency": "SOON", "redFlags": [],
+                 "specialty": "id", "urgency": "SOON", "redFlags": [], "doctorNeeded": true, "selfCareDays": 5,
                  "conditions": [{"name": "", "likelihood": 60, "specialty": "id", "about": "", "serious": "", "home": "", "treat": "", "doctor": "",
                                  "drugs": [{"name": "ибупрофен", "note": ""}]}]}
                 Пока done=false, поля specialty, urgency и conditions можно не заполнять. При done=true reply — короткое резюме в 1–2 предложения.

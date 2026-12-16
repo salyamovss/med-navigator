@@ -410,6 +410,7 @@ function renderOutcome(r) {
         <summary>${t('condMore')}</summary>
         <h4>${t('condHome')}</h4><p>${esc(c.home)}</p>
         <h4>${t('condTreat')}</h4><p>${esc(c.treat)}</p>
+        ${r.doctorNeeded ? `<div class="note info" style="margin-top:12px">${t('condMedsDoctor')}</div>` : ''}
         ${c.meds.length ? `<h4>${t('condMeds')}</h4><div class="meds">${c.meds.map((m) => `<div class="med" data-id="${esc(m.drugId || '')}"><div><b>${esc(m.name)}</b>${m.minPrice != null ? ` <span class="muted small">${priceFrom(m.minPrice)}</span>` : ''}<div class="small muted">${esc(m.note)}</div></div>
           ${m.drugId ? `<div class="foot">${cartControl({ id: m.drugId })}</div>` : ''}</div>`).join('')}</div><p class="muted small">${t('condMedsNote')}</p>` : ''}
         <h4>${t('condDoctor')}</h4><p>${esc(c.doctor)}</p>
@@ -417,14 +418,21 @@ function renderOutcome(r) {
     </article>`;
   $('#chat-result').innerHTML = `
     ${r.emergency ? `<div class="emergency"><div><h2>${esc(r.urgencyLabel)}</h2>${r.flags.map((f) => `<div>${esc(f)}</div>`).join('')}</div><a class="btn big" href="tel:103">📞 103</a></div>` : ''}
-    <div class="card">
+    ${r.doctorNeeded ? `<div class="card">
       <div class="spec-hero">
         <div class="spec-ico">${SPEC_ICON[sp.id] || '🩺'}</div>
         <div style="flex:1"><div class="muted small" style="font-weight:700">${t('trWho')}</div><h2 style="margin:2px 0 4px">${esc(specName(sp))}</h2><div class="muted">${esc(specAbout(sp))}</div></div>
       </div>
       <div class="urg ${urgCls}"><b>${esc(r.urgencyLabel)}.</b> ${esc(r.urgencyAdvice)}</div>
       <div class="row" style="margin-top:14px"><a class="btn primary" href="#/clinics?specialty=${sp.id}">${t('findClinics')}</a></div>
-    </div>
+    </div>` : `<div class="card self-care">
+      <div class="spec-hero">
+        <div class="spec-ico">🏠</div>
+        <div style="flex:1"><div class="muted small" style="font-weight:700">${t('selfTag')}</div><h2 style="margin:2px 0 4px">${t('selfTitle')}</h2>
+          <div class="muted">${t('selfLead', { d: r.selfCareDays, s: esc(specName(sp)) })}</div></div>
+      </div>
+      <div class="row" style="margin-top:14px"><a class="btn primary" href="#/cart">🛒 ${t('selfCart')}</a><a class="btn" href="#/clinics?specialty=${sp.id}">${t('findClinics')}</a></div>
+    </div>`}
     ${r.conditions.map(cond).join('')}
     ${!r.conditions.length && !r.emergency ? `<div class="card"><p>${t('condNone')}</p></div>` : ''}
     ${r.alsoMentioned?.length ? `<div class="card also"><b>${t('chatAlso')}</b><div class="row" style="margin-top:10px">${r.alsoMentioned.map((g) => `<button class="btn sm" type="button" data-also="${esc(g.id)}">${t('chatAlsoBtn', { s: esc(g.label) })}</button>`).join('')}</div></div>` : ''}
@@ -1193,12 +1201,13 @@ ROUTES.doctor = async () => {
     const d = await api('/doctor/referrals');
     const unl = d.referrals.filter((r) => !r.doctorLabel);
     view().innerHTML = `
-    <div class="page-head"><div><span class="tag ok">✔ ${t('verified')} · ${esc(S.user.license || '')}</span><h1 style="margin-top:8px">${t('cab_DOCTOR')}</h1><p>${t('docLead')}</p></div>
-      <button class="btn primary" id="retrain" type="button">${t('retrain')}</button></div>
+    <div class="page-head"><div><span class="tag ok">✔ ${t('verified')} · ${esc(S.user.license || '')}</span><h1 style="margin-top:8px">${t('cab_DOCTOR')}</h1>
+      <p>${d.scope ? t('docScope', { s: esc(specName(d.scope)) }) : t('docLead')}</p></div>
+      <button class="btn primary" id="retrain" type="button" ${d.pending ? '' : 'disabled'}>${d.scope ? t('retrainScope', { s: esc(specName(d.scope)), n: d.pending }) : t('retrain')}</button></div>
     <div class="grid g3" style="margin-bottom:16px">
       <div class="card stat"><div class="v">${esc(d.modelVersion)}</div><div class="l">${t('modelVer')}</div></div>
       <div class="card stat"><div class="v">${unl.length}</div><div class="l">${t('toLabel')}</div></div>
-      <div class="card stat"><div class="v">${d.feedbackCount}</div><div class="l">${t('labelsTotal')}</div></div>
+      <div class="card stat"><div class="v">${d.pending}</div><div class="l">${t('pendingLabels')}</div></div>
     </div>
     <div class="card"><h3>${t('referrals')}</h3>
       ${d.referrals.length ? `<div class="table-wrap"><table class="tbl"><thead><tr><th>${t('complaint')}</th><th>${t('aiSays')}</th><th>${t('yourLabel')}</th></tr></thead><tbody>
@@ -1216,7 +1225,7 @@ ROUTES.doctor = async () => {
     $$('select.fix').forEach((s) => { s.onchange = () => { if (s.value) label(s.closest('[data-ref]'), s.value, s); }; });
     $('#retrain').onclick = (e) => busy(e.currentTarget, async () => {
       const v = await api('/doctor/retrain', { body: {} });
-      toast(v.promoted ? t('promoted', { v: v.version, a: pct(v.top1) }) : t('notPromoted', { v: v.version }), v.promoted ? 'ok' : 'err');
+      toast(v.promoted ? t('promoted', { v: v.version, a: pct(v.top1) }) : t('notPromoted', { v: v.version }) + '. ' + v.note, v.promoted ? 'ok' : 'err');
       draw();
     });
   };
@@ -1224,8 +1233,8 @@ ROUTES.doctor = async () => {
 };
 const pct = (x) => Math.round(x * 100) + '%';
 function versionsTable(vs) {
-  return `<div class="table-wrap"><table class="tbl"><thead><tr><th>${t('version')}</th><th>${t('date')}</th><th>${t('examples')}</th><th>top-1</th><th>top-3</th><th></th></tr></thead><tbody>
-  ${vs.slice().reverse().map((v) => `<tr><td><b>${esc(v.version)}</b></td><td>${esc(v.trainedAt)}</td><td>${v.baseExamples} + ${v.doctorExamples}</td><td>${pct(v.top1)}</td><td>${pct(v.top3)}</td><td>${v.promoted ? `<span class="tag ok">${t('live')}</span>` : `<span class="tag danger">${t('rejectedV')}</span>`}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-wrap"><table class="tbl"><thead><tr><th>${t('version')}</th><th>${t('date')}</th><th>${t('scopeCol')}</th><th>${t('examples')}</th><th>top-1</th><th>top-3</th><th></th></tr></thead><tbody>
+  ${vs.slice().reverse().map((v) => `<tr><td><b>${esc(v.version)}</b></td><td>${esc(v.trainedAt)}</td><td>${v.scope ? esc(specName(v.scope)) + (v.newExamples ? ` <span class="muted small">+${v.newExamples}</span>` : '') : `<span class="muted">${t('scopeAll')}</span>`}</td><td>${v.baseExamples} + ${v.doctorExamples}</td><td>${pct(v.top1)}</td><td>${pct(v.top3)}</td><td>${v.promoted ? `<span class="tag ok">${t('live')}</span>` : `<span class="tag danger">${t('rejectedV')}</span>`}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 /* ================= админка ================= */

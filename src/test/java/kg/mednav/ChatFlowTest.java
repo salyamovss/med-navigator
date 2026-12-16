@@ -76,6 +76,18 @@ class ChatFlowTest {
     }
 
     @Test
+    void pillsOnlyWhenNoDoctorNeeded() throws Exception {
+        JsonNode cold = finish("першит горло, насморк", null);
+        assertThat(cold.path("doctorNeeded").asBoolean()).isFalse();
+        assertThat(cold.path("selfCareDays").asInt()).isPositive();
+        assertThat(cold.path("conditions").path(0).path("meds").size()).isPositive();
+
+        JsonNode tooth = finish("болит зуб ночью", null);
+        assertThat(tooth.path("doctorNeeded").asBoolean()).isTrue();
+        tooth.path("conditions").forEach(c -> assertThat(c.path("meds").size()).isZero());
+    }
+
+    @Test
     void dangerousComplaintGoesStraightTo103() throws Exception {
         JsonNode d = post("/api/chat", Map.of("text", "давит в груди, отдаёт в левую руку, холодный пот", "answers", Map.of()));
         assertThat(d.path("status").asText()).isEqualTo("result");
@@ -110,11 +122,11 @@ class ChatFlowTest {
     void agentResultUsesOurCatalogAndRules() throws Exception {
         when(llm.geminiModel()).thenReturn("gemini-test");
         when(llm.complete(anyString(), any())).thenReturn(Optional.of(new LlmClient.Answer("gemini", """
-                {"reply":"Похоже на ангину","done":true,"specialty":"такого-нет","urgency":"ROUTINE",
+                {"reply":"Похоже на простуду","done":true,"specialty":"такого-нет","urgency":"ROUTINE","doctorNeeded":false,"selfCareDays":5,
                  "conditions":[{"name":"Ангина","likelihood":70,"about":"Воспаление миндалин","serious":"Паратонзиллярный абсцесс",
                    "home":"Тёплое питьё","treat":"Антибиотик назначает врач","doctor":"Трудно глотать слюну",
                    "drugs":[{"name":"парацетамол","note":"при температуре"}]}]}""")));
-        JsonNode r = post("/api/agent", Map.of("messages", List.of(Map.of("role", "user", "text", "болит горло и температура 38"))))
+        JsonNode r = post("/api/agent", Map.of("messages", List.of(Map.of("role", "user", "text", "першит горло и насморк"))))
                 .path("result");
         // неизвестную специальность заменяет встроенная модель
         assertThat(r.path("specialty").path("id").asText()).isNotEqualTo("такого-нет").isNotBlank();
