@@ -182,4 +182,38 @@ class ApiFlowTest {
         JsonNode chui = call(get("/api/clinics?region=Чуйская область"), null, null, 200);
         for (JsonNode c : chui) assertThat(c.path("region").asText()).isEqualTo("Чуйская область");
     }
+
+    /** Проходит чат подбора, отвечая первым вариантом, и возвращает итог. */
+    private JsonNode chatResult(String text) throws Exception {
+        Map<String, String> answers = new java.util.HashMap<>();
+        for (int i = 0; i < 8; i++) {
+            JsonNode d = call(post("/api/chat"), null, Map.of("text", text, "answers", answers), 200);
+            if (d.path("status").asText().equals("result")) return d.path("result");
+            answers.put(d.path("question").path("id").asText(), d.path("question").path("options").path(0).path("id").asText());
+        }
+        throw new AssertionError("чат не закончился");
+    }
+
+    @Test
+    void doctorLabelsAndRetrainsOnlyOwnSpecialty() throws Exception {
+        // демо-врач — терапевт; одна жалоба уходит к терапевту, другая к стоматологу
+        JsonNode cold = chatResult("першит горло, насморк, температура 37");
+        assertThat(cold.path("specialty").path("id").asText()).isEqualTo("therapist");
+        String own = cold.path("referralId").asText();
+        JsonNode tooth = chatResult("болит зуб ночью");
+        assertThat(tooth.path("specialty").path("id").asText()).isEqualTo("dentist");
+
+        String doctor = demo("DOCTOR").path("token").asText();
+        JsonNode list = call(get("/api/doctor/referrals"), doctor, null, 200);
+        assertThat(list.path("scope").path("id").asText()).isEqualTo("therapist");
+        list.path("referrals").forEach(r -> assertThat(r.path("predicted").asText()).isEqualTo("therapist"));
+
+        call(post("/api/doctor/feedback"), doctor, Map.of("referralId", tooth.path("referralId").asText(), "correct", "dentist"), 403);
+        call(post("/api/doctor/feedback"), doctor, Map.of("referralId", own, "correct", "therapist"), 200);
+        JsonNode v = call(post("/api/doctor/retrain"), doctor, Map.of(), 200);
+        assertThat(v.path("scope").asText()).isEqualTo("therapist");
+        assertThat(v.path("newExamples").asInt()).isEqualTo(1);
+        // новых отметок нет — переобучать нечего
+        if (v.path("promoted").asBoolean()) call(post("/api/doctor/retrain"), doctor, Map.of(), 409);
+    }
 }

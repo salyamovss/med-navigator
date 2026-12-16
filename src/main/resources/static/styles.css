@@ -399,3 +399,6 @@ table.tbl td { padding: 10px 8px 10px 0; border-top: 1px solid var(--line); vert
 .ai-badge { margin-left: auto; align-self: center; font-size: 12px; color: var(--muted); }
 
 #lab-card.drop { outline: 2px dashed var(--brand); outline-offset: -6px; background: var(--brand-soft); }
+
+.self-care { border: 1.5px solid var(--ok); background: linear-gradient(0deg, #fff, var(--ok-soft)); }
+.self-care .spec-ico { background: var(--ok-soft); }

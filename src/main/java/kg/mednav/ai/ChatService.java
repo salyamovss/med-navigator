@@ -35,7 +35,7 @@ public class ChatService {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     record Condition(String id, String specialty, String urgency, String keywords, Map<String, List<String>> answers,
-                     Map<String, String> ru, Map<String, String> kg, List<Med> meds) {}
+                     Map<String, String> ru, Map<String, String> kg, List<Med> meds, Integer selfCare) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     record Kb(List<Question> questions, List<Group> groups, List<Condition> conditions) {}
@@ -53,7 +53,8 @@ public class ChatService {
 
     public record Outcome(Specialty specialty, String urgency, String urgencyLabel, String urgencyAdvice, boolean emergency,
                           List<String> flags, List<ConditionView> conditions, List<TriageService.Candidate> alternatives,
-                          String referralId, String modelVersion, List<OptionView> alsoMentioned) {}
+                          String referralId, String modelVersion, List<OptionView> alsoMentioned,
+                          boolean doctorNeeded, Integer selfCareDays) {}
 
     public record Step(String status, QuestionView question, int asked, int total, List<Fact> facts, Outcome result) {}
 
@@ -246,19 +247,35 @@ public class ChatService {
         Specialty spec = best.isEmpty() ? tr.specialty() : data.specialty(best.get(0).getKey().specialty());
         if (child && !spec.id().equals("dentist")) spec = data.specialty("pediatrician");
 
+        // Врач не нужен, только если самое вероятное состояние лечится дома и нет ничего настораживающего.
+        Integer days = best.isEmpty() ? null : best.get(0).getKey().selfCare();
+        boolean doctorNeeded = !selfCareAllowed(days, urgency, flags, child, answers);
+
         List<ConditionView> views = new ArrayList<>();
         for (Map.Entry<Condition, Double> e : best) {
             Condition c = e.getKey();
             Map<String, String> txt = kg ? c.kg() : c.ru();
             List<MedView> meds = new ArrayList<>();
-            if (c.meds() != null) for (Med m : c.meds()) meds.add(med(m.q(), kg ? m.noteKg() : m.note()));
+            // Таблетки предлагаем, только когда можно лечиться дома: иначе лечение подбирает врач.
+            if (!doctorNeeded && c.meds() != null) for (Med m : c.meds()) meds.add(med(m.q(), kg ? m.noteKg() : m.note()));
             views.add(new ConditionView(c.id(), txt.get("name"), (int) Math.round(e.getValue() / sum * 100), txt.get("about"),
                     txt.get("serious"), txt.get("home"), txt.get("treat"), txt.get("doctor"), data.specialty(c.specialty()), c.urgency(), meds));
         }
         Urgency u = Urgency.valueOf(urgency);
         String id = models.logReferral(text, spec.id(), tr.confidence());
         return new Outcome(spec, urgency, u.label(kg), u.advice(kg), urgency.equals("EMERGENCY"), flags, views,
-                tr.top3(), id, tr.modelVersion(), also);
+                tr.top3(), id, tr.modelVersion(), also, doctorNeeded, doctorNeeded ? null : days);
+    }
+
+    /**
+     * Можно ли обойтись без врача: состояние из списка «лечится дома» (selfCare), срочность не выше «1–3 дня»,
+     * нет опасных признаков, не ребёнок, боль терпимая и длится меньше 2 недель.
+     */
+    public static boolean selfCareAllowed(Integer days, String urgency, List<String> flags, boolean child, Map<String, String> answers) {
+        if (days == null || child || !flags.isEmpty()) return false;
+        if (!urgency.equals("ROUTINE") && !urgency.equals("SOON")) return false;
+        if ("severe".equals(answers.get("severity"))) return false;
+        return !"long".equals(answers.get("duration"));
     }
 
     /** Препарат из каталога по запросу; если в каталоге нет — просто название без цены. */

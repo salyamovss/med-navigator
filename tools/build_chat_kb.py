@@ -882,6 +882,14 @@ for cond in CONDITIONS:
     if cond["id"] in SERIOUS:
         cond["ru"]["serious"], cond["kg"]["serious"] = SERIOUS[cond["id"]]
 
+# Когда можно лечиться дома без врача и сколько дней ждать улучшения. Остальным состояниям нужен врач.
+# Сервер всё равно отправит к врачу при опасных признаках, у ребёнка, при сильной боли или если длится больше 2 недель.
+SELF_CARE = {"back_strain": 7, "back_cold": 7, "tension_headache": 7, "cold": 5, "flu": 3, "sinusitis": 10,
+             "gerd": 14, "gastritis": 14, "food_poisoning": 3, "dermatitis": 7, "sprain": 7}
+
+for cond in CONDITIONS:
+    cond["selfCare"] = SELF_CARE.get(cond["id"])
+
 # Опасные ответы узнаём и в словах человека: он может ответить своими словами, а не кнопкой.
 FLAG_DETECT = {
     ("back_red", "saddle"): r"онем\S*\s+(в\s+)?(пах|промежн)|(пах|промежн)\S*\s+онем|не (могу|может) (удержать|помочиться|пописать)|недержан|чурай\S* уюп|заара\S* кармай",
