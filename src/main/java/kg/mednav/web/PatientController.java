@@ -3,7 +3,6 @@ package kg.mednav.web;
 import jakarta.servlet.http.HttpServletRequest;
 import kg.mednav.auth.AuthService;
 import kg.mednav.auth.Role;
-import kg.mednav.auth.User;
 import kg.mednav.data.ClinicService;
 import kg.mednav.data.PharmacyService;
 import org.springframework.web.bind.annotation.*;

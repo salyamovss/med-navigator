@@ -6,7 +6,6 @@ import kg.mednav.ai.LabAnalyzer;
 import kg.mednav.ai.ModelRegistry;
 import kg.mednav.auth.AuthService;
 import kg.mednav.auth.Role;
-import kg.mednav.auth.User;
 import kg.mednav.data.ClinicService;
 import kg.mednav.data.DataStore;
 import kg.mednav.data.PharmacyService;

@@ -4,7 +4,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import kg.mednav.auth.AuthException;
 import kg.mednav.auth.AuthService;
 import kg.mednav.auth.Role;
-import kg.mednav.auth.User;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;

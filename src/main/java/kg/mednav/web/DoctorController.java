@@ -4,7 +4,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import kg.mednav.ai.ModelRegistry;
 import kg.mednav.auth.AuthService;
 import kg.mednav.auth.Role;
-import kg.mednav.auth.User;
 import kg.mednav.data.DataStore;
 import org.springframework.web.bind.annotation.*;
 
