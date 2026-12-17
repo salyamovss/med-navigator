@@ -34,6 +34,11 @@ public class LlmClient {
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
     private final String geminiKey;
     private final String geminiModel;
+    /** Запасные модели: Google периодически закрывает старые для новых ключей (ответ 404). */
+    private static final List<String> GEMINI_FALLBACKS = List.of(
+            "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-lite-latest", "gemini-flash-latest");
+    private final List<String> geminiModels;
+    private volatile String activeGemini;
     private final String geminiUrl;
     private final String ollamaUrl;
     private final String ollamaModel;
@@ -41,14 +46,17 @@ public class LlmClient {
 
     public LlmClient(ObjectMapper mapper,
                      @Value("${mednav.llm.gemini-key:}") String geminiKey,
-                     @Value("${mednav.llm.gemini-model:gemini-2.5-flash}") String geminiModel,
+                     @Value("${mednav.llm.gemini-model:gemini-3.5-flash-lite}") String geminiModel,
                      @Value("${mednav.llm.gemini-url:https://generativelanguage.googleapis.com}") String geminiUrl,
                      @Value("${mednav.llm.ollama-url:http://localhost:11434}") String ollamaUrl,
                      @Value("${mednav.llm.ollama-model:qwen2.5:7b}") String ollamaModel,
                      @Value("${mednav.llm.ollama-enabled:true}") boolean ollamaEnabled) {
         this.mapper = mapper;
         this.geminiKey = geminiKey == null ? "" : geminiKey.strip().replaceAll("^[\"']|[\"']$", "");
-        this.geminiModel = geminiModel;
+        this.geminiModel = geminiModel == null || geminiModel.isBlank() ? "gemini-3.5-flash-lite" : geminiModel.strip();
+        this.geminiModels = new java.util.ArrayList<>(List.of(this.geminiModel));
+        for (String m : GEMINI_FALLBACKS) if (!geminiModels.contains(m)) geminiModels.add(m);
+        this.activeGemini = this.geminiModel;
         this.geminiUrl = geminiUrl.replaceAll("/+$", "");
         this.ollamaUrl = ollamaUrl.replaceAll("/+$", "");
         this.ollamaModel = ollamaModel;
@@ -70,7 +78,7 @@ public class LlmClient {
     }
 
     public String geminiModel() {
-        return geminiModel;
+        return activeGemini;
     }
 
     public String ollamaModel() {
@@ -99,7 +107,32 @@ public class LlmClient {
         return Optional.empty();
     }
 
+    /** Пробует рабочую модель, а при 404 (модель закрыта или не найдена) — следующие из списка. */
     private String gemini(String system, List<Message> dialog) throws Exception {
+        List<String> order = new java.util.ArrayList<>(List.of(activeGemini));
+        for (String m : geminiModels) if (!order.contains(m)) order.add(m);
+        ModelGone last = null;
+        for (String model : order) {
+            try {
+                String text = gemini(model, system, dialog);
+                if (!model.equals(activeGemini)) {
+                    log.info("Gemini: модель {} недоступна, работаю на {}", activeGemini, model);
+                    activeGemini = model;
+                }
+                return text;
+            } catch (ModelGone e) {
+                log.warn("Gemini {}: {}", model, e.getMessage());
+                last = e;
+            }
+        }
+        throw new IllegalStateException(last.getMessage());
+    }
+
+    private static final class ModelGone extends Exception {
+        ModelGone(String msg) { super(msg); }
+    }
+
+    private String gemini(String model, String system, List<Message> dialog) throws Exception {
         ObjectNode body = mapper.createObjectNode();
         body.putObject("systemInstruction").putArray("parts").addObject().put("text", system);
         ArrayNode contents = body.putArray("contents");
@@ -109,7 +142,7 @@ public class LlmClient {
         ObjectNode cfg = body.putObject("generationConfig");
         cfg.put("responseMimeType", "application/json");
         cfg.put("temperature", 0.3);
-        HttpRequest req = HttpRequest.newBuilder(URI.create(geminiUrl + "/v1beta/models/" + geminiModel + ":generateContent"))
+        HttpRequest req = HttpRequest.newBuilder(URI.create(geminiUrl + "/v1beta/models/" + model + ":generateContent"))
                 .timeout(Duration.ofSeconds(40))
                 .header("content-type", "application/json")
                 .header("x-goog-api-key", geminiKey)
@@ -119,6 +152,7 @@ public class LlmClient {
             String msg;
             try { msg = mapper.readTree(res.body()).path("error").path("message").asText(shorten(res.body())); }
             catch (Exception e) { msg = shorten(res.body()); }
+            if (res.statusCode() == 404) throw new ModelGone("HTTP 404 " + msg);
             throw new IllegalStateException("HTTP " + res.statusCode() + " " + msg);
         }
         JsonNode parts = mapper.readTree(res.body()).path("candidates").path(0).path("content").path("parts");
