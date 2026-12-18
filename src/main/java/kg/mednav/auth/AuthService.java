@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import kg.mednav.data.DataStore;
 import kg.mednav.data.PharmacyService;
 import kg.mednav.model.Clinic;
+import kg.mednav.security.DataCipher;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -38,13 +39,15 @@ public class AuthService {
     private final boolean demoEnabled;
     private final DataStore data;
     private final PharmacyService pharmacies;
+    private final DataCipher cipher;
 
-    public AuthService(ObjectMapper mapper, DataStore data, PharmacyService pharmacies,
+    public AuthService(ObjectMapper mapper, DataStore data, PharmacyService pharmacies, DataCipher cipher,
                        @Value("${mednav.data-dir:./data}") String dataDir,
                        @Value("${mednav.demo-accounts:true}") boolean demoEnabled) {
         this.mapper = mapper.copy().enable(SerializationFeature.INDENT_OUTPUT);
         this.data = data;
         this.pharmacies = pharmacies;
+        this.cipher = cipher;
         this.file = Paths.get(dataDir, "users.json");
         this.demoEnabled = demoEnabled;
         load();
@@ -206,10 +209,14 @@ public class AuthService {
     private void load() {
         if (!Files.exists(file)) return;
         try {
-            List<User> list = mapper.readValue(file.toFile(), new TypeReference<>() {});
+            // файл пользователей зашифрован целиком (AES-256-GCM); старый нешифрованный тоже читается
+            String json = cipher.decrypt(Files.readString(file, java.nio.charset.StandardCharsets.UTF_8).strip());
+            List<User> list = mapper.readValue(json, new TypeReference<>() {});
             list.forEach(u -> users.put(u.id(), u));
-        } catch (IOException e) {
-            // повреждённый файл: начинаем с пустого списка, демо-аккаунты создадутся заново
+        } catch (IOException | IllegalStateException e) {
+            // повреждённый файл или другой ключ: откладываем его в сторону, демо-аккаунты создадутся заново
+            try { Files.move(file, file.resolveSibling("users.json.unreadable"), java.nio.file.StandardCopyOption.REPLACE_EXISTING); }
+            catch (IOException ignored) { }
         }
     }
 
@@ -217,7 +224,7 @@ public class AuthService {
         try {
             Files.createDirectories(file.getParent());
             List<User> real = users.values().stream().filter(u -> !u.demo()).toList();
-            mapper.writeValue(file.toFile(), real);
+            Files.writeString(file, cipher.encrypt(mapper.writeValueAsString(real)), java.nio.charset.StandardCharsets.UTF_8);
         } catch (IOException e) {
             // демо продолжает работать в памяти
         }

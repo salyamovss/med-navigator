@@ -7,9 +7,12 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
 
-/** PBKDF2-SHA256 с солью: в файле хранится только "итерации:соль:хеш". */
+/**
+ * PBKDF2-HMAC-SHA256 с уникальной солью (рекомендация OWASP, как BCrypt): в файле хранится только "итерации:соль:хеш".
+ * Старые хеши с меньшим числом итераций продолжают проверяться — число итераций хранится в самом хеше.
+ */
 final class Passwords {
-    private static final int ITERATIONS = 120_000;
+    private static final int ITERATIONS = 310_000;
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private Passwords() {}

@@ -2,6 +2,7 @@ package kg.mednav.ai;
 
 import kg.mednav.data.DataStore;
 import kg.mednav.model.Example;
+import kg.mednav.security.DataCipher;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -64,7 +65,10 @@ public class ModelRegistry {
     private volatile NaiveBayesClassifier current;
     private volatile String currentVersion;
 
-    public ModelRegistry(@Value("${mednav.data-dir:./data}") String dataDir) {
+    private final DataCipher cipher;
+
+    public ModelRegistry(@Value("${mednav.data-dir:./data}") String dataDir, DataCipher cipher) {
+        this.cipher = cipher;
         this.feedbackFile = Paths.get(dataDir, "doctor_feedback.tsv");
         loadFeedback();
         NaiveBayesClassifier v1 = NaiveBayesClassifier.train(base);
@@ -189,7 +193,11 @@ public class ModelRegistry {
         if (!Files.exists(feedbackFile)) return;
         try {
             // формат: специальность \t текст [\t чья часть]; сохранённые раньше отметки уже были в модели
-            for (String line : Files.readAllLines(feedbackFile, StandardCharsets.UTF_8)) {
+            // каждая строка зашифрована отдельно (AES-256-GCM): в отметках тексты жалоб пациентов
+            for (String raw : Files.readAllLines(feedbackFile, StandardCharsets.UTF_8)) {
+                if (raw.isBlank()) continue;
+                String line;
+                try { line = cipher.decrypt(raw.strip()); } catch (IllegalStateException e) { continue; }
                 String[] p = line.split("\t");
                 if (p.length >= 2) feedback.add(new Feedback(new Example(p[0], p[1]), p.length > 2 ? p[2] : p[0], true));
             }
@@ -202,7 +210,7 @@ public class ModelRegistry {
         try {
             Files.createDirectories(feedbackFile.getParent());
             StringBuilder sb = new StringBuilder();
-            rows.forEach(f -> sb.append(f.example.label()).append('\t').append(f.example.text()).append('\t').append(f.scope).append('\n'));
+            rows.forEach(f -> sb.append(cipher.encrypt(f.example.label() + '\t' + f.example.text() + '\t' + f.scope)).append('\n'));
             Files.writeString(feedbackFile, sb, StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException e) {
