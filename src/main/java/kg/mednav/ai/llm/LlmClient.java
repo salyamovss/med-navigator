@@ -34,9 +34,15 @@ public class LlmClient {
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
     private final String geminiKey;
     private final String geminiModel;
-    /** Запасные модели: Google периодически закрывает старые для новых ключей (ответ 404). */
+    /**
+     * Запасные модели: Google закрывает старые модели для новых ключей (404), а популярные бывают перегружены (503)
+     * или упираются в квоту бесплатного тарифа (429). Тогда пробуем следующую.
+     */
     private static final List<String> GEMINI_FALLBACKS = List.of(
-            "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-lite-latest", "gemini-flash-latest");
+            "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-flash-lite-latest",
+            "gemini-flash-latest", "gemini-2.5-flash-lite");
+    /** Ответы, при которых имеет смысл попробовать другую модель (ключ и запрос в порядке). */
+    private static final java.util.Set<Integer> TRY_NEXT = java.util.Set.of(404, 429, 500, 502, 503, 504);
     private final List<String> geminiModels;
     private volatile String activeGemini;
     private final String geminiUrl;
@@ -107,7 +113,7 @@ public class LlmClient {
         return Optional.empty();
     }
 
-    /** Пробует рабочую модель, а при 404 (модель закрыта или не найдена) — следующие из списка. */
+    /** Пробует рабочую модель, а если она закрыта, перегружена или кончилась квота — следующие из списка. */
     private String gemini(String system, List<Message> dialog) throws Exception {
         List<String> order = new java.util.ArrayList<>(List.of(activeGemini));
         for (String m : geminiModels) if (!order.contains(m)) order.add(m);
@@ -123,6 +129,9 @@ public class LlmClient {
             } catch (ModelGone e) {
                 log.warn("Gemini {}: {}", model, e.getMessage());
                 last = e;
+            } catch (java.net.http.HttpTimeoutException e) {
+                log.warn("Gemini {}: нет ответа вовремя", model);
+                last = new ModelGone("нет ответа за 20 сек");
             }
         }
         throw new IllegalStateException(last.getMessage());
@@ -143,7 +152,7 @@ public class LlmClient {
         cfg.put("responseMimeType", "application/json");
         cfg.put("temperature", 0.3);
         HttpRequest req = HttpRequest.newBuilder(URI.create(geminiUrl + "/v1beta/models/" + model + ":generateContent"))
-                .timeout(Duration.ofSeconds(40))
+                .timeout(Duration.ofSeconds(20))
                 .header("content-type", "application/json")
                 .header("x-goog-api-key", geminiKey)
                 .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(body))).build();
@@ -152,7 +161,7 @@ public class LlmClient {
             String msg;
             try { msg = mapper.readTree(res.body()).path("error").path("message").asText(shorten(res.body())); }
             catch (Exception e) { msg = shorten(res.body()); }
-            if (res.statusCode() == 404) throw new ModelGone("HTTP 404 " + msg);
+            if (TRY_NEXT.contains(res.statusCode())) throw new ModelGone("HTTP " + res.statusCode() + " " + msg);
             throw new IllegalStateException("HTTP " + res.statusCode() + " " + msg);
         }
         JsonNode parts = mapper.readTree(res.body()).path("candidates").path(0).path("content").path("parts");
